@@ -298,31 +298,46 @@ table.tight td,table.tight th{padding-top:7px;padding-bottom:7px}
 .stp:last-child .sn{border-color:#8fd1b8;background:#1d4a45}
 .stp b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2);margin-bottom:4px}.stp p{margin:0;font-size:13.5px;line-height:1.5}
 @media(max-width:900px){.stps{grid-template-columns:1fr;gap:14px}.stps::before{left:13px;right:auto;top:14px;bottom:14px;width:2px;height:auto}.stp{padding-left:40px}.stp .sn{position:absolute;left:0;top:0}}
+.page > .band:not(.band ~ .band){padding-top:28px}@media(max-width:700px){.page > .band:not(.band ~ .band){padding-top:18px}}
 /* operating system tab */
-.osf{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr) minmax(0,1fr);gap:12px 84px;align-items:center;padding:22px 20px;border:1px solid var(--line);border-radius:18px;background:radial-gradient(ellipse 45% 70% at 50% 50%,rgba(193,141,180,.16),transparent 70%),rgba(14,31,47,.35);overflow:hidden}
-.osl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.osl .lk{fill:none;stroke:rgba(135,167,208,.2);stroke-width:2}
-.osl .fl{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:2 18;animation:osflow 1.4s linear infinite}
-.osl .fl.in{stroke:#87a7d0}.osl .fl.out{stroke:#e2cad8;stroke-width:3.2}
-@keyframes osflow{to{stroke-dashoffset:-20}}
-@media(prefers-reduced-motion:reduce){.osl .fl{animation:none}}
+.osf{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,.8fr) minmax(0,1fr);gap:14px 96px;align-items:center;padding:44px 26px 28px;border-radius:22px;overflow:hidden;isolation:isolate;
+  background:radial-gradient(ellipse 38% 62% at 50% 52%,rgba(193,141,180,.22),transparent 70%),radial-gradient(ellipse 30% 50% at 8% 40%,rgba(135,167,208,.12),transparent 70%),linear-gradient(160deg,#122447,#0d1a35 60%,#101f3c);
+  border:1px solid rgba(193,141,180,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 30px 60px -30px rgba(0,0,0,.6)}
+.osf::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(135,167,208,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(135,167,208,.07) 1px,transparent 1px);background-size:28px 28px;-webkit-mask:radial-gradient(ellipse 70% 80% at 50% 50%,#000 30%,transparent 80%);mask:radial-gradient(ellipse 70% 80% at 50% 50%,#000 30%,transparent 80%)}
+.osl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.oslive{position:absolute;top:14px;right:18px;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink2);z-index:1}
+.oslive i{width:8px;height:8px;border-radius:50%;background:#8fd1b8;box-shadow:0 0 0 0 rgba(143,209,184,.6);animation:oslp 2s infinite}
+@keyframes oslp{70%{box-shadow:0 0 0 8px rgba(143,209,184,0)}100%{box-shadow:0 0 0 0 rgba(143,209,184,0)}}
+.osh{display:block;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:#b7c9e2;font-weight:700;margin-bottom:4px}
 .osin,.osout{display:grid;gap:9px;position:relative;z-index:1}
-.osh{display:block;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink2);font-weight:700;margin-bottom:2px}
-.osi,.oso{display:grid;grid-template-columns:38px minmax(0,1fr);gap:11px;align-items:center;border:1px solid var(--line);background:rgba(20,40,78,.82);border-radius:12px;padding:9px 12px;text-align:left;color:var(--ink);font:inherit;cursor:pointer;transition:transform .2s var(--ease),border-color .2s}
-.osi:hover,.oso:hover{transform:translateY(-2px);border-color:var(--blue)}
-.osi i,.oso i{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-size:18px;background:rgba(135,167,208,.14)}
-.osi b,.oso b{display:block;font-size:14px}.osi small,.oso small{display:block;font-size:12px;color:var(--ink2);line-height:1.4;margin-top:1px}
-.osout{gap:14px}.oso{padding:16px 14px;border-color:rgba(193,141,180,.45);background:linear-gradient(135deg,rgba(193,141,180,.22),rgba(20,40,78,.85))}
-.oso i{width:44px;height:44px;font-size:22px;background:rgba(193,141,180,.22)}.oso b{font-size:17px}.oso:hover{border-color:#c18db4}
-.osc{position:relative;z-index:1;border-radius:22px;padding:18px 16px;text-align:center;background:linear-gradient(160deg,#1d3a6e,#14284e);border:1px solid rgba(193,141,180,.55);box-shadow:0 0 0 7px rgba(193,141,180,.07),0 0 60px rgba(193,141,180,.28)}
-.osn{display:block;font-size:22px;letter-spacing:-.01em;background-image:linear-gradient(90deg,#87a7d0,#c18db4,#e2cad8);-webkit-background-clip:text;background-clip:text;color:transparent}
-.osc>small{display:block;font-size:12px;color:var(--ink2);margin-top:2px}
-.osc ol{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:7px;counter-reset:s}
-.osc li{counter-increment:s;display:grid;grid-template-columns:24px 1fr;gap:9px;align-items:center;text-align:left;padding:8px 10px;border-radius:11px;background:rgba(14,31,47,.6);border:1px solid rgba(135,167,208,.12)}
-.osc li::before{content:counter(s);width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:linear-gradient(135deg,#87a7d0,#c18db4);color:#0e1b48}
-.osc li b{display:block;font-size:13px}.osc li small{display:block;font-size:11.5px;color:var(--ink2)}
+.osi{--c:#87a7d0;display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:11px;align-items:center;border:1px solid rgba(135,167,208,.16);background:linear-gradient(90deg,color-mix(in srgb,var(--c) 10%,rgba(14,27,60,.92)),rgba(14,27,60,.92));border-radius:12px;padding:8px 12px;text-align:left;color:var(--ink);font:inherit;cursor:pointer;backdrop-filter:blur(6px);transition:transform .25s var(--ease),border-color .25s,box-shadow .25s}
+.osi:hover{transform:translateX(4px);border-color:var(--c);box-shadow:0 0 24px -6px var(--c)}
+.osi>i{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-size:17px;background:color-mix(in srgb,var(--c) 22%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 45%,transparent)}
+.osi b,.oso b{display:block;font-size:14px;line-height:1.25}.osi span small,.oso span small{display:block;font-size:12px;color:var(--ink2);line-height:1.35;margin-top:2px}
+.osi em,.oso em{font-style:normal;text-align:right;line-height:1.1}.osi em b{font-size:18px;color:var(--c);font-variant-numeric:tabular-nums}.osi em small,.oso em small{display:block;font-size:10.5px;color:var(--ink3);text-transform:uppercase;letter-spacing:.05em;margin-top:2px}
+.osc{position:relative;z-index:1;display:grid;justify-items:center;gap:16px;text-align:center}
+.orb{position:relative;width:min(230px,100%);aspect-ratio:1;display:grid;place-items:center}
+.orb .org{position:absolute;inset:0;border-radius:50%}
+.orb .r1{background:conic-gradient(from 0deg,#87a7d0,#c18db4,#e2cad8,#8fd1b8,#87a7d0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));animation:osspin 9s linear infinite;filter:drop-shadow(0 0 10px rgba(193,141,180,.6))}
+.orb .r2{inset:14px;border:1.5px dashed rgba(226,202,216,.35);animation:osspin 26s linear infinite reverse}
+.orb .r3{inset:-18px;background:radial-gradient(circle,rgba(193,141,180,.28),transparent 65%);animation:osbreath 4s ease-in-out infinite}
+@keyframes osspin{to{transform:rotate(1turn)}}@keyframes osbreath{50%{transform:scale(1.07);opacity:.7}}
+.orbin{position:relative;width:calc(100% - 44px);aspect-ratio:1;border-radius:50%;display:grid;place-content:center;gap:6px;background:radial-gradient(circle at 35% 30%,#2a4a86,#14284e 60%,#0e1b3a);box-shadow:inset 0 0 30px rgba(193,141,180,.35),0 0 40px rgba(135,167,208,.25)}
+.osn{font-size:25px;line-height:1.1;letter-spacing:-.02em;background-image:linear-gradient(120deg,#cfe0f5,#e2cad8 45%,#c18db4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.orbin small{font-size:11.5px;color:var(--ink2)}
+.oss{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:7px;width:100%;counter-reset:s}
+.oss li{counter-increment:s;position:relative;padding:8px 10px 8px 34px;border-radius:11px;text-align:left;background:rgba(14,27,60,.85);border:1px solid rgba(193,141,180,.22)}
+.oss li::before{content:counter(s);position:absolute;left:8px;top:9px;width:19px;height:19px;border-radius:50%;display:grid;place-items:center;font-size:10.5px;font-weight:800;background:linear-gradient(135deg,#87a7d0,#c18db4);color:#0e1b48}
+.oss b{display:block;font-size:12.5px}.oss small{display:block;font-size:11px;color:var(--ink2);margin-top:1px}
+.osout{gap:16px}
+.oso{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:12px;align-items:center;border-radius:16px;padding:16px;text-align:left;color:var(--ink);font:inherit;cursor:pointer;border:1.5px solid transparent;
+  background:linear-gradient(135deg,rgba(40,44,90,.95),rgba(18,32,66,.95)) padding-box,linear-gradient(135deg,#87a7d0,#c18db4,#e2cad8) border-box;box-shadow:0 10px 30px -12px rgba(193,141,180,.45);transition:transform .25s var(--ease),box-shadow .25s}
+.oso:hover{transform:translateY(-3px);box-shadow:0 16px 40px -10px rgba(193,141,180,.7)}
+.oso>i{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-style:normal;font-size:22px;background:linear-gradient(135deg,rgba(135,167,208,.3),rgba(193,141,180,.35))}
+.oso b{font-size:16.5px}.oso em b{font-size:24px;background-image:linear-gradient(120deg,#e2cad8,#c18db4);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
 .osd{display:none;text-align:center;font-size:22px;color:#c18db4}
-@media(max-width:900px){.osf{grid-template-columns:1fr;gap:12px}.osd{display:block}}
+@media(max-width:960px){.osf{grid-template-columns:1fr;gap:12px;padding-top:48px}.osd{display:block}.orb{width:200px}}
+@media(prefers-reduced-motion:reduce){.orb .r1,.orb .r2,.orb .r3,.oslive i{animation:none}}
 .osst{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin-bottom:12px;scroll-margin-top:110px}.osst h4{margin:0}
 .iot{font-size:11px;font-weight:800;letter-spacing:.08em;padding:3px 8px;border-radius:6px}.iot.i{background:rgba(135,167,208,.2);color:#b7c9e2}.iot.o{background:rgba(193,141,180,.25);color:#f1dbe8}
 .osg2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.osg3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
@@ -1169,8 +1184,8 @@ const IKIND = {risk:['⚠️', 'Risk'], win:['🚀', 'Opportunity'], fix:['🔧'
 const findings = (list, sub) => `<div class="card ai mt"><div class="fh"><h4>AI findings → actions</h4><span class="note">${sub || `From the last ${R} days · ranked by expected impact`}</span></div><div class="fgrid">${list.filter(Boolean).map(x => `<article class="fd"><header><span class="fk ${x.k}">${IKIND[x.k][0]} ${IKIND[x.k][1]}</span>${x.pri ? `<span class="pill ${x.pri === 'High' ? 'low' : x.pri === 'Medium' ? 'scale' : ''}">${x.pri} priority</span>` : ''}</header><h5>${x.t}</h5><p class="ev"><b>Finding:</b> ${x.ev}</p><div class="ac"><b>→ Suggested actions</b><ol>${x.a.map(s => `<li>${s}</li>`).join('')}</ol></div><footer>${x.imp ? `<span>Impact <b>${x.imp}</b></span>` : ''}${x.conf ? `<span>Confidence <b>${x.conf}</b></span>` : ''}${x.eff ? `<span>Effort <b>${x.eff}</b></span>` : ''}</footer></article>`).join('')}</div></div>`;
 
 // ---------- views ----------
-let R = 30, tab = 'exec', st = {search:'google', sLevel:'kw', ag:0, crSort:'roas', crFmt:'all', anF:'all', anOpen:'', soc:'meta', socLevel:'camp', prog:'ttd', pLevel:'aud', ad:0, cmp:false, xp:'bid', pick:new Set(), pickKey:''};
-const TABS = [['exec','Executive'],['anom','Anomaly QA 🚨'],['search','Google & Bing'],['social','Social'],['prog','Programmatic'],['lab','Experiments 🧪'],['creative','Creatives'],['os','Operating system 🧠']];
+let R = 30, tab = 'os', st = {search:'google', sLevel:'kw', ag:0, crSort:'roas', crFmt:'all', anF:'all', anOpen:'', soc:'meta', socLevel:'camp', prog:'ttd', pLevel:'aud', ad:0, cmp:false, xp:'bid', pick:new Set(), pickKey:''};
+const TABS = [['os','Operating system 🧠'],['exec','Executive'],['anom','Anomaly QA 🚨'],['search','Google & Bing'],['social','Social'],['prog','Programmatic'],['lab','Experiments 🧪'],['creative','Creatives']];
 
 function anomalies(r) {
   const out = [];
@@ -1393,26 +1408,27 @@ function osys() {
   const sR = tot(GROUPS.Search, 'rev', R) / tot(GROUPS.Search, 'spend', R), oR = tot([...GROUPS.Social, ...GROUPS.Programmatic], 'rev', R) / tot([...GROUPS.Social, ...GROUPS.Programmatic], 'spend', R);
   const lift = sp * .06 * (sR - oR), nAn = detect(R).length, nChk = K.length * 3 * R + K.length;
   const IN = [
-    ['📊', 'Performance data', `${K.length} ad platforms · ${I(K.length * R)} platform-days`, 'os-perf'],
-    ['🌐', 'Industry & market', 'Search trends, competitor ads, platform updates', 'os-mkt'],
-    ['🎙️', 'Meetings & transcripts', `${I(calls)} calls · ${hrs.toFixed(0)} hours transcribed`, 'os-ops'],
-    ['✉️', 'Client emails', `${I(emails)} threads read and tagged`, 'os-ops'],
-    ['⭐', 'Customer reviews', '2,400 reviews mined for themes', 'os-mkt'],
-    ['🧪', 'Test results', '4 experiments: A/B, holdout, geo, bidding', 'os-std']
+    ['📊', 'Performance data', 'Spend, clicks & sales from every ad platform', K.length, 'platforms', 'os-perf', '#87a7d0'],
+    ['🌐', 'Industry & market', 'Search trends, competitor ads, platform news', 4, 'signal feeds', 'os-mkt', '#8fd1b8'],
+    ['🎙️', 'Meetings & transcripts', `${hrs.toFixed(0)} hours of client calls`, calls, 'calls', 'os-ops', '#c18db4'],
+    ['✉️', 'Client emails', 'Read, tagged and turned into to-dos', emails >= 1000 ? (emails / 1000).toFixed(1) + 'K' : emails, 'threads', 'os-ops', '#e2cad8'],
+    ['⭐', 'Customer reviews', 'Mined for what customers love and return', '2.4K', 'reviews', 'os-mkt', '#f3b46b'],
+    ['🧪', 'Test results', 'A/B, holdout, geo-lift and bidding tests', 4, 'experiments', 'os-std', '#a9b9ff']
   ];
   const OUT = [
-    ['🧭', 'Forward strategy', `Budget shifts worth +${$(lift)} / ${R}d and a 30/60/90-day roadmap`, 'os-fwd'],
-    ['📚', 'Studies', '4 test read-outs with stats, charts and decisions', 'os-std'],
-    ['💡', 'Learnings', '6 playbook rules that compound every quarter', 'os-lrn']
+    ['🧭', 'Forward strategy', 'Budget shifts and a 30/60/90-day roadmap', '+' + ksh(lift, '$'), `revenue / ${R}d`, 'os-fwd'],
+    ['📚', 'Studies', 'Test read-outs with stats, charts and decisions', 4, 'read-outs', 'os-std'],
+    ['💡', 'Learnings', 'A playbook that compounds every quarter', 6, 'rules', 'os-lrn']
   ];
-  const node = (cls, [ic, t, d, go]) => `<button type="button" class="${cls}" data-go="${go}"><i aria-hidden="true">${ic}</i><span><b>${t}</b><small>${d}</small></span></button>`;
   const flow = `<div class="osf" id="osf"><svg class="osl" aria-hidden="true"></svg>
-    <div class="osin"><span class="osh">In · everything the team sees</span>${IN.map(x => node('osi', x)).join('')}</div>
+    <div class="oslive"><i></i>Live · last run today, 6:00 AM</div>
+    <div class="osin"><span class="osh">① In · everything the team sees</span>${IN.map(([ic, t, d, n, u, go, c]) => `<button type="button" class="osi" data-go="${go}" style="--c:${c}"><i aria-hidden="true">${ic}</i><span><b>${t}</b><small>${d}</small></span><em><b>${typeof n === 'number' ? I(n) : n}</b><small>${u}</small></em></button>`).join('')}</div>
     <div class="osd" aria-hidden="true">↓</div>
-    <div class="osc"><span class="osh">The engine</span><b class="osn">Data Nancy OS</b><small>Runs daily · analyst-in-the-loop</small>
-      <ol><li><span><b>Ingest &amp; QA</b><small>${I(nChk)} checks, ${nAn} anomal${nAn === 1 ? 'y' : 'ies'} caught</small></span></li><li><span><b>Connect</b><small>Join spend, outcomes &amp; conversations</small></span></li><li><span><b>AI analysis</b><small>Claude drafts findings &amp; options</small></span></li><li><span><b>Human review</b><small>Analyst checks, edits, signs off</small></span></li></ol></div>
+    <div class="osc"><span class="osh">② The engine</span>
+      <div class="orb"><span class="org r1"></span><span class="org r2"></span><span class="org r3"></span><div class="orbin"><b class="osn">Data Nancy<br>OS</b><small>${I(nChk)} checks / run</small></div></div>
+      <ol class="oss"><li><b>Ingest &amp; QA</b><small>${nAn} anomal${nAn === 1 ? 'y' : 'ies'} caught</small></li><li><b>Connect</b><small>spend × outcomes × talk</small></li><li><b>AI analysis</b><small>Claude drafts options</small></li><li><b>Human review</b><small>analyst signs off</small></li></ol></div>
     <div class="osd" aria-hidden="true">↓</div>
-    <div class="osout"><span class="osh">Out · what the client gets</span>${OUT.map(x => node('oso', x)).join('')}</div></div>`;
+    <div class="osout"><span class="osh">③ Out · what the client gets</span>${OUT.map(([ic, t, d, n, u, go]) => `<button type="button" class="oso" data-go="${go}"><i aria-hidden="true">${ic}</i><span><b>${t}</b><small>${d}</small></span><em><b>${n}</b><small>${u}</small></em></button>`).join('')}</div></div>`;
   const tag = (t, h, id) => `<div class="osst" id="${id}"><span class="iot ${t === 'IN' ? 'i' : 'o'}">${t}</span><h4>${h}</h4></div>`;
   const research = [
     ['Market', 'Searches for “rain jacket” and “waterproof boots” peak Oct–Dec; core-term demand is ~14% above last year.', 'Raise Search caps before the late-November peak.'],
@@ -1461,15 +1477,21 @@ function osAfter() {
   const svg = box.querySelector('.osl');
   const draw = () => {
     if (!box.isConnected) return;
-    if (innerWidth < 900) { svg.innerHTML = ''; return; }
-    const b = box.getBoundingClientRect(), c = box.querySelector('.osc').getBoundingClientRect();
+    if (innerWidth < 960) { svg.innerHTML = ''; return; }
+    const b = box.getBoundingClientRect(), o = box.querySelector('.orb').getBoundingClientRect();
     svg.setAttribute('viewBox', `0 0 ${b.width} ${b.height}`);
-    const cy = c.top - b.top + c.height / 2, link = (x1, y1, x2, y2, k, d) => { const m = (x1 + x2) / 2, p = `M${x1.toFixed(1)},${y1.toFixed(1)} C${m.toFixed(1)},${y1.toFixed(1)} ${m.toFixed(1)},${y2.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}`; return `<path class="lk" d="${p}"/><path class="fl ${k}" style="animation-delay:${d}s" d="${p}"/>`; };
-    let g = '';
-    const ins = box.querySelectorAll('.osi'), outs = box.querySelectorAll('.oso');
-    ins.forEach((n, i) => { const r = n.getBoundingClientRect(); g += link(r.right - b.left, r.top - b.top + r.height / 2, c.left - b.left, cy + (i - (ins.length - 1) / 2) * 12, 'in', -i * .27); });
-    outs.forEach((n, i) => { const r = n.getBoundingClientRect(); g += link(c.right - b.left, cy + (i - (outs.length - 1) / 2) * 16, r.left - b.left, r.top - b.top + r.height / 2, 'out', -i * .4); });
-    svg.innerHTML = g;
+    const cx = o.left - b.left + o.width / 2, cy = o.top - b.top + o.height / 2, rad = o.width / 2 + 4;
+    let defs = '<defs><filter id="osg" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>', g = '', k = 0;
+    const link = (x1, y1, x2, y2, c1, c2, dir, i) => {
+      const m = (x1 + x2) / 2, p = `M${x1.toFixed(1)},${y1.toFixed(1)} C${m.toFixed(1)},${y1.toFixed(1)} ${m.toFixed(1)},${y2.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}`, id = 'osgr' + k++;
+      defs += `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${x1}" y1="0" x2="${x2}" y2="0"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient>`;
+      g += `<path d="${p}" fill="none" stroke="url(#${id})" stroke-width="${dir === 'out' ? 7 : 5}" opacity=".12"/><path d="${p}" fill="none" stroke="url(#${id})" stroke-width="${dir === 'out' ? 2.2 : 1.6}" opacity=".75"/>`;
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) for (let j = 0; j < 2; j++) g += `<circle r="${dir === 'out' ? 3.6 : 2.8}" fill="${j ? c2 : '#fff'}" filter="url(#osg)"><animateMotion dur="${(2.6 + (i % 3) * .35).toFixed(2)}s" begin="${(-i * .45 - j * 1.3).toFixed(2)}s" repeatCount="indefinite" path="${p}"/></circle>`;
+    };
+    const ins = [...box.querySelectorAll('.osi')], outs = [...box.querySelectorAll('.oso')];
+    ins.forEach((n, i) => { const r = n.getBoundingClientRect(), a = Math.PI + (i - (ins.length - 1) / 2) * .17; link(r.right - b.left, r.top - b.top + r.height / 2, cx + Math.cos(a) * rad, cy - Math.sin(a) * rad, n.style.getPropertyValue('--c').trim() || '#87a7d0', '#c18db4', 'in', i); });
+    outs.forEach((n, i) => { const r = n.getBoundingClientRect(), a = (i - (outs.length - 1) / 2) * -.3; link(cx + Math.cos(a) * rad, cy - Math.sin(a) * rad, r.left - b.left, r.top - b.top + r.height / 2, '#c18db4', '#e2cad8', 'out', i); });
+    svg.innerHTML = defs + '</defs>' + g;
   };
   draw(); setTimeout(draw, 900);
   if (box._ro) box._ro.disconnect(); box._ro = new ResizeObserver(draw); box._ro.observe(box);
