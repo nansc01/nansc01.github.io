@@ -24,8 +24,8 @@ h1,h2,h3{font-family:Sora,system-ui,sans-serif;font-weight:600;letter-spacing:-.
 h2{font-size:clamp(28px,3.4vw,40px)}
 a{color:#b7c9e2}
 .grad{background:linear-gradient(90deg,#b7c9e2,#c18db4);-webkit-background-clip:text;background-clip:text;color:transparent}
-.wrap{max-width:1240px;margin:0 auto}
-.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1640px;margin:0 auto}
+.band{padding:clamp(28px,4vw,64px) max(2.5vw,16px)}
 .lede{color:var(--ink2);max-width:68ch;margin:10px 0 0}
 .num{font-variant-numeric:tabular-nums;white-space:nowrap}
 .scroll{overflow-x:auto}
@@ -53,7 +53,7 @@ button{font:inherit;color:inherit}
 
 <style>
 .nav{position:sticky;top:0;z-index:5;background:rgba(14,31,47,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;gap:8px 22px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+.nav .wrap{display:flex;align-items:center;gap:8px 22px;flex-wrap:wrap;padding:12px max(2.5vw,16px)}
 .nav .logo{margin-right:auto;color:var(--ink)}
 .nav a[aria-current]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--cyan)}
 .nav b{font-family:Sora,system-ui,sans-serif;font-weight:600;font-size:18px;}
@@ -1239,7 +1239,7 @@ const findings = (list, sub) => `<div class="card ai mt"><div class="fh"><h4>AI 
 
 // ---------- views ----------
 let R = 30, tab = 'os', st = {search:'google', sLevel:'kw', ag:0, crSort:'roas', crFmt:'all', anF:'all', anOpen:'', soc:'meta', socLevel:'camp', prog:'ttd', pLevel:'aud', ad:0, cmp:false, xp:'bid', pick:new Set(), pickKey:''};
-const TABS = [['os','Operating system 🧠'],['exec','Executive'],['anom','Anomaly QA 🚨'],['search','Google & Bing'],['social','Social'],['prog','Programmatic'],['lab','Experiments 🧪'],['creative','Creatives']];
+const TABS = [['os','Operating system'],['exec','Executive'],['anom','Anomaly QA'],['search','Google & Bing'],['social','Social'],['prog','Programmatic'],['lab','Experiments'],['creative','Creatives']];
 
 function anomalies(r) {
   const out = [];
