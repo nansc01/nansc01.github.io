@@ -299,6 +299,14 @@ table.tight td,table.tight th{padding-top:7px;padding-bottom:7px}
 .stp b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2);margin-bottom:4px}.stp p{margin:0;font-size:13.5px;line-height:1.5}
 @media(max-width:900px){.stps{grid-template-columns:1fr;gap:14px}.stps::before{left:13px;right:auto;top:14px;bottom:14px;width:2px;height:auto}.stp{padding-left:40px}.stp .sn{position:absolute;left:0;top:0}}
 .page > .band:not(.band ~ .band){padding-top:28px}@media(max-width:700px){.page > .band:not(.band ~ .band){padding-top:18px}}
+.pq{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);gap:12px;margin:0 0 20px;padding:16px;border-radius:16px;background:linear-gradient(120deg,rgba(135,167,208,.14),rgba(193,141,180,.12));border:1px solid rgba(193,141,180,.3)}
+.pq span{display:block;font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.pq-q span{color:#e2cad8}.pq-q b{display:block;font:600 21px/1.25 Sora,system-ui,sans-serif;letter-spacing:-.01em;text-wrap:balance}
+.pq-c{border-radius:12px;padding:11px 13px;background:rgba(14,27,60,.55)}.pq-c p{margin:0;font-size:13.5px;line-height:1.5;color:var(--ink2)}
+.pq-c.pain{border-left:3px solid #f08a8a}.pq-c.pain span{color:#f3a6a6}.pq-c.fix{border-left:3px solid #8fd1b8}.pq-c.fix span{color:#8fd1b8}
+@media(max-width:900px){.pq{grid-template-columns:1fr}.pq-q b{font-size:18px}}
+.qk{display:block;font-size:13px;font-weight:700;color:#e2cad8;margin:0 0 3px}.qk::before{content:"Q · ";color:#c18db4}
+.osst .qk{margin:0 0 2px}
 /* operating system tab */
 .osf{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,.8fr) minmax(0,1fr);gap:14px 96px;align-items:center;padding:44px 26px 28px;border-radius:22px;overflow:hidden;isolation:isolate;
   background:radial-gradient(ellipse 38% 62% at 50% 52%,rgba(193,141,180,.22),transparent 70%),radial-gradient(ellipse 30% 50% at 8% 40%,rgba(135,167,208,.12),transparent 70%),linear-gradient(160deg,#122447,#0d1a35 60%,#101f3c);
@@ -1950,9 +1958,23 @@ function xlab() {
 const VIEWS = {exec:[exec, execAfter], anom:[anoms], search:[search], social:[social, socialAfter], prog:[prog], lab:[xlab], creative:[creatives], os:[osys, osAfter], ops:[osys, osAfter], research:[osys, osAfter], forward:[osys, osAfter]};
 const tabsEl = document.getElementById('tabs'), view = document.getElementById('view');
 tabsEl.innerHTML = TABS.map(([k, n]) => `<button role="tab" id="t-${k}" data-t="${k}" aria-selected="${k === tab}">${n}</button>`).join('');
+// ===== problem-first framing: every tab and section opens with a question =====
+const PQ = {
+  os:['How does a pile of data, calls and emails become a plan?', 'Insights live in six places: ad platforms, call notes, inboxes, reviews and test decks. Nobody connects them, so strategy runs on gut feel.', 'One system pulls every input together, checks it, and turns it into a forward strategy, studies and a playbook.'],
+  exec:['Are we on track, and where should leadership focus?', 'Leaders get 20 platform reports with 20 definitions of a conversion, and still no clear answer.', 'One blended view of spend, revenue and ROAS, with a written summary of what moved, why, and what to do.'],
+  anom:['Can we trust these numbers before the client sees them?', 'A broken pixel or a CPA spike can go unnoticed for a week, burning budget and credibility.', 'Auto-QA checks every platform every day and explains each alert with a likely cause and a fix.'],
+  search:['Which searches make money, and which waste it?', 'Budget leaks into irrelevant keywords and tired ad copy, and Performance Max hides where the money goes.', 'Keyword, ad copy and PMax channel breakdowns with clear keep, fix or pause calls.'],
+  social:['Which audiences and creatives are worth scaling?', 'Social platforms over-report results, and creative fatigues before anyone notices.', 'Side-by-side comparisons, fatigue signals and budget-shift recommendations.'],
+  prog:['Is upper-funnel spend driving sales, or just impressions?', 'Programmatic and CTV look weak on last click, so they get cut even when they work.', 'Delivery, quality and incrementality views that show what each channel really contributes.'],
+  lab:['How do we know a change worked and wasn’t luck?', 'Teams change bids and creative on hunches, then call tests too early.', 'Controlled bidding, A/B, holdout and geo-lift tests, each with the stats and a decision.'],
+  creative:['Which creative should we make more of?', 'Creative calls are made on taste, and winners fatigue before anyone checks.', 'Every asset ranked by ROAS, with fatigue flags and ideas for the next brief.']
+};
+const pqBar = t => { const p = PQ[t]; return p ? `<div class="pq"><div class="pq-q"><span>The question</span><b>${p[0]}</b></div><div class="pq-c pain"><span>Pain point</span><p>${p[1]}</p></div><div class="pq-c fix"><span>How this tab solves it</span><p>${p[2]}</p></div></div>` : ''; };
+const SQ = [['AI summary', 'What changed, and what should we do about it?'], ['AI notes', 'What would a senior analyst flag here?'], ['Ad preview', 'What does the customer actually see?'], ['Headlines', 'Which messages earn the click?'], ['Descriptions', 'Which proof points convert?'], ['Where Performance Max', 'Where is PMax really spending our money?'], ['Keywords', 'Which keywords make money, and which waste it?'], ['Responsive search ads', 'Which ads should we keep, fix or pause?'], ['Performance Max asset groups', 'Which themes and audiences drive PMax?'], ['Image & video assets', 'Which creatives carry this asset group?'], ['ROAS by', 'Where should the next dollar go?'], ['Performance explorer', 'Where exactly is performance coming from?'], ['Roadmap', 'What do we do next, and when?'], ['Operations pulse', 'What are clients worried about right now?'], ['Market, customer', 'What is changing outside our ad accounts?'], ['Forward strategy', 'How do we grow without raising the budget?'], ['Studies', 'What have we proven, not just assumed?'], ['Learnings', 'What should we never have to learn twice?']];
+const addQ = () => view.querySelectorAll('h4').forEach(h => { if (h.previousElementSibling?.classList.contains('qk')) return; const t = h.textContent.trim(), m = SQ.find(([k]) => t.startsWith(k)); if (m) h.insertAdjacentHTML('beforebegin', `<span class="qk">${m[1]}</span>`); });
 function render() {
   if (tab === 'ops' || tab === 'research' || tab === 'forward') tab = 'os';
-  const [f, after] = VIEWS[tab]; view.innerHTML = f(); after && after();
+  const [f, after] = VIEWS[tab]; view.innerHTML = pqBar(tab) + f(); addQ(); after && after();
   for (const b of tabsEl.children) b.setAttribute('aria-selected', b.dataset.t === tab);
 }
 tabsEl.onclick = e => { const b = e.target.closest('button'); if (b) { tab = b.dataset.t; render(); } };
@@ -1983,10 +2005,11 @@ const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const FACTS = [
   'I turn 20+ ad platforms of chaos into dashboards that explain themselves.',
   'Retired Power BI, hired Claude. Nobody misses the refresh button.',
-  'My dashboards write their own commentary, so Monday mornings are quieter.',
   'Saved the team 5–10 hours a week. That is a lot of coffee.',
   'Cut database costs 28%, mostly by asking queries to calm down.',
-  'Every platform has its own idea of what "spend" means. I translate.',
+  'Every platform has its own idea of what a "conversion" means. I translate.',
+  'Bid strategies are hypotheses. I test tCPA targets until the data agrees.',
+  'No API? No problem. If it lands in an inbox, my script gets it into the database.',
   'CPA spikes get flagged before anyone has finished their coffee.',
   '20 dashboards across 7 industries, from hiking boots to streaming.',
   'Passed all four CPA exam sections, so yes, the numbers add up.'
