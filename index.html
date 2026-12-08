@@ -236,6 +236,67 @@ button{font:inherit;color:inherit}
 .ai{background:linear-gradient(160deg,rgba(135,167,208,.18),rgba(193,141,180,.07));border-color:rgba(193,141,180,.3)}
 .ai h4::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);margin-right:8px}
 .ai ul{margin:0;padding-left:18px}.ai li{margin:6px 0;font-size:14px}
+/* platform-tab compare + head-to-head */
+.cbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin:0 0 10px}.cbar .note{margin:0;font-size:13px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}th.pk,td.pk{width:28px;min-width:0!important;padding-right:0!important}th.pk+th,td.pk+td{text-align:left;white-space:normal;min-width:14em}.pk input{width:16px;height:16px;accent-color:#c18db4;cursor:pointer;vertical-align:middle}.pk input:disabled{opacity:.3;cursor:not-allowed}
+.cv{display:block}
+.h2h{border:1px solid rgba(193,141,180,.35);border-radius:12px;padding:12px 14px;margin:0 0 12px;background:rgba(193,141,180,.06)}
+.h2hh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:10px}.h2hh h4{margin:0}
+.lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--ink2)}.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.clr{margin-left:auto;border:1px solid var(--line);background:none;color:var(--ink2);border-radius:99px;padding:4px 12px;cursor:pointer;font:inherit;font-size:13px}.clr:hover{color:var(--ink)}
+.hms{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px 18px}
+.hm>span{display:block;font-size:12px;color:var(--ink2);margin-bottom:4px}
+.hb{display:grid;grid-template-columns:minmax(0,1fr) 5.2em;align-items:center;gap:8px;font-size:13px;margin:4px 0}
+.hb i{display:block;height:8px;border-radius:99px;opacity:.45}.hb b{font-weight:600;color:var(--ink2);text-align:right}.hb.win i{opacity:1}.hb.win b{color:var(--ink)}.hb.win b::after{content:" ★";color:#e2cad8}
+/* RSA detail */
+.rsa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px;border-top:1px solid var(--line);padding-top:16px}@media(max-width:900px){.rsa{grid-template-columns:1fr}}
+.rsa h5{margin:16px 0 6px;font-size:13px;color:var(--ink2);font-weight:600}
+.serp{background:#fff;color:#202124;border-radius:12px;padding:14px 16px;font-family:Arial,system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.serp .spn{font-size:12px;font-weight:700}.su{display:flex;gap:10px;align-items:center;margin:6px 0 4px}
+.su i{width:26px;height:26px;flex:none;border-radius:50%;background:#0e1b48;color:#e2cad8;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:13px}
+.su span{display:grid}.su b{font-size:14px;font-weight:400}.su small{font-size:12px;color:#4d5156}
+.serp .shl{margin:4px 0;font-size:19px;line-height:1.3;color:#1a0dab}.serp .sd{margin:0;font-size:14px;line-height:1.55;color:#4d5156}
+.sls{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px}.sls span{font-size:14px;color:#1a0dab}
+.cmb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;font-size:13px;padding:7px 0;border-bottom:1px solid var(--line)}.cmb b{color:#e2cad8;font-weight:600;white-space:nowrap}
+.astr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:14px;font-size:13px;color:var(--ink2)}
+.chc{display:block;color:var(--ink3);font-size:11px;margin-top:2px}
+table.tight td,table.tight th{padding-top:7px;padding-bottom:7px}
+.tmb.tx{display:grid;place-items:center;background:linear-gradient(135deg,#27425d,#0e1b48)}.tmb.tx em{font-style:normal;font-weight:700;font-size:13px;color:#e2cad8}
+.th.tx{display:grid;place-items:center;padding:30px 12px 30px;background:linear-gradient(135deg,#27425d,#0e1b48)}.th.tx q{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;line-height:1.35;text-align:center;color:var(--ink);font-weight:600}
+/* findings → actions */
+.fh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;margin-bottom:12px}.fh h4{margin:0}.fh .note{margin:0;font-size:13px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.fd{border:1px solid var(--line);border-radius:12px;padding:13px 15px;background:rgba(14,31,47,.5);display:flex;flex-direction:column;gap:9px}
+.fd header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.fk{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink2)}
+.fk.risk{color:var(--red)}.fk.win,.fk.ok{color:var(--good)}.fk.fix{color:#fbbf24}.fk.test{color:#87a7d0}
+.fd h5{margin:0;font-size:15px;line-height:1.35;font-weight:650}
+.fd .ev{margin:0;font-size:13px;color:var(--ink2);line-height:1.55}.fd .ev>b:first-child{color:var(--ink)}
+.fd .ac{border-left:2px solid var(--cyan);padding:2px 0 2px 11px}.fd .ac>b{font-size:12px;color:#e2cad8;text-transform:uppercase;letter-spacing:.05em}
+.fd ol{margin:5px 0 0;padding-left:18px}.ai .fd li{font-size:13px;line-height:1.5;margin:3px 0}
+.fd footer{margin-top:auto;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--ink2);border-top:1px solid var(--line);padding-top:9px}.fd footer b{color:var(--ink);font-weight:600}
+/* experiments lab */
+.xg{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px}@media(max-width:960px){.xg{grid-template-columns:1fr}}
+.xc{width:100%;height:auto;display:block;overflow:visible}.xc .ax{font-size:11px;fill:var(--ink2)}.xc .an2{font-size:11.5px;fill:#e2cad8;font-weight:600}
+.xlg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--ink2);margin-top:8px}.xlg i{display:inline-block;width:16px;height:3px;border-radius:2px;margin-right:6px;vertical-align:3px}
+.xlg i.dk{width:11px;height:11px;border-radius:50%;vertical-align:-1px}.xlg i.dk.r{border:2px solid #87a7d0}.xlg i.dk.i{background:#c18db4}
+.sw{display:inline-block;width:10px;height:10px;border-radius:3px;flex:none}
+.pbar{display:inline-block;width:46px;height:6px;border-radius:99px;background:rgba(135,167,208,.15);margin-right:8px;vertical-align:middle;overflow:hidden}.pbar i{display:block;height:100%;background:var(--good)}
+.dmb{display:grid;gap:11px}.dmr{display:grid;grid-template-columns:minmax(7em,11em) minmax(0,1fr) 3.6em;gap:12px;align-items:center;font-size:13px}.dmr b{text-align:right}
+.dtr{position:relative;height:18px}.dtr::before{content:"";position:absolute;left:0;right:0;top:8px;height:2px;background:rgba(135,167,208,.12)}
+.dtr .ln{position:absolute;top:7px;height:4px;border-radius:2px;opacity:.75}.dtr .d{position:absolute;top:2px;width:14px;height:14px;margin-left:-7px;border-radius:50%}
+.dtr .d.r{border:2px solid #87a7d0;background:#0e1f2f}.dtr .d.i{background:#c18db4;box-shadow:0 0 8px rgba(193,141,180,.6)}
+.dax{display:flex;justify-content:space-between;margin:8px 3.6em 0 calc(min(11em,30%) + 12px);font-size:11px;color:var(--ink3)}
+.stkw{margin:0 0 14px}.stkw>span{display:block;font-size:12px;color:var(--ink2);margin-bottom:5px}
+.stk{display:flex;height:34px;border-radius:8px;overflow:hidden;font-size:12px;font-weight:600}.stk span{display:grid;place-items:center;color:#0e1b48;white-space:nowrap;overflow:hidden;padding:0 6px}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}.kv div{border:1px solid var(--line);border-radius:10px;padding:8px 10px}.kv span{display:block;font-size:12px;color:var(--ink2)}.kv b{font-size:17px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dw{display:grid;gap:12px}.dwr{display:grid;grid-template-columns:minmax(7em,10em) minmax(0,1fr) 4.2em;gap:10px;align-items:center;font-size:13px}.dwr b{text-align:right}
+.dwt{position:relative;height:18px;background:linear-gradient(90deg,transparent,rgba(135,167,208,.08),transparent)}.dwt .w{position:absolute;top:8px;height:3px;border-radius:2px}.dwt .p{position:absolute;top:2px;width:14px;height:14px;margin-left:-7px;border-radius:50%;border:2px solid #0e1f2f}
+.tmap{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));grid-auto-rows:minmax(54px,auto);gap:6px}
+.tmap div{border-radius:8px;display:grid;place-content:center;text-align:center;font-size:11px;line-height:1.25;padding:4px;color:var(--ink)}
+.tmap .c{background:rgba(135,167,208,.1);color:var(--ink3);border:1px dashed rgba(135,167,208,.25)}.tmap b{display:block;font-size:13px;color:#fff}
+@media(max-width:640px){.dmr{grid-template-columns:minmax(0,1fr) 3.6em;gap:4px 10px}.dmr>span:first-child{grid-column:1/-1}.dax{margin:8px 3.6em 0 0}.stk span{font-size:11px;text-overflow:ellipsis}.dwr{grid-template-columns:minmax(0,1fr) 4.2em}.dwr>span:first-child{grid-column:1/-1}}@media(max-width:640px){.tmap{gap:3px;grid-auto-rows:minmax(44px,auto)}.tmap div{font-size:9px;padding:2px}.tmap b{font-size:11px}}
 .fig{position:relative;min-height:260px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
 svg text{font:14px Inter,sans-serif;fill:var(--ink2);paint-order:stroke;stroke:#0e1b48;stroke-width:4px}
 .tip{position:absolute;pointer-events:none;background:#f4edf2;color:#0e1f2f;font-size:14px;padding:6px 9px;border-radius:6px;white-space:nowrap;display:none;z-index:2}
@@ -981,21 +1042,52 @@ function line(el, series, r, fmt, h = 0) {
   if (el._ro) el._ro.disconnect(); el._ro = new ResizeObserver(draw); el._ro.observe(s);
 }
 const bars = (items, fmt, color = '--blue') => { const m = Math.max(...items.map(x => x[1])); return `<div class="rows">${items.map(([n, v, extra]) => `<div class="row"><span>${n}</span><div class="track"><div class="fill" style="width:${(v / m * 100).toFixed(1)}%;background:var(${color})"></div></div><span class="num">${fmt(v)}${extra || ''}</span></div>`).join('')}</div>`; };
-const table = (cols, rows, cls = '') => `<div class="scroll"><table class="${cls}"><thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
+const table = (cols, rows, cls = '') => `<div class="scroll"><table class="${cls}"><thead><tr>${cols.map(c => c === '' ? '<th class="pk"><span class="sr">Compare</span></th>' : `<th>${c}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
 
 // ---------- entity rows that add up to platform totals ----------
-function split(k, r, items) {           // items: [name, spendShare, effMult, extra]
-  const sp = sum(P[k].spend, r), cv = sum(P[k].conv, r), rv = sum(P[k].rev, r);
+const hs = s => { let h = 7; for (const ch of String(s)) h = (h * 31 + ch.charCodeAt(0)) | 0; return Math.abs(h); };
+const drift = n => .84 + .32 * (hs(n) % 1000) / 1000;
+function split(k, r, items) {           // items: [name, spendShare, effMult, extra]; adds prior-period values in .p
+  const Pk = P[k], sp = sum(Pk.spend, r), cv = sum(Pk.conv, r), rv = sum(Pk.rev, r);
+  const sp0 = sum(Pk.spend, r, r), cv0 = sum(Pk.conv, r, r), rv0 = sum(Pk.rev, r, r);
   const w = items.reduce((a, x) => a + x[1] * x[2], 0);
-  return items.map(([n, sh, ef, ex]) => {
-    const s = sp * sh, c = cv * sh * ef / w, v = rv * sh * ef / w, im = s / P[k].cpm * 1000 * (ex?.cpmM || 1), cl = im * P[k].ctr * (ex?.ctrM || 1);
-    return {n, s, c, v, im, cl, ex: ex || {}};
+  const sh0 = items.map(x => x[1] * (.9 + .2 * (hs(x[0] + 's') % 100) / 100)), shT = sh0.reduce((a, b) => a + b, 0);
+  const w0 = items.reduce((a, x, i) => a + sh0[i] / shT * x[2] * drift(x[0]), 0);
+  return items.map(([n, sh, ef, ex], i) => {
+    const s = sp * sh, c = cv * sh * ef / w, v = rv * sh * ef / w, im = s / Pk.cpm * 1000 * (ex?.cpmM || 1), cl = im * Pk.ctr * (ex?.ctrM || 1);
+    const q = sh0[i] / shT, e0 = ef * drift(n), s0 = sp0 * q, im0 = s0 / Pk.cpm * 1000 * (ex?.cpmM || 1);
+    return {n, s, c, v, im, cl, ex: ex || {}, p:{s:s0, c:cv0 * q * e0 / w0, v:rv0 * q * e0 / w0, im:im0, cl:im0 * Pk.ctr * (ex?.ctrM || 1) * (.92 + .16 * (hs(n + 'c') % 100) / 100)}};
   });
 }
+// ---------- platform-tab comparison: prior-period deltas + pick rows for a head-to-head ----------
+const MC = {
+  spend:['Spend', x => x.s, v => $(v)], impr:['Impr.', x => x.im, I], clicks:['Clicks', x => x.cl, I], ctr:['CTR', x => x.cl / x.im, v => pc(v, 2)],
+  conv:['Conv.', x => x.c, I], cvr:['Conv. rate', x => x.c / x.cl, v => pc(v, 2)], cpa:['CPA', x => x.s / x.c, v => $2(v), 1],
+  roas:['ROAS', x => x.v / x.s, x2], cpc:['CPC', x => x.s / x.cl, v => $2(v), 1]
+};
+const dlt = (cur, pri, inv) => { if (!st.cmp || !pri) return ''; const c = cur / pri - 1, good = inv ? c < 0 : c > 0; return `<span class="cd ${Math.abs(c) < .005 ? '' : good ? 'up' : 'dn'}">${c >= 0 ? '▲' : '▼'} ${pc(Math.abs(c))}</span>`; };
+const mc = (x, k) => { const [, g, f, inv] = MC[k]; return `<td><span class="cv">${f(g(x))}</span>${dlt(g(x), x.p ? g(x.p) : 0, inv)}</td>`; };
+const LVK = {search:['search','sLevel'], social:['soc','socLevel'], prog:['prog','pLevel']};
+function pick() { const [a, b] = LVK[tab] || ['', '']; const key = tab + st[a] + st[b]; if (st.pickKey !== key) { st.pickKey = key; st.pick = new Set(); } return st.pick; }
+const pk = x => { const s = pick(), on = s.has(x.n); return `<td class="pk"><input type="checkbox" data-pick="${esc(x.n)}"${on ? ' checked' : ''}${!on && s.size >= 4 ? ' disabled' : ''} aria-label="Select ${esc(x.n)} for head-to-head"></td>`; };
+const short = n => n.length > 32 ? n.slice(0, 31) + '…' : n;
+const cmpBar = () => `<div class="cbar"><div class="chips" id="cmpc"><button data-c="1" aria-pressed="${!!st.cmp}">⇄ Compare vs prior ${R} days</button></div><span class="note">☑ Tick 2–4 rows for a head-to-head</span></div>`;
+const HC = ['#87a7d0', '#c18db4', '#e2cad8', '#8fd1b8'];
+function h2h(rows) {
+  const sel = rows.filter(x => pick().has(x.n)); if (sel.length < 2) return '';
+  const blocks = ['roas', 'cpa', 'ctr', 'cvr', 'spend'].map(k => { const [n, g, f, inv] = MC[k], vals = sel.map(g), mx = Math.max(...vals), best = inv ? Math.min(...vals) : mx;
+    return `<div class="hm"><span>${n}${inv ? ' · lower is better' : ''}</span>${sel.map((x, i) => `<div class="hb${vals[i] === best && k !== 'spend' ? ' win' : ''}"><i style="width:${(vals[i] / mx * 100).toFixed(1)}%;background:${HC[i]}"></i><b>${f(vals[i])}</b></div>`).join('')}</div>`; }).join('');
+  const srt = [...sel].sort((p, q) => q.v / q.s - p.v / p.s), a = srt[0], b = srt.at(-1);
+  return `<div class="h2h"><div class="h2hh"><h4>Head-to-head</h4><div class="lg">${sel.map((x, i) => `<span><i style="background:${HC[i]}"></i>${esc(short(x.n))}</span>`).join('')}</div><button class="clr" type="button" data-clr="1">Clear</button></div><div class="hms">${blocks}</div>
+  <p class="note"><b>${esc(short(a.n))}</b> returns ${pc(a.v / a.s / (b.v / b.s) - 1, 0)} more revenue per dollar than <b>${esc(short(b.n))}</b> at ${$2(a.s / a.c)} vs ${$2(b.s / b.c)} CPA. Moving 10% of the weaker budget (${$(b.s * .1)}) would add about ${$(b.s * .1 * (a.v / a.s - b.v / b.s) * .7)} in revenue, allowing for diminishing returns.</p></div>`;
+}
+// ---------- AI findings → actions ----------
+const IKIND = {risk:['⚠️', 'Risk'], win:['🚀', 'Opportunity'], fix:['🔧', 'Fix'], test:['🧪', 'Test next'], ok:['✅', 'Check passed']};
+const findings = (list, sub) => `<div class="card ai mt"><div class="fh"><h4>AI findings → actions</h4><span class="note">${sub || `From the last ${R} days · ranked by expected impact`}</span></div><div class="fgrid">${list.filter(Boolean).map(x => `<article class="fd"><header><span class="fk ${x.k}">${IKIND[x.k][0]} ${IKIND[x.k][1]}</span>${x.pri ? `<span class="pill ${x.pri === 'High' ? 'low' : x.pri === 'Medium' ? 'scale' : ''}">${x.pri} priority</span>` : ''}</header><h5>${x.t}</h5><p class="ev"><b>Finding:</b> ${x.ev}</p><div class="ac"><b>→ Suggested actions</b><ol>${x.a.map(s => `<li>${s}</li>`).join('')}</ol></div><footer>${x.imp ? `<span>Impact <b>${x.imp}</b></span>` : ''}${x.conf ? `<span>Confidence <b>${x.conf}</b></span>` : ''}${x.eff ? `<span>Effort <b>${x.eff}</b></span>` : ''}</footer></article>`).join('')}</div></div>`;
 
 // ---------- views ----------
-let R = 30, tab = 'exec', st = {search:'google', sLevel:'kw', ag:0, crSort:'roas', crFmt:'all', anF:'all', anOpen:'tiktokcpa', soc:'meta', socLevel:'camp', prog:'ttd', pLevel:'aud'};
-const TABS = [['exec','Executive'],['anom','Anomaly QA 🚨'],['search','Google & Bing'],['social','Social'],['prog','Programmatic'],['creative','Creatives'],['ops','Operations'],['research','Research & strategy'],['forward','Forward strategy']];
+let R = 30, tab = 'exec', st = {search:'google', sLevel:'kw', ag:0, crSort:'roas', crFmt:'all', anF:'all', anOpen:'tiktokcpa', soc:'meta', socLevel:'camp', prog:'ttd', pLevel:'aud', ad:0, cmp:false, xp:'bid', pick:new Set(), pickKey:''};
+const TABS = [['exec','Executive'],['anom','Anomaly QA 🚨'],['search','Google & Bing'],['social','Social'],['prog','Programmatic'],['lab','Experiments 🧪'],['creative','Creatives'],['ops','Operations'],['research','Research & strategy'],['forward','Forward strategy']];
 
 function anomalies(r) {
   const out = [];
@@ -1046,37 +1138,88 @@ const KW = {
   bing:[['northpeak','Exact',.14,2.6,{ctrM:3,is:.91}],['waterproof hiking boots','Phrase',.26,1.1,{is:.72}],['womens hiking boots','Exact',.2,1.05,{is:.69}],['rain jacket','Broad',.22,.85,{is:.55}],['hiking backpack','Broad',.18,.75,{is:.48}]]
 };
 const ADS = [['Waterproof Boots Built for Mud | Free Returns','RSA',.3,1.2],['Rain Shells From $129 | Northpeak Outdoor','RSA',.24,1.0],['Trail-Tested Gear | Ships Free Over $75','RSA',.26,.95],['Winter Sale: 25% Off Down Jackets','RSA',.2,.85]];
-const AG = [
-  ['Footwear · Fall', .42, 1.15, [['Headline','Waterproof boots that stay dry','Best'],['Headline','Free returns, 60 days','Good'],['Image','Boots in mud, close-up','Best'],['Video','15s mud test','Good'],['Description','Lugged soles and seam-sealed leather.','Low']]],
-  ['Outerwear · Rain', .33, .95, [['Headline','Rain shells from $129','Good'],['Image','Hiker on ridge in rain','Best'],['Image','Flat lay, three colors','Low'],['Video','30s storm test','Good'],['Description','Packs into its own pocket.','Good']]],
-  ['Packs & gear', .25, .8, [['Headline','Packs built for long days','Good'],['Image','Pack on trail, golden hour','Good'],['Image','Product on white','Low'],['Description','Lifetime warranty on every pack.','Learning']]]
+const RSA = [
+  {str:'Excellent', path:'boots/waterproof', sl:["Women's Boots","Men's Boots",'Free Returns','Fit Guide'],
+   h:[['Waterproof Boots Built for Mud','Best',1],['Free Returns for 60 Days','Best'],['Rated 4.8 by 12,000 Hikers','Best'],['Seam-Sealed Leather Uppers','Good'],['Northpeak Official Site','Good'],['Ships Free Over $75','Good'],["Shop Women's & Men's Sizes",'Low']],
+   d:[['Lugged soles grip wet rock. Seam-sealed leather keeps feet dry for 10+ trail miles.','Best'],['Try them on the trail. Free returns for 60 days, no questions asked.','Good'],['Built in Portland, tested in the Cascades. Find your fit today.','Low']]},
+  {str:'Good', path:'jackets/rain', sl:['Rain Shells','Packable Layers','Size Guide','Warranty'],
+   h:[['Rain Shells From $129','Best',1],['Northpeak Outdoor','Good',2],['Packs Into Its Own Pocket','Best'],['3-Layer Waterproof Shell','Good'],['Stay Dry on Every Trail','Good'],['New Fall Colors Are Here','Low']],
+   d:[['Fully taped 3-layer shell that weighs 11 oz and packs into its own chest pocket.','Good'],['Pit zips, a helmet-ready hood and a lifetime warranty on every seam.','Best']]},
+  {str:'Good', path:'gear', sl:['Backpacks','Trail Shoes','Free Shipping','Store Locator'],
+   h:[['Trail-Tested Gear','Good',1],['Ships Free Over $75','Best'],['Lifetime Warranty','Best'],['Packs, Shells & Boots','Good'],['Gear Built for Long Days','Good'],['Outdoor Gear Sale','Low']],
+   d:[['Everything we sell is tested on 500+ miles of trail before it ships.','Good'],['Free shipping over $75 and free returns for 60 days.','Good']]},
+  {str:'Average', path:'sale/down', sl:['Down Jackets','Sale','Gift Cards'],
+   h:[['Winter Sale: 25% Off','Good',1],['Down Jackets','Good',2],['800-Fill Responsible Down','Best'],['Ends Sunday','Low'],['Warm Jackets on Sale','Low']],
+   d:[['Responsibly sourced 800-fill down, rated to 15°F. 25% off through Sunday.','Good'],['Shop the sale before sizes sell out.','Low']]}
 ];
+const AG = [
+  ['Footwear · Fall', .42, 1.15, 'Excellent', [['Image','Boots in mud, close-up','Best','mud'],['Video','15s mud test','Good','mud'],['Image','Boots on white','Low','boot'],['Headline','Waterproof boots that stay dry','Best'],['Headline','Free returns, 60 days','Good'],['Long headline','Seam-sealed boots that survive 500 trail miles','Good'],['Description','Lugged soles and seam-sealed leather.','Low']]],
+  ['Outerwear · Rain', .33, .95, 'Good', [['Image','Hiker on ridge in rain','Best','ridge'],['Video','30s storm test','Good','storm'],['Image','Flat lay, three colors','Low','jacket'],['Headline','Rain shells from $129','Good'],['Long headline','The 11 oz shell that packs into its own pocket','Best'],['Description','Packs into its own pocket.','Good']]],
+  ['Packs & gear', .25, .8, 'Average', [['Image','Pack on trail, golden hour','Good','pack'],['Image','Pack on white','Low','packw'],['Headline','Packs built for long days','Good'],['Description','Lifetime warranty on every pack.','Learning']]]
+];
+const rlab = l => `<span class="pill ${l === 'Best' || l === 'Excellent' ? 'best' : l === 'Low' || l === 'Average' ? 'low' : ''}">${l}</span>`;
+const txtThumb = t => `<span class="tmb tx"><em>${t === 'Description' ? '¶' : 'Aa'}</em></span>`;
+const HI = [.94, .81, .66, .52, .41, .33, .22, .15];
+function rsaDetail(i, x) {
+  const a = RSA[i], H = a.h, D = a.d, combos = [[0, 1, 2], [0, 2, 3], [0, 1, 4]], csh = [.36, .22, .15];
+  const hl = c => c.map(j => esc(H[j][0])).join(' | ');
+  return `<div class="rsa mt"><div><h4>Ad preview · most-served combination</h4>
+    <div class="serp"><span class="spn">Sponsored</span><div class="su"><i>N</i><span><b>Northpeak Outdoor</b><small>northpeakoutdoor.com › ${a.path.replace('/', ' › ')}</small></span></div><p class="shl">${hl(combos[0])}</p><p class="sd">${esc(D[0][0])} ${esc((D[1] || D[0])[0])}</p><div class="sls">${a.sl.map(t => `<span>${esc(t)}</span>`).join('')}</div></div>
+    <h5>Top headline combinations</h5>${combos.map((c, k) => `<div class="cmb"><span>${hl(c)}</span><b>${pc(csh[k], 0)} of impr.</b></div>`).join('')}
+    <div class="astr"><span>Ad strength</span>${rlab(a.str)}<span>${H.length}/15 headlines · ${D.length}/4 descriptions · ${H.filter(h => h[1] === 'Low').length + D.filter(d => d[1] === 'Low').length} rated Low</span></div></div>
+  <div><h4>Headlines</h4>${table(['Headline', 'Pin', 'Impr.', 'Rating'], H.map((h, k) => `<tr><td>${esc(h[0])}<small class="chc">${h[0].length}/30</small></td><td class="l">${h[2] ? '📌 H' + h[2] : '—'}</td><td>${I(x.im * HI[k])}</td><td>${rlab(h[1])}</td></tr>`), 'tight')}
+  <h4 class="mt">Descriptions</h4>${table(['Description', 'Impr.', 'Rating'], D.map((d, k) => `<tr><td>${esc(d[0])}<small class="chc">${d[0].length}/90</small></td><td>${I(x.im * [.88, .6, .38, .2][k])}</td><td>${rlab(d[1])}</td></tr>`), 'tight')}</div></div>`;
+}
+function agGallery(as, ar) {
+  return `<div class="strip">${as.map(([t, txt, l, sc], i) => sc ? `<figure class="sc spot"><div class="th"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${SCN[sc]}</svg>${t === 'Video' ? '<span class="play">▶</span>' : ''}<span class="fmt">${t}</span><span class="pill st ${l === 'Best' ? 'best' : l === 'Low' ? 'low' : ''}">${l}</span></div><figcaption><b>${esc(txt)}</b><span>${I(ar.im * (.9 - i * .1))} impr.</span></figcaption></figure>`
+    : `<figure class="sc spot"><div class="th tx"><q>${esc(txt)}</q><span class="fmt">${t}</span><span class="pill st ${l === 'Best' ? 'best' : l === 'Low' ? 'low' : ''}">${l}</span></div><figcaption><b>${t}</b><span>${txt.length} chars · ${I(ar.im * (.9 - i * .1))} impr.</span></figcaption></figure>`).join('')}</div>`;
+}
 function search() {
   const k = st.search, p = P[k], s = sum(p.spend,R), v = sum(p.rev,R), c = sum(p.conv,R);
   const imp = s / p.cpm * 1000, cl = imp * p.ctr;
+  const kwRows = split(k, R, KW[k].map(([n, m, sh, ef, ex]) => [n, sh, ef, {...ex, m}]));
+  const adRows = split(k, R, ADS.map(([n, t, sh, ef], i) => [n, sh, ef, {t, i, ctrM:[1.18, .97, 1.04, .86][i]}]));
+  const agRows = split(k, R, AG.map(([n, sh, ef, str]) => [n, sh, ef, {str}]));
   let body = '';
   if (st.sLevel === 'kw') {
-    const rows = split(k, R, KW[k].map(([n, m, sh, ef, ex]) => [n, sh, ef, {...ex, m}]));
-    body = `<h4>Keywords</h4>` + table(['Keyword','Match','Impr.','Clicks','CTR','CPC','Conv.','CPA','Impr. share'], rows.map(x => `<tr><td>${x.n}</td><td class="l">${x.ex.m}</td><td>${I(x.im)}</td><td>${I(x.cl)}</td><td>${pc(x.cl/x.im,2)}</td><td>${$2(x.s/x.cl)}</td><td>${I(x.c)}</td><td>${$2(x.s/x.c)}</td><td${x.ex.is < .45 ? ' class="flag"' : ''}>${pc(x.ex.is,0)}</td></tr>`));
+    body = `<h4>Keywords</h4>${cmpBar()}${h2h(kwRows)}` + table(['', 'Keyword','Match','Impr.','Clicks','CTR','CPC','Conv.','CPA','Impr. share'], kwRows.map(x => `<tr>${pk(x)}<td>${x.n}</td><td class="l">${x.ex.m}</td>${mc(x,'impr')}${mc(x,'clicks')}${mc(x,'ctr')}${mc(x,'cpc')}${mc(x,'conv')}${mc(x,'cpa')}<td${x.ex.is < .45 ? ' class="flag"' : ''}>${pc(x.ex.is,0)}</td></tr>`));
   } else if (st.sLevel === 'ads') {
-    const rows = split(k, R, ADS.map(([n, t, sh, ef]) => [n, sh, ef, {t}]));
-    body = `<h4>Responsive search ads</h4>` + table(['Ad','Type','Impr.','Clicks','CTR','Conv.','Conv. rate','CPA','ROAS'], rows.map(x => `<tr><td>${x.n}</td><td class="l">${x.ex.t}</td><td>${I(x.im)}</td><td>${I(x.cl)}</td><td>${pc(x.cl/x.im,2)}</td><td>${I(x.c)}</td><td>${pc(x.c/x.cl)}</td><td>${$2(x.s/x.c)}</td><td>${x2(x.v/x.s)}</td></tr>`));
+    const ai = Math.min(st.ad, adRows.length - 1);
+    body = `<h4>Responsive search ads <span class="note" style="font-weight:400">· select a row to see its headlines &amp; descriptions</span></h4>${cmpBar()}${h2h(adRows)}` + table(['', 'Ad','Strength','Impr.','Clicks','CTR','Conv.','Conv. rate','CPA','ROAS'], adRows.map((x, i) => `<tr class="click${i === ai ? ' sel' : ''}" data-ad="${i}" tabindex="0">${pk(x)}<td>${x.n}<small class="chc">${RSA[i].h.length} H · ${RSA[i].d.length} D</small></td><td>${rlab(RSA[i].str)}</td>${mc(x,'impr')}${mc(x,'clicks')}${mc(x,'ctr')}${mc(x,'conv')}${mc(x,'cvr')}${mc(x,'cpa')}${mc(x,'roas')}</tr>`)) + rsaDetail(ai, adRows[ai]);
   } else {
-    const rows = split(k, R, AG.map(([n, sh, ef]) => [n, sh, ef]));
-    const a = AG[st.ag], ar = rows[st.ag];
-    body = `<h4>Performance Max asset groups <span class="note" style="font-weight:400">· select a row to see its assets</span></h4>` + table(['Asset group','Spend','Conv.','CPA','ROAS'], rows.map((x, i) => `<tr class="click${i === st.ag ? ' sel' : ''}" data-ag="${i}" tabindex="0"><td>${x.n}</td><td>${$(x.s)}</td><td>${I(x.c)}</td><td>${$2(x.s/x.c)}</td><td>${x2(x.v/x.s)}</td></tr>`)) +
-      `<h4 class="mt">Assets in ${a[0]}</h4>` + table(['Asset','Type','Impr.','Performance'], a[3].map(([t, txt, lab], i) => `<tr><td>${txt}</td><td class="l">${t}</td><td>${I(ar.im * (.9 - i * .12) * (k === 'bing' ? 1 : 1))}</td><td><span class="pill ${lab === 'Best' ? 'best' : lab === 'Low' ? 'low' : ''}">${lab}</span></td></tr>`));
+    const a = AG[st.ag], ar = agRows[st.ag];
+    body = `<h4>Performance Max asset groups <span class="note" style="font-weight:400">· select a row to see its assets</span></h4>${cmpBar()}${h2h(agRows)}` + table(['', 'Asset group','Strength','Spend','Conv.','CPA','ROAS'], agRows.map((x, i) => `<tr class="click${i === st.ag ? ' sel' : ''}" data-ag="${i}" tabindex="0">${pk(x)}<td>${x.n}</td><td>${rlab(x.ex.str)}</td>${mc(x,'spend')}${mc(x,'conv')}${mc(x,'cpa')}${mc(x,'roas')}</tr>`)) +
+      `<h4 class="mt">Assets in ${a[0]} <span class="note" style="font-weight:400">· ${a[4].filter(z => z[3]).length} visual, ${a[4].filter(z => !z[3]).length} text</span></h4>${agGallery(a[4], ar)}` +
+      table(['Asset','Type','Impr.','CTR','Conv.','Performance'], a[4].map(([t, txt, l, sc], i) => { const im = ar.im * (.9 - i * .1), ct = ar.cl / ar.im * ({Best:1.25, Good:1, Low:.7, Learning:.9}[l]); return `<tr><td><span class="tn">${sc ? thumb(sc, t) : txtThumb(t)}<span>${esc(txt)}</span></span></td><td class="l">${t}</td><td>${I(im)}</td><td>${pc(ct, 2)}</td><td>${I(ar.c * (.34 - i * .04) * ({Best:1.3, Good:1, Low:.6, Learning:.8}[l]))}</td><td>${rlab(l)}</td></tr>`; }));
   }
-  const lowIS = KW[k].filter(x => x[4].is < .45).map(x => x[0]);
+  // ----- findings
+  const ts = kwRows.reduce((a, x) => a + x.s, 0), tc = kwRows.reduce((a, x) => a + x.c, 0), br = kwRows[0], nb = kwRows.slice(1);
+  const nbCPA = nb.reduce((a, x) => a + x.s, 0) / nb.reduce((a, x) => a + x.c, 0), low = kwRows.filter(x => x.ex.is < .45);
+  const lowCPA = low.length ? low.reduce((a, x) => a + x.s, 0) / low.reduce((a, x) => a + x.c, 0) : 0;
+  const gain = low.reduce((a, x) => a + x.c * (Math.min(.8, x.ex.is + .2) / x.ex.is - 1) * .7, 0);
+  const cvr = x => x.c / x.cl, srt = [...adRows].sort((a, b) => cvr(b) - cvr(a)), bA = srt[0], wA = srt.at(-1), wR = RSA[wA.ex.i];
+  const lowH = wR.h.filter(h => h[1] === 'Low').map(h => `“${esc(h[0])}”`);
+  const F = [
+    low.length && (() => { const ok = low.filter(x => x.s / x.c <= 1.2 * nbCPA), no = low.filter(x => !ok.includes(x)), nm = a => a.map(x => `<b>${esc(x.n)}</b>`).join(', ');
+      return {k:'win', pri:'High', t:`${low.length} keyword${low.length > 1 ? 's are' : ' is'} budget-capped under 45% impression share`,
+      ev:`${low.map(x => `<b>${esc(x.n)}</b> (${pc(x.ex.is, 0)} IS, ${$2(x.s / x.c)} CPA)`).join(', ')} lose most auctions to budget. Non-brand average CPA is ${$2(nbCPA)}, so not all of them deserve more money.`,
+      a:[ok.length ? `Raise daily caps 20% for ${nm(ok)}: CPA is within 20% of average` : 'None are within 20% of average CPA yet, so hold budgets', no.length ? `Fix ${nm(no)} first: tighten match type and add negatives before adding budget` : 'Leave tCPA unchanged for 14 days so bidding doesn’t re-enter learning', 'Track “Search lost IS (budget)”; the goal is under 15%'],
+      imp:`+${I(ok.reduce((a, x) => a + x.c * (Math.min(.8, x.ex.is + .2) / x.ex.is - 1) * .7, 0) || gain * .3)} conv. / ${R}d`, conf:'High', eff:'Low'}; })(),
+    {k:'risk', pri:'High', t:'Brand search is flattering the blended numbers',
+      ev:`<b>${esc(br.n)}</b> converts at ${$2(br.s / br.c)} CPA vs. ${$2(nbCPA)} for non-brand and takes ${pc(br.c / tc, 0)} of conversions on ${pc(br.s / ts, 0)} of spend. The brand holdout shows only ~16% of those orders are incremental.`,
+      a:['Move brand into its own campaign with a separate, capped budget', 'Report non-brand ROAS on its own line in the weekly deck', 'Test a 2-week brand bid-down in 2 markets (see Experiments → Incrementality)'], imp:'Truer non-brand read', conf:'High', eff:'Low'},
+    {k:'fix', pri:'Medium', t:`“${esc(short(wA.n))}” trails on conversion rate`,
+      ev:`${pc(cvr(wA), 2)} conv. rate vs. ${pc(cvr(bA), 2)} for “${esc(short(bA.n))}”. Ad strength is ${wR.str}, with ${lowH.length} headline${lowH.length === 1 ? '' : 's'} rated Low (${lowH.join(', ')}) and only ${wR.d.length} of 4 descriptions.`,
+      a:[`Replace the Low-rated assets with proof points like its best headline, “${esc(wR.h.find(h => h[1] === 'Best')[0])}”`, 'Pin the best-rated headline to position 1 for a 14-day test', 'Add 2 more descriptions so Google has combinations to learn from'], imp:`+${pc(cvr(bA) / cvr(wA) / 2 - .5, 0)} conv. rate (est.)`, conf:'Medium', eff:'Low'},
+    {k:'test', pri:'Medium', t:'Product-on-white images are the weakest PMax assets',
+      ev:'Rated Low in all 3 asset groups, while lifestyle shots (mud, ridge, trail) are rated Best. Packs &amp; gear has no video, so Google auto-generates one from stills.',
+      a:['Swap white-background images for lifestyle shots in each group', 'Upload a 15s packs video before Google’s auto-video kicks in', 'Re-check ratings after 2 weeks (needs ~5K impressions per asset)'], imp:'+8–12% PMax conv. (est.)', conf:'Medium', eff:'Medium'}
+  ];
   return `<div class="vh"><h3>${p.n}: ${x2(v/s)} ROAS, ${$2(s/c)} CPA</h3><div class="seg" id="sp"><button data-v="google" aria-pressed="${k==='google'}">Google</button><button data-v="bing" aria-pressed="${k==='bing'}">Bing</button></div></div>
   <div class="kpis"><div class="kpi"><span>Spend</span><b>${$(s)}</b>${chg(s,sum(p.spend,R,R))}</div><div class="kpi"><span>Impressions</span><b>${I(imp)}</b></div><div class="kpi"><span>Clicks</span><b>${I(cl)}</b></div><div class="kpi"><span>CTR</span><b>${pc(p.ctr,2)}</b></div><div class="kpi"><span>Conversions</span><b>${I(c)}</b>${chg(c,sum(p.conv,R,R))}</div><div class="kpi"><span>ROAS</span><b>${x2(v/s)}</b></div></div>
   <div class="chips" id="sl" style="margin-bottom:12px"><button data-v="ads" aria-pressed="${st.sLevel==='ads'}">Ads</button><button data-v="kw" aria-pressed="${st.sLevel==='kw'}">Keywords</button><button data-v="ag" aria-pressed="${st.sLevel==='ag'}">Asset groups &amp; assets</button></div>
-  <div class="grid2"><div class="card">${body}</div>
-  <div class="card ai"><h4>AI notes</h4><ul>
-    <li>Brand terms convert at about 3x the account average. Keep them on exact match with a separate budget so they don't hide weaker non-brand results.</li>
-    ${lowIS.length ? `<li>${lowIS.join(' and ')} ${lowIS.length > 1 ? 'are' : 'is'} under 45% impression share. Budget, not bids, is the limit: lift daily caps before raising tCPA.</li>` : ''}
-    <li>${st.sLevel === 'ag' ? `Replace assets rated Low in ${AG[st.ag][0]}; the product-on-white image is the weakest across groups.` : 'The "Waterproof Boots Built for Mud" ad has the best conversion rate. Pin its headline in the other ad groups for two weeks to test.'}</li>
-  </ul></div></div>`;
+  <div class="card">${body}</div>
+  ${findings(F)}`;
 }
 
 const SOC = {
@@ -1094,16 +1237,28 @@ function social() {
   const items = st.socLevel === 'camp' ? SOC[k] : SOCADS;
   const rows = split(k, R, items);
   const an = anomalies(R).find(a => a.k === k);
+  const srt = [...rows].sort((a, b) => b.v / b.s - a.v / a.s), top = srt[0], bot = srt.at(-1), lvl = st.socLevel === 'camp' ? 'campaign' : 'ad';
+  const shift = bot.s * .15, shGain = shift * (top.v / top.s - bot.v / bot.s) * .6;
+  const F = [
+    an && {k:'risk', pri:'High', t:`CPA spiked ${pc(an.recent / an.base - 1, 0)} in the last 5 days`,
+      ev:`${$2(an.recent)} CPA vs. a ${$2(an.base)} baseline. Spend held steady, so this is a conversion problem, not delivery: conversions fell on every ad set at once.`,
+      a:['Check pixel / Events API health and the event match rate first', 'If tracking is clean, roll back the newest creative', 'Pause automated budget increases until CPA is back within 20% of baseline'], imp:`Protects ~${$(sum(p.spend, 7) * .3)}/wk`, conf:'High', eff:'Low'},
+    {k:'win', pri:'High', t:`Shift budget from “${esc(short(bot.n))}” to “${esc(short(top.n))}”`,
+      ev:`Best ${lvl} returns ${x2(top.v / top.s)} ROAS vs. ${x2(bot.v / bot.s)} for the weakest, at ${$2(top.s / top.c)} vs. ${$2(bot.s / bot.c)} CPA.`,
+      a:[`Move 15% of the weaker ${lvl}’s spend (${$(shift)}) in two steps, one week apart`, 'Watch frequency on the receiving audience; stop if it goes above 3.5', 'Re-check ROAS after 7 days before the second step'], imp:`+${$(shGain)} revenue / ${R}d`, conf:'Medium', eff:'Low'},
+    {k:'fix', pri:'Medium', t:'Statics are fatiguing; video carries the account',
+      ev:'The gift-guide static lost 22% of its CTR in 14 days and retargeting frequency is 3.8. Video hooks hold 41% of viewers past 3 seconds vs. 18% for statics.',
+      a:['Retire the gift-guide static and replace it with two new 15s UGC cuts', 'Cap retargeting frequency at 3 per 7 days', 'Refresh hooks every 3 weeks; rotate before CTR drops 15%'], imp:'+0.2–0.3x ROAS on refreshed ad sets', conf:'Medium', eff:'Medium'},
+    {k:'test', pri:'Medium', t:k === 'linkedin' ? 'Keep LinkedIn for B2B gifting only' : k === 'meta' ? 'Scale UGC, backed by the A/B test' : 'Validate with a holdout before scaling',
+      ev:k === 'linkedin' ? 'LinkedIn has the highest CPA of any platform, but corporate-gifting orders are 3.1x the average order value.' : k === 'meta' ? 'The UGC vs. studio test found +17% conversion rate (p &lt; 0.001), and the Meta lift study says ~70% of attributed sales are incremental.' : `${p.n} reports ${x2(v / s)} ROAS, but platform numbers over-credit retargeting and view-throughs.`,
+      a:k === 'linkedin' ? ['Exclude consumer audiences; target HR &amp; people-ops titles', 'Judge it on pipeline value, not 7-day ROAS'] : ['Scale winners by 20% per week, not all at once', 'Keep a 10% holdout audience so true lift stays measurable', 'See Experiments → A/B test and Incrementality'], imp:'Avoids scaling false winners', conf:'Medium', eff:'Medium'}
+  ];
   return `<div class="vh"><h3>${p.n}: ${x2(v/s)} ROAS, ${$2(s/c)} CPA</h3><div class="chips" id="sp">${['meta','tiktok','reddit','linkedin','snapchat'].map(x => `<button data-v="${x}" aria-pressed="${x===k}">${P[x].n}</button>`).join('')}</div></div>
   <div class="kpis"><div class="kpi"><span>Spend</span><b>${$(s)}</b>${chg(s,sum(p.spend,R,R))}</div><div class="kpi"><span>Impressions</span><b>${I(imp)}</b></div><div class="kpi"><span>CPM</span><b>${$2(p.cpm)}</b></div><div class="kpi"><span>Purchases</span><b>${I(c)}</b>${chg(c,sum(p.conv,R,R))}</div><div class="kpi"><span>CPA</span><b${an ? ' class="flag"' : ''}>${$2(s/c)}</b>${chg(s/c,sum(p.spend,R,R)/sum(p.conv,R,R),true)}</div><div class="kpi"><span>ROAS</span><b>${x2(v/s)}</b></div></div>
-  <div class="grid2"><div class="card">${lineCard('c2')}
-    <div class="chips mt" id="sl" style="margin-bottom:8px"><button data-v="camp" aria-pressed="${st.socLevel==='camp'}">Campaigns</button><button data-v="ad" aria-pressed="${st.socLevel==='ad'}">Ads</button></div>
-    ${st.socLevel === 'ad' ? strip(rows) : ''}${table([st.socLevel === 'camp' ? 'Campaign' : 'Ad','Spend','Impr.','CTR','Purchases','CPA','ROAS'], rows.map(x => `<tr><td>${x.ex.sc ? `<span class="tn">${thumb(x.ex.sc, x.ex.f)}<span>${x.n}</span></span>` : x.n}</td><td>${$(x.s)}</td><td>${I(x.im)}</td><td>${pc(x.cl/x.im,2)}</td><td>${I(x.c)}</td><td>${$2(x.s/x.c)}</td><td>${x2(x.v/x.s)}</td></tr>`))}</div>
-  <div class="card ai"><h4>AI notes</h4><ul>
-    ${an ? `<li><span class="flag">Anomaly:</span> CPA jumped to ${$2(an.recent)} in the last 5 days from a ${$2(an.base)} baseline. Spend held steady, so this is a conversion problem, not delivery. Check the pixel and the latest creative swap first.</li>` : ''}
-    <li>Best ${st.socLevel === 'camp' ? 'campaign' : 'ad'}: ${[...rows].sort((a, b) => b.v/b.s - a.v/a.s)[0].n} at ${x2(Math.max(...rows.map(x => x.v/x.s)))} ROAS.</li>
-    <li>${k === 'meta' ? 'ROAS rose after the UGC refresh two weeks ago. Hold budget steady for one more week before scaling, so the gain can be confirmed.' : k === 'linkedin' ? 'LinkedIn is the most expensive platform per order. Keep it for the B2B corporate-gifting audience only.' : 'Video beats statics on this platform. Brief two new 15-second cuts before the next refresh.'}</li>
-  </ul></div></div>`;
+  <div class="card">${lineCard('c2')}</div>
+  <div class="card mt"><div class="chips" id="sl" style="margin-bottom:12px"><button data-v="camp" aria-pressed="${st.socLevel==='camp'}">Campaigns</button><button data-v="ad" aria-pressed="${st.socLevel==='ad'}">Ads</button></div>
+    ${cmpBar()}${h2h(rows)}${st.socLevel === 'ad' ? strip(rows) : ''}${table(['', st.socLevel === 'camp' ? 'Campaign' : 'Ad','Spend','Impr.','CTR','Purchases','CPA','ROAS'], rows.map(x => `<tr>${pk(x)}<td>${x.ex.sc ? `<span class="tn">${thumb(x.ex.sc, x.ex.f)}<span>${x.n}</span></span>` : x.n}</td>${mc(x,'spend')}${mc(x,'impr')}${mc(x,'ctr')}${mc(x,'conv')}${mc(x,'cpa')}${mc(x,'roas')}</tr>`))}</div>
+  ${findings(F)}`;
 }
 function socialAfter() { lineMount('c2'); }
 
@@ -1116,16 +1271,26 @@ function prog() {
   const k = st.prog, p = P[k], s = sum(p.spend,R), v = sum(p.rev,R), c = sum(p.conv,R), imp = s / p.cpm * 1000;
   const rows = split(k, R, PROG[st.pLevel]);
   const lbl = {aud:'Audience', camp:'Campaign', ad:'Ad'}[st.pLevel];
+  const fq = x => x.ex.reach ? 2.1 + 3 * (1 - x.ex.reach / 1.4) : 1.9 + (x.n.length % 7) / 4;
+  const ctv = rows.filter(x => x.ex.ctv), rt = rows.find(x => /Retarget/.test(x.n));
+  const ctvR = ctv.length ? ctv.reduce((a, x) => a + x.v, 0) / ctv.reduce((a, x) => a + x.s, 0) : .9;
+  const F = [
+    {k:'win', pri:'High', t:'CTV is under-credited by last click',
+      ev:`CTV shows ${x2(ctvR)} last-click ROAS, but the geo-lift test measured <b>2.6x incremental ROAS</b> and +11% branded search in test markets.`,
+      a:['Judge CTV on incremental ROAS from geo tests, not last click', 'Scale CTV in Mountain &amp; Pacific NW markets first (12–14% lift)', 'Re-run the geo test each quarter (see Experiments → Geo lift)'], imp:'≈ +$0.4M revenue / quarter', conf:'High', eff:'Medium'},
+    {k:'risk', pri:'High', t:'Retargeting looks great but is mostly not incremental',
+      ev:`${rt ? `${esc(rt.n)} shows ${x2(rt.v / rt.s)} ROAS at ${fq(rt).toFixed(1)} frequency` : 'Retargeting shows the highest ROAS'}, yet holdouts put its true iROAS near 1.4x: most of those buyers were already coming back.`,
+      a:['Cap frequency at 3 per week', 'Keep retargeting at ~12% of spend so prospecting keeps feeding it', 'Exclude purchasers from the last 14 days'], imp:'−18% wasted impressions', conf:'High', eff:'Low'},
+    (() => { const au = split(k, R, PROG.aud), im = au[0], cx = au[2]; return {k:'test', pri:'Medium', t:'Test contextual targeting as a cookie-proof option',
+      ev:`Contextual outdoor content runs ${x2(cx.v / cx.s)} ROAS vs. ${x2(im.v / im.s)} for in-market audiences, at lower frequency (${fq(cx).toFixed(1)} vs. ${fq(im).toFixed(1)}) and without relying on third-party cookies.`,
+      a:['Run a 50/50 split of in-market vs. contextual for 3 weeks', 'Hold creative constant; measure CPA and site engagement', 'Shift 10% of in-market budget if contextual CPA is within 10%'], imp:'Cookie-proof reach', conf:'Medium', eff:'Medium'}; })()
+  ];
   return `<div class="vh"><h3>${p.n}: ${I(imp)} impressions, ${x2(v/s)} ROAS</h3><div class="seg" id="sp"><button data-v="ttd" aria-pressed="${k==='ttd'}">The Trade Desk</button><button data-v="stackadapt" aria-pressed="${k==='stackadapt'}">StackAdapt</button></div></div>
   <div class="kpis"><div class="kpi"><span>Spend</span><b>${$(s)}</b>${chg(s,sum(p.spend,R,R))}</div><div class="kpi"><span>Impressions</span><b>${I(imp)}</b></div><div class="kpi"><span>CPM</span><b>${$2(p.cpm)}</b></div><div class="kpi"><span>Video completion (CTV)</span><b>${pc(k === 'ttd' ? .94 : .91,0)}</b></div><div class="kpi"><span>Conversions</span><b>${I(c)}</b></div><div class="kpi"><span>CPA</span><b>${$2(s/c)}</b></div></div>
   <div class="chips" id="sl" style="margin-bottom:12px"><button data-v="aud" aria-pressed="${st.pLevel==='aud'}">Audiences</button><button data-v="camp" aria-pressed="${st.pLevel==='camp'}">Campaigns</button><button data-v="ad" aria-pressed="${st.pLevel==='ad'}">Ads</button></div>
-  <div class="grid2"><div class="card"><h4>${lbl}s</h4>${st.pLevel === 'ad' ? strip(rows) : ''}${table([lbl,'Spend','Impr.','Frequency','CTR','VCR','Conv.','CPA','ROAS'], rows.map(x => `<tr><td>${x.ex.sc ? `<span class="tn">${thumb(x.ex.sc, x.ex.f)}<span>${x.n}</span></span>` : x.n}</td><td>${$(x.s)}</td><td>${I(x.im)}</td><td>${(x.ex.reach ? 2.1 + 3 * (1 - x.ex.reach / 1.4) : 1.9 + (x.n.length % 7) / 4).toFixed(1)}</td><td>${x.ex.ctv ? '—' : pc(x.cl/x.im,2)}</td><td>${x.ex.ctv ? pc(.93,0) : '—'}</td><td>${I(x.c)}</td><td>${$2(x.s/x.c)}</td><td>${x2(x.v/x.s)}</td></tr>`))}
-    <h4 class="mt">ROAS by ${lbl.toLowerCase()}</h4>${bars(rows.map(x => [x.n.length > 26 ? x.n.slice(0, 25) + '…' : x.n, x.v/x.s]), x2, '--aqua')}</div>
-  <div class="card ai"><h4>AI notes</h4><ul>
-    <li>Retargeting returns the most per dollar, but it only reaches people who already visited. Keep it near 12% of spend so prospecting keeps feeding it.</li>
-    <li>CTV has the lowest direct ROAS but drives branded search: on days with heavy CTV delivery, Google brand clicks run about 9% higher. Judge it on that lift, not last click.</li>
-    <li>Frequency on retargeting is above 4. Cap it at 3 per week to cut wasted impressions.</li>
-  </ul></div></div>`;
+  <div class="card"><h4>${lbl}s</h4>${cmpBar()}${h2h(rows)}${st.pLevel === 'ad' ? strip(rows) : ''}${table(['', lbl,'Spend','Impr.','Frequency','CTR','VCR','Conv.','CPA','ROAS'], rows.map(x => `<tr>${pk(x)}<td>${x.ex.sc ? `<span class="tn">${thumb(x.ex.sc, x.ex.f)}<span>${x.n}</span></span>` : x.n}</td>${mc(x,'spend')}${mc(x,'impr')}<td>${fq(x).toFixed(1)}</td>${x.ex.ctv ? '<td>—</td>' : mc(x,'ctr')}<td>${x.ex.ctv ? pc(.93,0) : '—'}</td>${mc(x,'conv')}${mc(x,'cpa')}${mc(x,'roas')}</tr>`))}</div>
+  <div class="card mt"><h4>ROAS by ${lbl.toLowerCase()}</h4>${bars(rows.map(x => [x.n.length > 26 ? x.n.slice(0, 25) + '…' : x.n, x.v/x.s]), x2, '--aqua')}</div>
+  ${findings(F)}`;
 }
 
 function ops() {
@@ -1394,7 +1559,157 @@ function anoms() {
   <p class="note">How it works: every platform is checked daily for spend, CPA and conversions against its own last 28 days. A day more than 3.5 standard deviations off, or a sustained 7-day shift, becomes a card here before anyone sees a report.</p>`;
 }
 
-const VIEWS = {exec:[exec, execAfter], anom:[anoms], search:[search], social:[social, socialAfter], prog:[prog], creative:[creatives], ops:[ops], research:[research], forward:[forward]};
+// ===== Experiments lab: bidding, A/B, incrementality, geo lift =====
+Object.assign(SCN, {
+  ridge:`<rect width="160" height="100" fill="#4d6378"/><path d="M0 78 L50 40 L78 58 L112 30 L160 62 V100 H0Z" fill="#26384a"/><path d="M104 36l4-10 4 3 2 10z" fill="#d5562f"/><circle cx="108" cy="22" r="3" fill="#f0c9a7"/>${Array.from({length:22},(_,i)=>`<line x1="${(i*41)%160}" y1="${(i*19)%70}" x2="${(i*41)%160-3}" y2="${(i*19)%70+9}" stroke="#c9dcef" opacity=".5"/>`).join('')}`,
+  pack:`<defs><linearGradient id="gh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3b46b"/><stop offset="1" stop-color="#c18db4"/></linearGradient></defs><rect width="160" height="100" fill="url(#gh)"/><circle cx="122" cy="40" r="14" fill="#ffe2a8"/><path d="M0 76 Q50 60 100 72 T160 66 V100 H0Z" fill="#3b4a3a"/><rect x="62" y="34" width="30" height="40" rx="8" fill="#27425d"/><rect x="66" y="46" width="22" height="14" rx="4" fill="#87a7d0"/><path d="M68 34q9-10 18 0" fill="none" stroke="#27425d" stroke-width="3"/>`,
+  packw:`<rect width="160" height="100" fill="#f6f6f4"/><ellipse cx="80" cy="86" rx="30" ry="4" fill="#0e1f2f" opacity=".12"/><rect x="62" y="26" width="36" height="58" rx="10" fill="#27425d"/><rect x="67" y="46" width="26" height="18" rx="5" fill="#87a7d0"/><path d="M68 26q12-12 24 0" fill="none" stroke="#27425d" stroke-width="3"/>`
+});
+const XC = ['#7d8fae', '#87a7d0', '#e2cad8', '#f3b46b', '#8fd1b8'];
+const Phi = z => { const t = 1 / (1 + .2316419 * Math.abs(z)), d = .3989423 * Math.exp(-z * z / 2), q = d * t * (.3193815 + t * (-.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return z > 0 ? 1 - q : q; };
+const pfmt = p => p < .001 ? '< 0.001' : '= ' + p.toFixed(3);
+function xchart(o) {
+  const W = 640, H = o.H || 230, L = 54, Rr = 18, T = 18, B = 26, n = o.n, vals = [];
+  for (const s of o.series) for (const a of [s.v, s.lo, s.hi]) if (a) for (const v of a) if (v != null) vals.push(v);
+  if (o.zero) vals.push(0);
+  let mn = Math.min(...vals), mx = Math.max(...vals); const pd = (mx - mn) * .08 || 1; mn -= pd; mx += pd;
+  const X = i => L + i / (n - 1) * (W - L - Rr), Y = v => T + (1 - (v - mn) / (mx - mn)) * (H - T - B);
+  const pts = a => a.map((v, i) => v == null ? '' : `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).filter(Boolean);
+  let g = '';
+  if (o.shade) g += `<rect x="${X(o.shade[0])}" y="${T}" width="${X(o.shade[1]) - X(o.shade[0])}" height="${H - T - B}" fill="rgba(193,141,180,.1)"/><text x="${X(o.shade[0]) + 6}" y="${T + 12}" class="an2">${o.shadeLab || ''}</text>`;
+  const raw = (mx - mn) / 4, mg = 10 ** Math.floor(Math.log10(raw)), stp = [1, 2, 2.5, 5, 10].map(m => m * mg).find(m => m >= raw), tk = []; for (let v = Math.ceil(mn / stp) * stp; v <= mx + 1e-9; v += stp) tk.push(v);
+  for (const v of tk) { const y = Y(v).toFixed(1); g += `<line x1="${L}" x2="${W - Rr}" y1="${y}" y2="${y}" stroke="rgba(135,167,208,.12)"/><text x="${L - 8}" y="${+y + 4}" text-anchor="end" class="ax">${o.fmt(v)}</text>`; }
+  if (o.zero) g += `<line x1="${L}" x2="${W - Rr}" y1="${Y(0)}" y2="${Y(0)}" stroke="rgba(244,237,242,.5)" stroke-dasharray="4 4"/>`;
+  for (const [i, t] of o.lab || []) g += `<text x="${X(i)}" y="${H - 6}" text-anchor="middle" class="ax">${t}</text>`;
+  if (o.fill) { const [a, b, f] = o.fill, up = pts(a.v.map((v, i) => i >= f ? v : null)), dn = pts(b.v.map((v, i) => i >= f ? v : null)).reverse(); g += `<path d="M${up.join('L')}L${dn.join('L')}Z" fill="rgba(143,209,184,.25)"/>`; }
+  for (const s of o.series) {
+    if (s.lo) { const up = pts(s.hi), dn = pts(s.lo).reverse(); g += `<path d="M${up.join('L')}L${dn.join('L')}Z" fill="${s.c}" opacity=".18"/>`; }
+    g += `<polyline points="${pts(s.v).join(' ')}" fill="none" stroke="${s.c}" stroke-width="${s.w || 2.2}"${s.dash ? ' stroke-dasharray="6 5"' : ''} stroke-linejoin="round" stroke-linecap="round"/>`;
+  }
+  for (const [i, v, t] of o.marks || []) { const end = X(i) > W * .7; g += `<circle cx="${X(i)}" cy="${Y(v)}" r="4.5" fill="#e2cad8" stroke="#0e1f2f" stroke-width="2"/><text x="${X(i) + (end ? -9 : 9)}" y="${Y(v) - 9}" text-anchor="${end ? 'end' : 'start'}" class="an2">${t}</text>`; }
+  return `<svg viewBox="0 0 ${W} ${H}" class="xc" role="img" aria-label="${esc(o.aria)}">${g}</svg><div class="xlg">${o.series.map(s => `<span><i style="background:${s.c}${s.dash ? ';opacity:.7' : ''}"></i>${esc(s.n)}</span>`).join('')}${o.fill ? '<span><i style="background:rgba(143,209,184,.6);height:8px"></i>Incremental</span>' : ''}</div>`;
+}
+const kpx = (n, v, sub = '') => `<div class="kpi"><span>${n}</span><b>${v}</b>${sub}</div>`;
+
+const BID = [{n:'Manual CPC (control)', sn:'Manual CPC', s:18400, c:372, v:61900, is:.71}, {n:'Maximize conversions', sn:'Max conv.', s:18900, c:468, v:66300, is:.78}, {n:'Target CPA $40', sn:'tCPA $40', s:17600, c:451, v:67800, is:.69}, {n:'Target ROAS 400%', sn:'tROAS 400%', s:14200, c:338, v:64100, is:.52}, {n:'Max conv. value', sn:'Max value', s:18700, c:430, v:79500, is:.74}];
+function labBid() {
+  const M = .45, A = BID.map((a, i) => ({...a, i, roas:a.v / a.s, cpa:a.s / a.c, pr:a.v * M - a.s})), pb = [0, .01, .04, .14, .81];
+  const win = A.reduce((m, a) => a.pr > m.pr ? a : m), ctl = A[0], hiR = A.reduce((m, a) => a.roas > m.roas ? a : m), n = 42;
+  const series = A.map((a, i) => ({n:a.sn, c:XC[i], w:a === win ? 3.2 : 1.8, dash:i === 0, v:Array.from({length:n}, (_, t) => { const d = t + 1, learn = i ? 1 - .45 * Math.exp(-d / 9) : 1; return a.roas * learn * (1 + .14 * Math.sin(d * .9 + i * 1.7) * Math.exp(-d / 10)); })}));
+  let cross = n - 1; while (cross > 0 && series[win.i].v[cross - 1] > series[0].v[cross - 1]) cross--;
+  const gap0 = 1 - series[win.i].v[0] / series[0].v[0];
+  const W = 360, H = 250, L = 46, B = 38, T = 14, Rr = 16, x0 = 300, x1 = 500, y0 = 3, y1 = 4.8;
+  const X = c => L + (c - x0) / (x1 - x0) * (W - L - Rr), Y = r => T + (1 - (r - y0) / (y1 - y0)) * (H - T - B);
+  let sc = '';
+  for (const c of [300, 350, 400, 450, 500]) sc += `<line x1="${X(c)}" x2="${X(c)}" y1="${T}" y2="${H - B}" stroke="rgba(135,167,208,.1)"/><text x="${X(c)}" y="${H - B + 14}" text-anchor="middle" class="ax">${c}</text>`;
+  for (const r of [3, 3.5, 4, 4.5]) sc += `<line x1="${L}" x2="${W - Rr}" y1="${Y(r)}" y2="${Y(r)}" stroke="rgba(135,167,208,.1)"/><text x="${L - 6}" y="${Y(r) + 4}" text-anchor="end" class="ax">${r.toFixed(1)}x</text>`;
+  sc += `<text x="${(L + W - Rr) / 2}" y="${H - 4}" text-anchor="middle" class="ax">Conversions (volume) →</text><text x="12" y="${(T + H - B) / 2}" transform="rotate(-90 12 ${(T + H - B) / 2})" text-anchor="middle" class="ax">ROAS (efficiency) →</text>`;
+  sc += A.map(a => { const end = a.c > 440; return `<circle cx="${X(a.c)}" cy="${Y(a.roas)}" r="${(Math.sqrt(a.s) / 11).toFixed(1)}" fill="${XC[a.i]}" fill-opacity="${a === win ? .9 : .55}" stroke="${a === win ? '#f4edf2' : 'none'}" stroke-width="2"/><text x="${X(a.c) + (end ? -16 : 16)}" y="${Y(a.roas) + 4}" text-anchor="${end ? 'end' : 'start'}" class="an2" style="fill:${XC[a.i]}">${a.sn}</text>`; }).join('');
+  const F = [
+    {k:'win', pri:'High', t:'Max conversion value wins on profit, not on ROAS', ev:`${x2(win.roas)} ROAS and ${$(win.pr)} gross profit at a 45% margin: ${pc(win.pr / ctl.pr - 1, 0)} more than manual CPC. 81% probability it’s the true best arm.`,
+      a:['Roll Max conv. value out to all non-brand campaigns', 'Send real margins through conversion value rules so the bidder optimizes profit, not revenue', 'Add a 350% tROAS floor after 30 days of stable data'], imp:`+${$(win.pr - ctl.pr)} profit / 6 wks`, conf:'High', eff:'Low'},
+    {k:'risk', pri:'Medium', t:'Target ROAS 400% looks best on paper but shrinks the business', ev:`Highest ROAS (${x2(hiR.roas)}), but ${pc(1 - hiR.c / win.c, 0)} fewer conversions than the winner and impression share fell to ${pc(hiR.is, 0)}. Competitors take the auctions it skips.`,
+      a:['Never pick a bid strategy on ROAS alone; compare contribution profit', 'Use tROAS only where budget is capped and efficiency is the goal'], imp:'Avoids −21% volume', conf:'High', eff:'Low'},
+    {k:'fix', pri:'Medium', t:'Smart bidding needs a 1–2 week learning period', ev:`Automated arms started up to ${pc(gap0, 0)} below manual CPC while they learned. The winner only pulled ahead for good on day ${cross + 1}.`,
+      a:['Don’t judge an automated strategy before day 14', 'Avoid budget or target changes above 20% during learning', 'Exclude the learning period from the final read'], imp:'Fewer false negatives', conf:'High', eff:'Low'}
+  ];
+  return `<div class="kpis">${kpx('Test design', '5 arms · 42 days')}${kpx('Traffic split', '20% each')}${kpx('Winner', esc(win.sn), '<i class="up">by profit</i>')}${kpx('Profit vs. control', '+' + pc(win.pr / ctl.pr - 1, 0), `<i class="up">+${$(win.pr - ctl.pr)}</i>`)}${kpx('ROAS vs. control', x2(win.roas), `<i class="up">▲ ${pc(win.roas / ctl.roas - 1)}</i>`)}</div>
+  <div class="xg"><div class="card"><h4>Cumulative ROAS by bid strategy</h4>${xchart({n, series, fmt:v => v.toFixed(1) + 'x', lab:[[0, 'Day 1'], [6, 'Day 7'], [13, 'Day 14'], [27, 'Day 28'], [41, 'Day 42']], shade:[0, 9], shadeLab:'Learning period', marks:[[cross, series[win.i].v[cross], 'Overtakes control']], H:250, aria:'Cumulative ROAS by bid strategy over 42 days'})}</div>
+  <div class="card"><h4>Volume vs. efficiency <span class="note" style="font-weight:400">· bubble = spend</span></h4><svg viewBox="0 0 ${W} ${H}" class="xc" role="img" aria-label="Conversions versus ROAS for each bid strategy">${sc}</svg></div></div>
+  <div class="card mt"><h4>Results · Google Ads campaign experiment, Non-brand · Footwear</h4>${table(['Strategy', 'Spend', 'Conv.', 'CPA', 'Conv. value', 'ROAS', 'Impr. share', 'Gross profit', 'P(best)'], A.map(a => `<tr${a === win ? ' class="sel"' : ''}><td><span class="tn"><i class="sw" style="background:${XC[a.i]}"></i>${a.n}</span></td><td>${$(a.s)}</td><td>${I(a.c)}</td><td>${$2(a.cpa)}</td><td>${$(a.v)}</td><td>${x2(a.roas)}</td><td>${pc(a.is, 0)}</td><td class="${a === win ? 'up' : ''}">${$(a.pr)}</td><td><span class="pbar"><i style="width:${pb[a.i] * 100}%"></i></span>${pc(pb[a.i], 0)}</td></tr>`))}
+  <h4 class="mt">Gross profit by strategy <span class="note" style="font-weight:400">· conv. value × 45% margin − spend</span></h4>${bars(A.map(a => [a.sn, a.pr]), v => $(v), '--good')}</div>
+  ${findings(F, 'Read-out of a 42-day split test · fixed window, not tied to the date range')}`;
+}
+
+const AB = {a:{n:'Studio product video', u:48200, c:1108, sc:'boot', f:'Video'}, b:{n:'UGC: rainy trail', u:47900, c:1293, sc:'ugc', f:'Video'}};
+function labAB() {
+  const {a, b} = AB, pa = a.c / a.u, pb = b.c / b.u, lift = pb / pa - 1, pp = (a.c + b.c) / (a.u + b.u);
+  const z = (pb - pa) / Math.sqrt(pp * (1 - pp) * (1 / a.u + 1 / b.u)), pv = 2 * (1 - Phi(Math.abs(z)));
+  const se = Math.sqrt(pa * (1 - pa) / a.u + pb * (1 - pb) / b.u), lo = (pb - pa - 1.96 * se) / pa, hi = (pb - pa + 1.96 * se) / pa, prob = Phi((pb - pa) / se);
+  const ex = (a.u + b.u) / 2, chi = ((a.u - ex) ** 2 + (b.u - ex) ** 2) / ex, srm = 2 * (1 - Phi(Math.sqrt(chi)));
+  const nD = 21, hw = (hi - lo) / 2, nz = [-1.9, -1.4, -1.6, -.9, -.3, .6, -.2, .6, .1, -.4, .3, .5, -.1, .2, 0, -.2, .1, .15, -.05, .05, 0];
+  const w = t => hw * Math.sqrt(nD / (t + 1)), est = nz.map((e, t) => lift + e * w(t) * .55), lot = est.map((e, t) => e - w(t)), hit = est.map((e, t) => e + w(t));
+  let sig = nD - 1; while (sig > 0 && lot[sig - 1] > 0) sig--;
+  const neg = est.findLastIndex((e, t) => t < sig && e < 0);
+  const ci = (p, n) => [p - 1.96 * Math.sqrt(p * (1 - p) / n), p + 1.96 * Math.sqrt(p * (1 - p) / n)], cA = ci(pa, a.u), cB = ci(pb, b.u);
+  const l0 = cA[0] * .96, h0 = cB[1] * 1.03, ps = v => ((v - l0) / (h0 - l0) * 100).toFixed(1);
+  const dw = [[a, pa, cA, '#87a7d0'], [b, pb, cB, '#c18db4']].map(([x, p, c, col]) => `<div class="dwr"><span>${esc(x.n)}</span><div class="dwt"><span class="w" style="left:${ps(c[0])}%;width:${(ps(c[1]) - ps(c[0])).toFixed(1)}%;background:${col}"></span><span class="p" style="left:${ps(p)}%;background:${col}"></span></div><b>${pc(p, 2)}</b></div>`).join('');
+  const mo = (a.u + b.u) / nD * 30;
+  const F = [
+    {k:'win', pri:'High', t:`UGC beats studio video by ${pc(lift, 0)} on conversion rate`, ev:`${pc(pb, 2)} vs. ${pc(pa, 2)} (95% CI ${pc(lo, 0)} to ${pc(hi, 0)}, p ${pfmt(pv)}) across ${I(a.u + b.u)} visitors in 21 days. ${prob > .999 ? 'Over 99.9%' : pc(prob, 1)} probability UGC is truly better.`,
+      a:['Shift 70% of Meta prospecting creative to UGC', 'Brief 3 new creator videos that reuse the rainy-trail hook', 'Keep the studio video for retargeting, where product detail matters'], imp:`+${I((pb - pa) * mo)} orders / mo`, conf:'High', eff:'Low'},
+    {k:'risk', pri:'Medium', t:'Peeking early would have picked the wrong winner', ev:`Through day ${neg + 1} the studio video looked like the winner. The confidence interval only cleared zero on day ${sig + 1}.`,
+      a:['Fix sample size and end date before launch', 'Use sequential testing if the team needs early reads', 'Report the confidence interval, not just the lift'], imp:'Fewer false wins', conf:'High', eff:'Low'},
+    {k:'ok', t:'Sample-ratio check passed', ev:`Split was ${pc(a.u / (a.u + b.u), 1)} / ${pc(b.u / (a.u + b.u), 1)} (χ² p = ${srm.toFixed(2)}), so randomization worked and the result can be trusted.`,
+      a:['Keep the SRM check as an automatic gate on every test', 'Flag any test with p &lt; 0.01 on SRM before reading results'], conf:'High'}
+  ];
+  return `<div class="kpis">${kpx('Lift (conv. rate)', '+' + pc(lift, 1), '<i class="up">UGC wins</i>')}${kpx('95% CI', `${pc(lo, 0)} – ${pc(hi, 0)}`)}${kpx('p-value', pfmt(pv).replace('= ', ''))}${kpx('P(UGC beats studio)', prob > .999 ? '&gt;99.9%' : pc(prob, 1))}${kpx('Sample-ratio check', '<span class="up">Pass</span>', `<i>p = ${srm.toFixed(2)}</i>`)}</div>
+  <div class="xg"><div class="card"><h4>Observed lift over time, with 95% confidence band</h4>${xchart({n:nD, series:[{n:'Lift, UGC vs. studio', c:'#c18db4', v:est, lo:lot, hi:hit, w:2.6}], zero:true, fmt:v => (v * 100).toFixed(0) + '%', lab:[[0, 'Day 1'], [6, 'Day 7'], [13, 'Day 14'], [20, 'Day 21']], marks:[[sig, est[sig], `Significant from day ${sig + 1}`]], H:250, aria:'Cumulative conversion-rate lift with confidence band over 21 days'})}
+    <p class="note">The band is wide early: on day 1 the test “said” studio was winning by ${pc(-est[0], 0)}.</p></div>
+  <div class="card"><h4>The two variants</h4><div class="vs">${[a, b].map((x, i) => `<figure class="sc"><div class="th"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${SCN[x.sc]}</svg><span class="play">▶</span><span class="fmt">${i ? 'B' : 'A'} · ${x.f}</span>${i ? '<span class="pill st best">Winner</span>' : ''}</div><figcaption><b>${esc(x.n)}</b><span>${I(x.u)} visitors · ${I(x.c)} orders</span></figcaption></figure>`).join('')}</div>
+    <h4 class="mt">Conversion rate, 95% CI</h4><div class="dw">${dw}</div><p class="note">Meta A/B test · 50/50 split · same audience, budget and copy · 21 days.</p></div></div>
+  ${findings(F, 'Read-out of a 21-day split test · fixed window, not tied to the date range')}`;
+}
+
+const INC = [['Google · Brand search', 9.8, 1.6], ['Google · Non-brand', 3.4, 2.7], ['Meta · Prospecting', 3.1, 2.2], ['Meta · Retargeting', 6.2, 1.4], ['TikTok', 2.0, 1.5], ['CTV · The Trade Desk', .9, 2.6], ['Programmatic display', 1.6, .6]];
+function labInc() {
+  const mx = 10.5, ps = v => (v / mx * 100).toFixed(1);
+  const db = INC.map(([n, r, i]) => { const up = i > r; return `<div class="dmr"><span>${n}</span><div class="dtr"><span class="ln" style="left:${ps(Math.min(r, i))}%;width:${(ps(Math.max(r, i)) - ps(Math.min(r, i))).toFixed(1)}%;background:${up ? 'var(--good)' : 'var(--red)'}"></span><span class="d r" style="left:${ps(r)}%" title="Reported ${x2(r)}"></span><span class="d i" style="left:${ps(i)}%" title="Incremental ${x2(i)}"></span></div><b class="${up ? 'up' : 'dn'}">×${(i / r).toFixed(2)}</b></div>`; }).join('');
+  const tU = 1800000, cU = 200000, tR = .00231, cR = .00106, tot = tU * tR, base = tU * cR, inc = tot - base, claim = 3210, aov = 96, spend = 98000;
+  const pp = (tU * tR + cU * cR) / (tU + cU), z = (tR - cR) / Math.sqrt(pp * (1 - pp) * (1 / tU + 1 / cU)), pv = 2 * (1 - Phi(Math.abs(z)));
+  const moves = [['Meta · Retargeting', 'CTV · The Trade Desk', 15000], ['Programmatic display', 'Google · Non-brand', 12000], ['Google · Brand search', 'CTV · The Trade Desk', 10000]];
+  const ir = n => INC.find(x => x[0] === n)[2], mv = moves.map(([f, t, d]) => [f, t, d, d * (ir(t) * .8 - ir(f))]), gain = mv.reduce((a, x) => a + x[3], 0);
+  const F = [
+    {k:'risk', pri:'High', t:'Retargeting and brand search are heavily over-credited', ev:'Platforms report 6.2x and 9.8x ROAS; holdouts measure 1.4x and 1.6x. Most of those buyers were coming anyway.',
+      a:['Cap retargeting at 10% of social budget', 'Bid on brand only to defend position 1; test a 2-week brand pause in 2 markets', 'Show incremental ROAS next to platform ROAS in every weekly deck'], imp:'Frees ~$37K / mo', conf:'High', eff:'Low'},
+    {k:'win', pri:'High', t:`CTV is under-credited by ${(ir('CTV · The Trade Desk') / .9).toFixed(1)}x`, ev:`Last-click ROAS is 0.9x, but the geo-lift test measured ${x2(ir('CTV · The Trade Desk'))} incremental. The halo shows up in brand search and direct traffic, which last click gives to other channels.`,
+      a:mv.map(([f, t, d]) => `Move ${$(d)} / mo from ${f} to ${t}`), imp:`+${$(gain)} incremental revenue / mo, same spend`, conf:'Medium', eff:'Medium'},
+    {k:'test', pri:'Medium', t:'Meta prospecting is ~70% incremental: calibrate, don’t cut', ev:`Lift study: ${I(inc)} incremental conversions vs. ${I(claim)} Meta claimed (${pc(inc / claim, 0)}), p ${pfmt(pv)}. iROAS ${x2(inc * aov / spend)}.`,
+      a:['Use 0.70 as Meta’s calibration factor in the MMM', 'Re-run the lift study each quarter or after big creative changes'], imp:'Better MMM priors', conf:'High', eff:'Low'}
+  ];
+  return `<div class="kpis">${kpx('Channels tested', INC.length)}${kpx('Over-credited', INC.filter(x => x[2] < x[1]).length, '<i class="dn">reported &gt; real</i>')}${kpx('Under-credited', INC.filter(x => x[2] > x[1]).length, '<i class="up">CTV</i>')}${kpx('Meta lift study', '+' + pc(tR / cR - 1, 0), `<i>p ${pfmt(pv)}</i>`)}${kpx('Reallocation upside', '+' + $(gain), '<i class="up">per month</i>')}</div>
+  <div class="xg"><div class="card"><h4>Platform-reported vs. incremental ROAS</h4><div class="xlg" style="margin:0 0 12px"><span><i class="dk r"></i>Platform-reported</span><span><i class="dk i"></i>Incremental (holdout)</span><span>×  = share that’s real</span></div><div class="dmb">${db}</div>
+    <div class="dax"><span>0x</span><span>2.5x</span><span>5x</span><span>7.5x</span><span>10x</span></div><p class="note">Incremental ROAS from holdout and geo tests. Green = the channel does more than it gets credit for.</p></div>
+  <div class="card"><h4>Inside the Meta lift study</h4><p class="note" style="margin:0 0 12px">${I(tU)} people saw ads; ${I(cU)} were randomly held out.</p>
+    <div class="stkw"><span>Conversions in the exposed group</span><div class="stk"><span style="width:${pc(base / tot)};background:#87a7d0">${I(base)} would happen anyway</span><span style="width:${pc(inc / tot)};background:#8fd1b8">${I(inc)} caused by ads</span></div></div>
+    <div class="stkw"><span>What Meta reported</span><div class="stk" style="width:${pc(claim / tot)}"><span style="width:${pc(inc / claim)};background:#8fd1b8">${I(inc)} real</span><span style="width:${pc(1 - inc / claim)};background:#f08ba0">+${I(claim - inc)} extra</span></div></div>
+    <div class="kv"><div><span>Exposed conv. rate</span><b>${pc(tR, 3)}</b></div><div><span>Holdout conv. rate</span><b>${pc(cR, 3)}</b></div><div><span>iROAS</span><b>${x2(inc * aov / spend)}</b></div></div></div></div>
+  <div class="card mt"><h4>Budget reallocation, same total spend <span class="note" style="font-weight:400">· assumes 20% diminishing returns on the receiving channel</span></h4>${table(['Move', 'From (iROAS)', 'To (iROAS)', 'Monthly budget', 'Δ incremental revenue'], mv.map(([f, t, d, g]) => `<tr><td class="l">${f} → ${t}</td><td>${x2(ir(f))}</td><td>${x2(ir(t))}</td><td>${$(d)}</td><td class="up">+${$(g)}</td></tr>`).concat(`<tr class="tot"><td class="l"><b>Total</b></td><td></td><td></td><td>${$(moves.reduce((a, x) => a + x[2], 0))}</td><td class="up"><b>+${$(gain)}</b></td></tr>`))}</div>
+  ${findings(F, 'From holdout and geo tests run this half · fixed window, not tied to the date range')}`;
+}
+
+const DMA = [['Seattle', 0, 0, 12.1], ['Spokane', 1, 0, 8.1], ['Portland', 0, 1, 13.4], ['Boise', 1, 1, 9.6], ['Sacramento', 0, 2, 5.2], ['San Francisco', 0, 3], ['Los Angeles', 0, 4], ['Phoenix', 1, 4], ['Salt Lake City', 2, 2, 11.8], ['Denver', 3, 2, 14.2], ['Kansas City', 4, 3], ['Dallas', 4, 4], ['Minneapolis', 5, 0, 6.3], ['Chicago', 6, 1], ['Detroit', 7, 1], ['Atlanta', 7, 4], ['Asheville', 7, 3, 6.8], ['Albany', 8, 1, 3.1], ['New York', 8, 2], ['Philadelphia', 8, 3], ['Miami', 8, 4], ['Burlington', 9, 0, 7.9], ['Boston', 9, 1, 4.4]];
+function labGeo() {
+  const nD = 56, t0 = 28, spend = 72000, L0 = .0855;
+  const ctrl = Array.from({length:nD}, (_, d) => 80 * (1 + .09 * Math.sin(2 * Math.PI * (d + 2) / 7) + .0025 * d));
+  const act = ctrl.map((c, d) => c * (1 + .012 * Math.sin(d * 2.3) + .008 * Math.cos(d * 1.1) + (d >= t0 ? L0 * (1 - Math.exp(-(d - t0 + 1) / 4)) : 0)));
+  let cum = 0; const cs = act.map((v, d) => d < t0 ? null : (cum += v - ctrl[d]));
+  const band = d => 9.5 * Math.sqrt(d - t0 + 1), lo = cs.map((v, d) => v == null ? null : v - band(d)), hi = cs.map((v, d) => v == null ? null : v + band(d));
+  const ctrlT = ctrl.slice(t0).reduce((a, b) => a + b, 0), lift = cum / ctrlT, li = [(cum - band(nD - 1)) / ctrlT, (cum + band(nD - 1)) / ctrlT];
+  const mape = act.slice(0, t0).reduce((a, v, d) => a + Math.abs(v / ctrl[d] - 1), 0) / t0, incD = cum * 1000, iroas = incD / spend;
+  const d80 = act.findIndex((v, d) => d >= t0 && v / ctrl[d] - 1 > L0 * .8 * .95) - t0 + 1;
+  const wk = Array.from({length:8}, (_, i) => [i * 7, 'Wk ' + (i + 1)]);
+  const tm = DMA.map(([n, c, r, l]) => `<div class="${l ? 't' : 'c'}" style="grid-column:${c + 1};grid-row:${r + 1};${l ? `background:rgba(193,141,180,${(.18 + l / 18).toFixed(2)})` : ''}" title="${n}${l ? ': +' + l + '% lift' : ': control pool'}">${n}${l ? `<b>+${l}%</b>` : ''}</div>`).join('');
+  const F = [
+    {k:'win', pri:'High', t:`CTV drove +${pc(lift)} revenue in test markets`, ev:`${$(incD)} incremental revenue on ${$(spend)} CTV spend = <b>${x2(iroas)} iROAS</b> (95% CI ${pc(li[0])} to ${pc(li[1])} lift). The synthetic control tracked test markets within ${pc(mape)} before launch.`,
+      a:['Scale CTV from 12 to 24 markets next quarter', 'Keep 6 matched holdout markets dark so lift stays measurable', 'Feed this iROAS into the MMM as CTV’s prior'], imp:`≈ +${$(incD * 91 / 28 * 2 * .8)} / quarter at 2x spend`, conf:'High', eff:'Medium'},
+    {k:'win', pri:'Medium', t:'Lift is strongest in Mountain &amp; Pacific NW markets', ev:'Denver +14.2%, Portland +13.4%, Seattle +12.1% and Salt Lake City +11.8%, vs. +3.1% in Albany and +4.4% in Boston: outdoor-affinity markets respond about 3x more.',
+      a:['Put high-affinity markets first in the rollout', 'Raise paid-search budgets in those markets to catch the branded-search halo', 'Test a stronger offer in low-lift East Coast markets before cutting them'], imp:'+20–30% iROAS on rollout', conf:'Medium', eff:'Low'},
+    {k:'fix', pri:'Medium', t:'Lift takes about a week to build', ev:`Daily lift reached 80% of its plateau by day ${d80}. A 2-week test would have understated CTV by about a third.`,
+      a:['Run geo tests for at least 4 weeks plus a 1-week cooldown', 'Read results on cumulative lift, not daily swings'], imp:'More accurate reads', conf:'High', eff:'Low'}
+  ];
+  return `<div class="kpis">${kpx('Revenue lift', '+' + pc(lift), `<i class="up">${pc(li[0])} – ${pc(li[1])}</i>`)}${kpx('Incremental revenue', $(incD))}${kpx('CTV spend', $(spend))}${kpx('iROAS', x2(iroas), '<i class="up">vs. 0.9x last click</i>')}${kpx('Pre-period fit (MAPE)', pc(mape))}</div>
+  <div class="xg"><div class="card"><h4>Test markets vs. synthetic control · daily revenue</h4>${xchart({n:nD, series:[{n:'Test markets (actual)', c:'#c18db4', v:act, w:2.4}, {n:'Synthetic control (expected)', c:'#87a7d0', v:ctrl, dash:1, w:2}], fill:[{v:act}, {v:ctrl}, t0], fmt:v => '$' + v.toFixed(0) + 'K', lab:wk, shade:[t0, nD - 1], shadeLab:'CTV on', H:250, aria:'Daily revenue in test markets versus synthetic control'})}</div>
+  <div class="card"><h4>Cumulative incremental revenue</h4>${xchart({n:nD - t0, series:[{n:'Cumulative lift, 95% CI', c:'#8fd1b8', v:cs.slice(t0), lo:lo.slice(t0), hi:hi.slice(t0), w:2.6}], zero:true, fmt:v => '$' + v.toFixed(0) + 'K', lab:[[0, 'Launch'], [7, 'Day 8'], [14, 'Day 15'], [21, 'Day 22'], [27, 'Day 28']], marks:[[nD - t0 - 1, cs[nD - 1], ksh(incD, '$')]], H:250, aria:'Cumulative incremental revenue after CTV launch'})}</div></div>
+  <div class="card mt"><div class="fh"><h4>Market map · 12 test markets vs. control pool</h4><span class="note">Pink = CTV on (deeper = more lift) · grey = synthetic-control donor pool</span></div><div class="tmap">${tm}</div></div>
+  ${findings(F, 'Read-out of an 8-week geo test (4 pre, 4 live) · fixed window, not tied to the date range')}`;
+}
+function xlab() {
+  const x = st.xp, T = {bid:['🎯 Bidding strategy', 'Which bid strategy makes the most profit?'], ab:['🧪 A/B test', 'Does UGC beat studio video?'], inc:['📏 Incrementality', 'Which channels really cause sales?'], geo:['🗺️ Geo lift', 'Does CTV work? A market-level test']};
+  return `<div class="vh"><h3>Experiments lab: ${T[x][1]}</h3><div class="chips" id="xl">${Object.entries(T).map(([k, [n]]) => `<button data-v="${k}" aria-pressed="${x === k}">${n}</button>`).join('')}</div></div>` + {bid:labBid, ab:labAB, inc:labInc, geo:labGeo}[x]();
+}
+
+const VIEWS = {exec:[exec, execAfter], anom:[anoms], search:[search], social:[social, socialAfter], prog:[prog], lab:[xlab], creative:[creatives], ops:[ops], research:[research], forward:[forward]};
 const tabsEl = document.getElementById('tabs'), view = document.getElementById('view');
 tabsEl.innerHTML = TABS.map(([k, n]) => `<button role="tab" id="t-${k}" data-t="${k}" aria-selected="${k === tab}">${n}</button>`).join('');
 function render() {
@@ -1405,14 +1720,19 @@ tabsEl.onclick = e => { const b = e.target.closest('button'); if (b) { tab = b.d
 document.getElementById('range').onclick = e => { const b = e.target.closest('button'); if (!b) return; R = +b.dataset.r; for (const x of b.parentNode.children) x.setAttribute('aria-pressed', x === b); render(); };
 view.onclick = e => {
   const wy = e.target.closest('.why'); if (wy) { st.anOpen = st.anOpen === wy.dataset.an ? '' : wy.dataset.an; render(); return; }
+  if (e.target.closest('input[data-pick]')) return;
+  if (e.target.closest('#cmpc button')) { st.cmp = !st.cmp; render(); return; }
+  if (e.target.closest('[data-clr]')) { pick().clear(); render(); return; }
+  const ta = e.target.closest('tr[data-ad]'); if (ta) { st.ad = +ta.dataset.ad; render(); return; }
   const b = e.target.closest('button'), tr = e.target.closest('tr[data-ag]');
   if (tr) { st.ag = +tr.dataset.ag; render(); return; }
   if (!b) return;
   const grp = b.parentNode.id, v = b.dataset.v;
-  const key = {search:{sp:'search', sl:'sLevel'}, social:{sp:'soc', sl:'socLevel'}, prog:{sp:'prog', sl:'pLevel'}, creative:{crs:'crSort', crf:'crFmt'}, anom:{anf:'anF'}}[tab];
+  const key = {search:{sp:'search', sl:'sLevel'}, social:{sp:'soc', sl:'socLevel'}, prog:{sp:'prog', sl:'pLevel'}, lab:{xl:'xp'}, creative:{crs:'crSort', crf:'crFmt'}, anom:{anf:'anF'}}[tab];
   if (key && key[grp]) { st[key[grp]] = v; render(); }
 };
-view.onkeydown = e => { const tr = e.target.closest('tr[data-ag]'); if (tr && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); st.ag = +tr.dataset.ag; render(); } };
+view.onkeydown = e => { const tr = e.target.closest('tr[data-ag],tr[data-ad]'); if (tr && !e.target.closest('input') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); if (tr.dataset.ad) st.ad = +tr.dataset.ad; else st.ag = +tr.dataset.ag; render(); view.querySelector(`tr[data-${tr.dataset.ad ? 'ad' : 'ag'}="${tr.dataset.ad || tr.dataset.ag}"]`)?.focus(); } };
+view.addEventListener('change', e => { const c = e.target.closest('input[data-pick]'); if (!c) return; const s = pick(), n = c.dataset.pick; c.checked ? s.add(n) : s.delete(n); render(); view.querySelector(`input[data-pick="${CSS.escape(n)}"]`)?.focus({preventScroll:true}); });
 render();
 new MutationObserver(render).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
 // ===== extras: ask panel, pipeline, toggle, filters, effects =====
@@ -1884,7 +2204,7 @@ if (FINE && !RMx) {
     r.style.transform = `translate(${rx}px,${ry}px)`; g.style.transform = `translate(${gx}px,${gy}px)`; requestAnimationFrame(tick); };
   addEventListener('pointermove', e => { if (!shown && e.pointerType === 'mouse') { shown = true; rx = gx = e.clientX; ry = gy = e.clientY; g.style.opacity = 1; r.style.opacity = 1; } }, {passive:true});
   document.addEventListener('mouseleave', () => { g.style.opacity = 0; r.style.opacity = 0; shown = false; });
-  document.addEventListener('pointerover', e => r.classList.toggle('big', !!e.target.closest('a,button,[role=tab],select,input,.door,.proj,tr[data-ag],.nd,.ph')));
+  document.addEventListener('pointerover', e => r.classList.toggle('big', !!e.target.closest('a,button,[role=tab],select,input,.door,.proj,tr[data-ag],tr[data-ad],.nd,.ph')));
   addEventListener('pointerdown', () => r.classList.add('down')); addEventListener('pointerup', () => r.classList.remove('down'));
   tick();
 }
