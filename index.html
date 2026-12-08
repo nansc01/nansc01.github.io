@@ -2444,6 +2444,15 @@ main,.foot{position:relative;z-index:1}
 /* wide tables: pin the name column and hint at sideways scrolling */
 .scroll.ovf::before{content:"Swipe sideways for more columns \2192";position:sticky;left:0;display:block;font-size:11.5px;color:var(--ink3);padding:2px 0 6px}
 .scroll.ovf tr>:first-child:not(.pk),.scroll.ovf tr>.pk+*{position:sticky;left:0;z-index:1;background:#182b53;box-shadow:8px 0 10px -8px rgba(0,0,0,.7);white-space:normal;min-width:8.5em;max-width:44vw}
+/* back-to-top button (phones + tablets) */
+.btt{display:none}
+@media(max-width:1024px),(pointer:coarse){
+  .btt{display:grid;place-items:center;position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:75;width:48px;height:48px;border-radius:50%;border:1px solid rgba(226,202,216,.45);color:#0e1b48;cursor:pointer;
+    background:linear-gradient(135deg,#87a7d0,#c18db4);box-shadow:0 10px 24px -8px rgba(193,141,180,.8),0 0 0 4px rgba(14,27,60,.55);opacity:0;transform:translateY(16px) scale(.9);pointer-events:none;transition:opacity .25s,transform .25s}
+  .btt.on{opacity:1;transform:none;pointer-events:auto}
+  .btt:active{transform:scale(.92)}
+  .hint{display:none}
+}
 /* phone + tablet polish */
 @media(max-width:600px){
   .band{padding-left:10px;padding-right:10px}
@@ -2463,6 +2472,7 @@ main,.foot{position:relative;z-index:1}
   <div class="ft"><span><kbd>↑</kbd> <kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span><span style="margin-left:auto">psst: try the Konami code</span></div>
 </div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button type="button" class="btt" id="btt" aria-label="Back to top"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <div class="hint" id="hint" role="button" tabindex="0">Press <kbd style="font:600 12px Inter;padding:2px 6px;border-radius:6px;border:1px solid rgba(135,167,208,.3)">⌘K</kbd> <b>to jump anywhere</b></div>
 <script>
 {
@@ -2600,6 +2610,15 @@ bk.addEventListener('click', e => { if (e.target === bk) palOpen(false); });
 const navWrap = $('.nav .wrap');
 const kb = document.createElement('button'); kb.type = 'button'; kb.className = 'kbtn'; kb.innerHTML = '<span aria-hidden="true">⌕</span><span class="kl">Search</span> <kbd>⌘K</kbd>'; kb.setAttribute('aria-label', 'Open command palette');
 kb.onclick = () => palOpen(true); navWrap.append(kb);
+const btt = $('#btt');
+btt.onclick = () => {
+  const y0 = scrollY, t0 = performance.now(), dur = Math.min(700, 250 + y0 / 20); let done = false;
+  const finish = () => { if (!done) { done = true; scrollTo(0, 0); } };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || y0 < 10) return finish();
+  const step = t => { if (done) return; const k = Math.min(1, (t - t0) / dur); scrollTo(0, y0 * (1 - (1 - Math.pow(1 - k, 3)))); k < 1 ? requestAnimationFrame(step) : finish(); };
+  requestAnimationFrame(step); setTimeout(finish, dur + 300);
+};
+addEventListener('scroll', () => btt.classList.toggle('on', scrollY > innerHeight * 1.2), {passive:true});
 const hint = $('#hint'); hint.onclick = () => palOpen(true); hint.onkeydown = e => { if (e.key === 'Enter') palOpen(true); };
 if (!localStorage.getItem('palSeen')) setTimeout(() => hint.classList.add('on'), 3500);
 const typing = t => t.closest('input,textarea,select,[contenteditable]');
