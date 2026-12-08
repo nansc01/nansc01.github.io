@@ -298,6 +298,50 @@ table.tight td,table.tight th{padding-top:7px;padding-bottom:7px}
 .stp:last-child .sn{border-color:#8fd1b8;background:#1d4a45}
 .stp b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2);margin-bottom:4px}.stp p{margin:0;font-size:13.5px;line-height:1.5}
 @media(max-width:900px){.stps{grid-template-columns:1fr;gap:14px}.stps::before{left:13px;right:auto;top:14px;bottom:14px;width:2px;height:auto}.stp{padding-left:40px}.stp .sn{position:absolute;left:0;top:0}}
+/* operating system tab */
+.osf{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr) minmax(0,1fr);gap:12px 84px;align-items:center;padding:22px 20px;border:1px solid var(--line);border-radius:18px;background:radial-gradient(ellipse 45% 70% at 50% 50%,rgba(193,141,180,.16),transparent 70%),rgba(14,31,47,.35);overflow:hidden}
+.osl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.osl .lk{fill:none;stroke:rgba(135,167,208,.2);stroke-width:2}
+.osl .fl{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:2 18;animation:osflow 1.4s linear infinite}
+.osl .fl.in{stroke:#87a7d0}.osl .fl.out{stroke:#e2cad8;stroke-width:3.2}
+@keyframes osflow{to{stroke-dashoffset:-20}}
+@media(prefers-reduced-motion:reduce){.osl .fl{animation:none}}
+.osin,.osout{display:grid;gap:9px;position:relative;z-index:1}
+.osh{display:block;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink2);font-weight:700;margin-bottom:2px}
+.osi,.oso{display:grid;grid-template-columns:38px minmax(0,1fr);gap:11px;align-items:center;border:1px solid var(--line);background:rgba(20,40,78,.82);border-radius:12px;padding:9px 12px;text-align:left;color:var(--ink);font:inherit;cursor:pointer;transition:transform .2s var(--ease),border-color .2s}
+.osi:hover,.oso:hover{transform:translateY(-2px);border-color:var(--blue)}
+.osi i,.oso i{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-size:18px;background:rgba(135,167,208,.14)}
+.osi b,.oso b{display:block;font-size:14px}.osi small,.oso small{display:block;font-size:12px;color:var(--ink2);line-height:1.4;margin-top:1px}
+.osout{gap:14px}.oso{padding:16px 14px;border-color:rgba(193,141,180,.45);background:linear-gradient(135deg,rgba(193,141,180,.22),rgba(20,40,78,.85))}
+.oso i{width:44px;height:44px;font-size:22px;background:rgba(193,141,180,.22)}.oso b{font-size:17px}.oso:hover{border-color:#c18db4}
+.osc{position:relative;z-index:1;border-radius:22px;padding:18px 16px;text-align:center;background:linear-gradient(160deg,#1d3a6e,#14284e);border:1px solid rgba(193,141,180,.55);box-shadow:0 0 0 7px rgba(193,141,180,.07),0 0 60px rgba(193,141,180,.28)}
+.osn{display:block;font-size:22px;letter-spacing:-.01em;background-image:linear-gradient(90deg,#87a7d0,#c18db4,#e2cad8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.osc>small{display:block;font-size:12px;color:var(--ink2);margin-top:2px}
+.osc ol{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:7px;counter-reset:s}
+.osc li{counter-increment:s;display:grid;grid-template-columns:24px 1fr;gap:9px;align-items:center;text-align:left;padding:8px 10px;border-radius:11px;background:rgba(14,31,47,.6);border:1px solid rgba(135,167,208,.12)}
+.osc li::before{content:counter(s);width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:linear-gradient(135deg,#87a7d0,#c18db4);color:#0e1b48}
+.osc li b{display:block;font-size:13px}.osc li small{display:block;font-size:11.5px;color:var(--ink2)}
+.osd{display:none;text-align:center;font-size:22px;color:#c18db4}
+@media(max-width:900px){.osf{grid-template-columns:1fr;gap:12px}.osd{display:block}}
+.osst{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin-bottom:12px;scroll-margin-top:110px}.osst h4{margin:0}
+.iot{font-size:11px;font-weight:800;letter-spacing:.08em;padding:3px 8px;border-radius:6px}.iot.i{background:rgba(135,167,208,.2);color:#b7c9e2}.iot.o{background:rgba(193,141,180,.25);color:#f1dbe8}
+.osg2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.osg3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:1000px){.osg3{grid-template-columns:1fr}}@media(max-width:860px){.osg2{grid-template-columns:1fr}}
+.osk{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:10px}
+.osq{margin:12px 0 0;font-size:14px;line-height:1.55;color:var(--ink2)}.osq b{color:var(--ink)}
+.sig{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.sig>div{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.sig p{margin:6px 0 0;font-size:13px;line-height:1.5}.sig .so{color:#e2cad8}
+@media(max-width:560px){.sig{grid-template-columns:1fr}}
+.osout2{border-color:rgba(193,141,180,.3)}
+.stl{display:grid;gap:8px}.stl button{display:grid;grid-template-columns:34px minmax(0,1fr) 16px;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:rgba(14,31,47,.45);color:var(--ink);font:inherit;border-radius:11px;padding:9px 11px;cursor:pointer;transition:border-color .2s,transform .2s var(--ease)}
+.stl button:hover{border-color:#c18db4;transform:translateX(3px)}.stl i{font-style:normal;font-size:18px;width:34px;height:34px;display:grid;place-items:center;border-radius:9px;background:rgba(193,141,180,.16)}
+.stl b{display:block;font-size:14px}.stl small{display:block;font-size:12.5px;color:var(--ink2);line-height:1.4}.stl em{font-style:normal;color:#c18db4}
+.lrn{margin:0;padding:0;list-style:none;display:grid;gap:8px;counter-reset:l}
+.lrn li{counter-increment:l;display:grid;grid-template-columns:22px minmax(0,1fr);gap:4px 10px;font-size:13.5px;line-height:1.45}
+.lrn li::before{content:counter(l);grid-row:span 2;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-size:11px;font-weight:700;background:rgba(143,209,184,.18);color:var(--good)}
+.lrn small{font-size:11.5px;color:var(--ink3)}
+.rdm{border-radius:12px;padding:12px 14px;background:rgba(14,31,47,.4);border-top:3px solid #c18db4}.rdm.r1{border-top-color:#87a7d0}.rdm.r2{border-top-color:#8fd1b8}
+.rdm h5{margin:0 0 6px;font-size:13px}.rdm ul{margin:0;padding-left:18px}.rdm li{font-size:13.5px;margin:5px 0;line-height:1.45}
 .xg{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px}@media(max-width:960px){.xg{grid-template-columns:1fr}}
 .xc{width:100%;height:auto;display:block;overflow:visible}.xc .ax{font-size:11px;fill:var(--ink2)}.xc .an2{font-size:11.5px;fill:#e2cad8;font-weight:600}
 .xlg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--ink2);margin-top:8px}.xlg i{display:inline-block;width:16px;height:3px;border-radius:2px;margin-right:6px;vertical-align:3px}
@@ -1126,7 +1170,7 @@ const findings = (list, sub) => `<div class="card ai mt"><div class="fh"><h4>AI 
 
 // ---------- views ----------
 let R = 30, tab = 'exec', st = {search:'google', sLevel:'kw', ag:0, crSort:'roas', crFmt:'all', anF:'all', anOpen:'', soc:'meta', socLevel:'camp', prog:'ttd', pLevel:'aud', ad:0, cmp:false, xp:'bid', pick:new Set(), pickKey:''};
-const TABS = [['exec','Executive'],['anom','Anomaly QA 🚨'],['search','Google & Bing'],['social','Social'],['prog','Programmatic'],['lab','Experiments 🧪'],['creative','Creatives'],['ops','Operations'],['research','Research & strategy'],['forward','Forward strategy']];
+const TABS = [['exec','Executive'],['anom','Anomaly QA 🚨'],['search','Google & Bing'],['social','Social'],['prog','Programmatic'],['lab','Experiments 🧪'],['creative','Creatives'],['os','Operating system 🧠']];
 
 function anomalies(r) {
   const out = [];
@@ -1341,53 +1385,94 @@ function prog() {
   ${findings(F)}`;
 }
 
-function ops() {
-  const w = Math.max(1, Math.round(R / 7)), f = R / 30;
-  const calls = Math.round(46 * f), emails = Math.round(1284 * f), hrs = 38.5 * f, items = Math.round(31 * f);
-  const weeks = Array.from({length: Math.min(w, 13)}, (_, i) => { const d = new Date(today); d.setDate(d.getDate() - 7 * (Math.min(w, 13) - i)); return ['Week of ' + md(d), 7 + ((i * 37) % 6) + (i === Math.min(w,13) - 2 ? 4 : 0)]; });
-  return `<div class="vh"><h3>${I(calls)} client calls transcribed, ${hrs.toFixed(1)} meeting hours</h3></div>
-  <div class="kpis"><div class="kpi"><span>Call transcripts</span><b>${I(calls)}</b></div><div class="kpi"><span>Client emails</span><b>${I(emails)}</b></div><div class="kpi"><span>Meeting hours</span><b>${hrs.toFixed(1)}</b></div><div class="kpi"><span>Action items found</span><b>${I(items)}</b></div><div class="kpi"><span>Open past due</span><b class="flag">3</b></div><div class="kpi"><span>Avg. reply time</span><b>3.4 hrs</b></div></div>
-  <div class="grid2"><div class="card"><h4>Meeting hours by week</h4>${bars(weeks, v => v + ' h')}
-    <h4 class="mt">Email volume by stakeholder</h4>${bars([['Client marketing', emails*.38],['Media team', emails*.27],['Client finance', emails*.14],['Creative agency', emails*.12],['Platform reps', emails*.09]], I, '--orange')}</div>
-  <div class="card"><h4>Latest call summaries</h4>${table(['Call','Action item','Owner','Status'], [
-    [md(dates[N-2]) + ' · Weekly performance','Pause TikTok ad group with CPA spike; confirm pixel','Media','<span class="pill low">Past due</span>'],
-    [md(dates[N-3]) + ' · Finance check-in','Send Q4 pacing forecast with the revised plan','Analytics','<span class="pill best">Done</span>'],
-    [md(dates[N-6]) + ' · Creative review','Brief two 15s cuts of the mud test video','Creative','<span class="pill">In progress</span>'],
-    [md(dates[N-8]) + ' · Quarterly business review','Build the CTV brand-lift readout for January','Analytics','<span class="pill">In progress</span>']
-  ].map(r => `<tr><td>${r[0]}</td><td class="l">${r[1]}</td><td class="l">${r[2]}</td><td class="l">${r[3]}</td></tr>`), 'ops')}
-  <div class="card ai mt"><h4>AI summary of client conversations</h4><ul><li>Budget efficiency came up in 7 of the last 10 calls; finance wants a weekly pacing note.</li><li>The client asked twice about CTV results. A brand-lift readout would answer it before the QBR.</li><li>Meeting load rose last month around the QBR. Consider moving the weekly sync to every two weeks.</li></ul></div></div></div>`;
-}
-
-function research() {
-  const cards = [
-    ['Market','Search interest in "rain jacket" and "waterproof boots" peaks from October to December. Category demand for the brand\'s core terms is about 14% above last year.','Raise Search budget caps before the late-November peak.'],
-    ['Competitors','Two competitors launched 60+ new Meta ads this month, mostly UGC video, and one is testing CTV in the Northeast.','Match the UGC volume; hold CTV until our brand-lift test reads out.'],
-    ['Customers','Across 2,400 reviews, "waterproof" and "fit" drive 5-star ratings; "sizing" drives most returns.','Lead ads with waterproofing proof; add a fit finder to boot pages.'],
-    ['Platforms','PMax now reports results by channel, and Meta is pushing broader targeting with more creative variety.','Report PMax by channel weekly; ship 6+ new creatives a month.']
+// ===== Operating system: inputs → engine → outputs, on one page =====
+function osys() {
+  const f = R / 30, calls = Math.round(46 * f), emails = Math.round(1284 * f), hrs = 38.5 * f, items = Math.round(31 * f);
+  const sp = tot(K, 'spend', R), cur = Object.entries(GROUPS).map(([g, ks]) => [g, tot(ks, 'spend', R) / sp]);
+  const tgt = {Search:cur[0][1] + .06, Social:cur[1][1] - .02, Programmatic:cur[2][1] - .04};
+  const sR = tot(GROUPS.Search, 'rev', R) / tot(GROUPS.Search, 'spend', R), oR = tot([...GROUPS.Social, ...GROUPS.Programmatic], 'rev', R) / tot([...GROUPS.Social, ...GROUPS.Programmatic], 'spend', R);
+  const lift = sp * .06 * (sR - oR), nAn = detect(R).length, nChk = K.length * 3 * R + K.length;
+  const IN = [
+    ['📊', 'Performance data', `${K.length} ad platforms · ${I(K.length * R)} platform-days`, 'os-perf'],
+    ['🌐', 'Industry & market', 'Search trends, competitor ads, platform updates', 'os-mkt'],
+    ['🎙️', 'Meetings & transcripts', `${I(calls)} calls · ${hrs.toFixed(0)} hours transcribed`, 'os-ops'],
+    ['✉️', 'Client emails', `${I(emails)} threads read and tagged`, 'os-ops'],
+    ['⭐', 'Customer reviews', '2,400 reviews mined for themes', 'os-mkt'],
+    ['🧪', 'Test results', '4 experiments: A/B, holdout, geo, bidding', 'os-std']
   ];
-  return `<div class="vh"><h3>What the market says, and what we do about it</h3></div>
-  <div class="grid2"><div class="rows" style="gap:12px">${cards.map(([h, f, a]) => `<div class="card"><h4>${h}</h4><p style="margin:0 0 6px;font-size:14px">${f}</p><p style="margin:0;font-size:14px"><b>So:</b> ${a}</p></div>`).join('')}</div>
-  <div class="card"><h4>Strategy pillars this quarter</h4>${table(['Pillar','Why, from the data','KPI'], [
-    ['Win peak-season search','Search has the best ROAS and impression share is under 45% on key non-brand terms','Impr. share > 70%'],
-    ['Scale proven social creative','Meta ROAS rose after the UGC refresh; video beats statics everywhere','ROAS ≥ 3.0x'],
-    ['Prove upper funnel','CTV looks weak on last click but lifts branded search','Brand search lift'],
-    ['Protect efficiency','Retargeting frequency is above 4 and TikTok CPA spiked','Blended CPA ≤ $50']
-  ].map(r => `<tr><td>${r[0]}</td><td class="l">${r[1]}</td><td class="l">${r[2]}</td></tr>`), 'ops')}</div></div>`;
-}
-
-function forward() {
-  const sp = tot(K,'spend',R), cur = Object.entries(GROUPS).map(([g, ks]) => [g, tot(ks,'spend',R) / sp]);
-  const tgt = {Search: cur[0][1] + .06, Social: cur[1][1] - .02, Programmatic: cur[2][1] - .04};
-  const roadmap = {
-    'Now · next 30 days':['Move 6% of budget into non-brand Search ahead of the peak','Fix the TikTok CPA spike and add a pixel health check to QA','Cap retargeting frequency at 3 per week'],
-    'Next · 60–90 days':['Run a geo holdout test to measure CTV brand lift','Launch a monthly creative pipeline: 6 UGC videos and 4 statics','Add PMax channel-level reporting to the dashboard'],
-    'Later · 2 quarters':['Build a lightweight marketing mix model on 2 years of spend','Forecast pacing with confidence ranges for finance','Let the AI draft the weekly client email for analyst review']
+  const OUT = [
+    ['🧭', 'Forward strategy', `Budget shifts worth +${$(lift)} / ${R}d and a 30/60/90-day roadmap`, 'os-fwd'],
+    ['📚', 'Studies', '4 test read-outs with stats, charts and decisions', 'os-std'],
+    ['💡', 'Learnings', '6 playbook rules that compound every quarter', 'os-lrn']
+  ];
+  const node = (cls, [ic, t, d, go]) => `<button type="button" class="${cls}" data-go="${go}"><i aria-hidden="true">${ic}</i><span><b>${t}</b><small>${d}</small></span></button>`;
+  const flow = `<div class="osf" id="osf"><svg class="osl" aria-hidden="true"></svg>
+    <div class="osin"><span class="osh">In · everything the team sees</span>${IN.map(x => node('osi', x)).join('')}</div>
+    <div class="osd" aria-hidden="true">↓</div>
+    <div class="osc"><span class="osh">The engine</span><b class="osn">Data Nancy OS</b><small>Runs daily · analyst-in-the-loop</small>
+      <ol><li><span><b>Ingest &amp; QA</b><small>${I(nChk)} checks, ${nAn} anomal${nAn === 1 ? 'y' : 'ies'} caught</small></span></li><li><span><b>Connect</b><small>Join spend, outcomes &amp; conversations</small></span></li><li><span><b>AI analysis</b><small>Claude drafts findings &amp; options</small></span></li><li><span><b>Human review</b><small>Analyst checks, edits, signs off</small></span></li></ol></div>
+    <div class="osd" aria-hidden="true">↓</div>
+    <div class="osout"><span class="osh">Out · what the client gets</span>${OUT.map(x => node('oso', x)).join('')}</div></div>`;
+  const tag = (t, h, id) => `<div class="osst" id="${id}"><span class="iot ${t === 'IN' ? 'i' : 'o'}">${t}</span><h4>${h}</h4></div>`;
+  const research = [
+    ['Market', 'Searches for “rain jacket” and “waterproof boots” peak Oct–Dec; core-term demand is ~14% above last year.', 'Raise Search caps before the late-November peak.'],
+    ['Competitors', 'Two competitors launched 60+ new Meta ads this month, mostly UGC; one is testing CTV in the Northeast.', 'Match UGC volume; expand CTV now that our geo test shows 2.6x iROAS.'],
+    ['Customers', 'Across 2,400 reviews, “waterproof” and “fit” drive 5-star ratings; “sizing” drives most returns.', 'Lead ads with waterproof proof; add a fit finder to boot pages.'],
+    ['Platforms', 'PMax now reports by channel; Meta rewards broad targeting with more creative variety.', 'Report PMax by channel weekly; ship 6+ new creatives a month.']
+  ];
+  const studies = [['bid', '🎯', 'Bidding strategy', 'tCPA $40 hit the $42 goal with +24% conversions'], ['ab', '🧪', 'A/B test', 'UGC beat studio video by +17% conversion rate'], ['inc', '📏', 'Incrementality', 'Brand & retargeting over-credited; CTV under-credited'], ['geo', '🗺️', 'Geo lift', 'CTV drove +7.5% revenue, 2.58x iROAS']];
+  const learn = [['Judge CTV on geo lift, not last click: 2.6x incremental vs. 0.9x reported.', 'Geo lift'], ['Only ~16% of brand-search orders are incremental. Defend the brand, don’t feed it.', 'Incrementality'], ['UGC beats studio video (+17%). Real hikers sell boots.', 'A/B test'], ['Set tCPA ~5% under the goal; a target that’s too tight starves volume.', 'Bidding'], ['Never call a test early: the first-week leader flipped.', 'A/B test'], ['Statics fatigue in ~3 weeks. Refresh before CTR drops 15%.', 'Creative QA']];
+  const road = {
+    'Now · next 30 days':['Roll tCPA $40 out to all non-brand Search', 'Move 6% of budget into non-brand Search before the peak', 'Fix the TikTok CPA spike; add pixel health to auto-QA'],
+    'Next · 60–90 days':['Scale CTV from 12 to 24 markets, outdoor-affinity first', 'Monthly creative pipeline: 6 UGC videos + 4 statics', 'Cap retargeting at 10% of social budget'],
+    'Later · 2 quarters':['Marketing mix model calibrated with the lift studies', 'Pacing forecasts with confidence ranges for finance', 'AI drafts the weekly client email for analyst review']
   };
-  return `<div class="vh"><h3>Forward plan: shift 6% of spend into Search before the peak</h3></div>
-  <div class="grid2"><div class="card"><h4>Budget mix, current vs. proposed</h4>${cur.map(([g, v]) => `<div class="row" style="grid-template-columns:7.5em minmax(0,1fr) 7.5em;margin:10px 0"><span>${g}</span><div class="track" style="height:22px"><div class="fill" style="width:${v*100}%;background:color-mix(in srgb,var(${GC[g]}) 35%,transparent)"></div><div class="fill" style="width:${tgt[g]*100}%;height:8px;top:7px;background:var(${GC[g]})"></div></div><span class="num">${pc(v,0)} → <b>${pc(tgt[g],0)}</b></span></div>`).join('')}
-    <p class="note">Wide pale bar: current share of spend. Thin bar: proposed share.</p></div>
-  <div class="card ai"><h4>Expected impact</h4><ul><li>At current ROAS by channel, the shift adds about ${$(sp * .06 * (tot(GROUPS.Search,'rev',R)/tot(GROUPS.Search,'spend',R) - tot([...GROUPS.Social,...GROUPS.Programmatic],'rev',R)/tot([...GROUPS.Social,...GROUPS.Programmatic],'spend',R)))} in revenue per ${R} days with the same total budget.</li><li>The CTV holdout test decides whether programmatic keeps its share next quarter.</li><li>Diminishing returns: Search gains assume impression share can rise to 70% at a similar CPC.</li></ul></div></div>
-  <div class="cols3 mt">${Object.entries(roadmap).map(([h, xs]) => `<div class="card"><h4>${h}</h4><ul style="margin:0;padding-left:18px">${xs.map(x => `<li style="margin:6px 0;font-size:14px">${x}</li>`).join('')}</ul></div>`).join('')}</div>`;
+  return `<div class="vh"><h3>Marketing operating system: everything in, strategy out</h3><span class="note" style="margin:0">Click any box to jump to it</span></div>
+  ${flow}
+  <div class="osg2 mt">
+    <section class="card">${tag('IN', 'Operations pulse: what clients are saying', 'os-ops')}
+      <div class="kpis osk"><div class="kpi"><span>Call transcripts</span><b>${I(calls)}</b></div><div class="kpi"><span>Client emails</span><b>${I(emails)}</b></div><div class="kpi"><span>Action items found</span><b>${I(items)}</b></div><div class="kpi"><span>Past due</span><b class="flag">3</b></div></div>
+      ${table(['Call', 'Action item', 'Status'], [
+        [md(dates[N - 2]) + ' · Weekly performance', 'Pause TikTok ad group with CPA spike; confirm pixel', '<span class="pill low">Past due</span>'],
+        [md(dates[N - 3]) + ' · Finance check-in', 'Send Q4 pacing forecast with the revised plan', '<span class="pill best">Done</span>'],
+        [md(dates[N - 6]) + ' · Creative review', 'Brief two 15s cuts of the mud-test video', '<span class="pill">In progress</span>'],
+        [md(dates[N - 8]) + ' · Quarterly review', 'Present the CTV geo-lift readout', '<span class="pill best">Done</span>']
+      ].map(r => `<tr><td>${r[0]}</td><td class="l">${r[1]}</td><td class="l">${r[2]}</td></tr>`), 'ops')}
+      <p class="osq"><b>What the AI heard:</b> budget efficiency came up in 7 of the last 10 calls, and the client asked twice whether CTV works. Both now have answers below.</p></section>
+    <section class="card">${tag('IN', 'Market, customer &amp; industry signals', 'os-mkt')}
+      <div class="sig">${research.map(([h, t, a]) => `<div><span class="pill">${h}</span><p>${t}</p><p class="so">→ ${a}</p></div>`).join('')}</div>
+      <p class="osq" id="os-perf"><b>Plus performance data:</b> ${K.length} platforms, ${$(sp)} spend and ${I(tot(K, 'conv', R))} orders in the last ${R} days feed every number on this dashboard.</p></section>
+  </div>
+  <div class="osg3 mt">
+    <section class="card osout2">${tag('OUT', 'Forward strategy', 'os-fwd')}
+      <p class="osq" style="margin-top:0"><b>Shift 6% of spend into Search before the peak.</b></p>
+      ${cur.map(([g, v]) => `<div class="row" style="grid-template-columns:6.5em minmax(0,1fr) 6.5em;margin:10px 0"><span>${g}</span><div class="track" style="height:20px"><div class="fill" style="width:${v * 100}%;background:color-mix(in srgb,var(${GC[g]}) 35%,transparent)"></div><div class="fill" style="width:${tgt[g] * 100}%;height:8px;top:6px;background:var(${GC[g]})"></div></div><span class="num">${pc(v, 0)} → <b>${pc(tgt[g], 0)}</b></span></div>`).join('')}
+      <p class="note">Pale bar: current share. Thin bar: proposed. Same total budget, about <b class="up">+${$(lift)}</b> revenue per ${R} days at current ROAS.</p></section>
+    <section class="card osout2">${tag('OUT', 'Studies', 'os-std')}
+      <div class="stl">${studies.map(([k, ic, t, r]) => `<button type="button" data-lab="${k}"><i aria-hidden="true">${ic}</i><span><b>${t}</b><small>${r}</small></span><em aria-hidden="true">→</em></button>`).join('')}</div></section>
+    <section class="card osout2">${tag('OUT', 'Learnings · the playbook', 'os-lrn')}
+      <ol class="lrn">${learn.map(([t, s]) => `<li><span>${t}</span><small>${s}</small></li>`).join('')}</ol></section>
+  </div>
+  <div class="card mt"><div class="osst"><span class="iot o">OUT</span><h4>Roadmap</h4><span class="note" style="margin:0 0 0 auto">Pillars: win peak-season Search · scale proven creative · prove upper funnel ✓ · protect efficiency</span></div>
+    <div class="cols3">${Object.entries(road).map(([h, xs], i) => `<div class="rdm r${i}"><h5>${h}</h5><ul>${xs.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('')}</div></div>`;
+}
+function osAfter() {
+  const box = document.getElementById('osf'); if (!box) return;
+  const svg = box.querySelector('.osl');
+  const draw = () => {
+    if (!box.isConnected) return;
+    if (innerWidth < 900) { svg.innerHTML = ''; return; }
+    const b = box.getBoundingClientRect(), c = box.querySelector('.osc').getBoundingClientRect();
+    svg.setAttribute('viewBox', `0 0 ${b.width} ${b.height}`);
+    const cy = c.top - b.top + c.height / 2, link = (x1, y1, x2, y2, k, d) => { const m = (x1 + x2) / 2, p = `M${x1.toFixed(1)},${y1.toFixed(1)} C${m.toFixed(1)},${y1.toFixed(1)} ${m.toFixed(1)},${y2.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}`; return `<path class="lk" d="${p}"/><path class="fl ${k}" style="animation-delay:${d}s" d="${p}"/>`; };
+    let g = '';
+    const ins = box.querySelectorAll('.osi'), outs = box.querySelectorAll('.oso');
+    ins.forEach((n, i) => { const r = n.getBoundingClientRect(); g += link(r.right - b.left, r.top - b.top + r.height / 2, c.left - b.left, cy + (i - (ins.length - 1) / 2) * 12, 'in', -i * .27); });
+    outs.forEach((n, i) => { const r = n.getBoundingClientRect(); g += link(c.right - b.left, cy + (i - (outs.length - 1) / 2) * 16, r.left - b.left, r.top - b.top + r.height / 2, 'out', -i * .4); });
+    svg.innerHTML = g;
+  };
+  draw(); setTimeout(draw, 900);
+  if (box._ro) box._ro.disconnect(); box._ro = new ResizeObserver(draw); box._ro.observe(box);
 }
 
 // ===== performance explorer (drill-down pivot) =====
@@ -1784,10 +1869,11 @@ function xlab() {
   return `<div class="vh"><h3>Experiments lab: ${T[x][1]}</h3><div class="chips" id="xl">${Object.entries(T).map(([k, [n]]) => `<button data-v="${k}" aria-pressed="${x === k}">${n}</button>`).join('')}</div></div>` + {bid:labBid, ab:labAB, inc:labInc, geo:labGeo}[x]();
 }
 
-const VIEWS = {exec:[exec, execAfter], anom:[anoms], search:[search], social:[social, socialAfter], prog:[prog], lab:[xlab], creative:[creatives], ops:[ops], research:[research], forward:[forward]};
+const VIEWS = {exec:[exec, execAfter], anom:[anoms], search:[search], social:[social, socialAfter], prog:[prog], lab:[xlab], creative:[creatives], os:[osys, osAfter], ops:[osys, osAfter], research:[osys, osAfter], forward:[osys, osAfter]};
 const tabsEl = document.getElementById('tabs'), view = document.getElementById('view');
 tabsEl.innerHTML = TABS.map(([k, n]) => `<button role="tab" id="t-${k}" data-t="${k}" aria-selected="${k === tab}">${n}</button>`).join('');
 function render() {
+  if (tab === 'ops' || tab === 'research' || tab === 'forward') tab = 'os';
   const [f, after] = VIEWS[tab]; view.innerHTML = f(); after && after();
   for (const b of tabsEl.children) b.setAttribute('aria-selected', b.dataset.t === tab);
 }
@@ -1796,6 +1882,8 @@ document.getElementById('range').onclick = e => { const b = e.target.closest('bu
 view.onclick = e => {
   const wy = e.target.closest('.why'); if (wy) { st.anOpen = st.anOpen === wy.dataset.an ? '' : wy.dataset.an; render(); return; }
   if (e.target.closest('input[data-pick]')) return;
+  const go = e.target.closest('[data-go]'); if (go) { document.getElementById(go.dataset.go)?.scrollIntoView({behavior:RM ? 'auto' : 'smooth', block:'start'}); return; }
+  const sl = e.target.closest('[data-lab]'); if (sl) { st.xp = sl.dataset.lab; tab = 'lab'; render(); tabsEl.scrollIntoView({behavior:RM ? 'auto' : 'smooth', block:'start'}); return; }
   if (e.target.closest('#cmpc button')) { st.cmp = !st.cmp; render(); return; }
   if (e.target.closest('[data-clr]')) { pick().clear(); render(); return; }
   const ta = e.target.closest('tr[data-ad]'); if (ta) { st.ad = +ta.dataset.ad; render(); return; }
@@ -1938,7 +2026,7 @@ const QA = [
   {q:'👀 Anything weird?', t:'anom', a:() => { const d = detect(R), b = d.filter(x => x.t !== 'lift'); return {big:String(b.length), lab:'problems caught', bad:b.length > 0, txt: b.length ? b.map(x => P[x.k].n).join(', ') + '. I already have suspects.' : 'All quiet. Suspiciously quiet.'}; }},
   {q:'📈 How did we do?', t:'exec', a:() => { const sp = tot(K,'spend',R), rv = tot(K,'rev',R), rvP = tot(K,'rev',R,R); return {big:x2(rv/sp), lab:'blended ROAS', txt:`Revenue ${rv > rvP ? 'up' : 'down'} ${pc(Math.abs(rv/rvP-1))}. Search is doing the heavy lifting.`}; }},
   {q:'😬 TikTok?', t:'social', s:{soc:'tiktok'}, a:() => { const a = anomalies(R).find(x => x.k === 'tiktok'); return a ? {big:'+' + pc(a.recent/a.base-1,0), lab:'CPA in 5 days', bad:true, txt:'Spend is fine, conversions dipped. Check the pixel before touching bids.'} : {big:'OK', lab:'TikTok CPA', txt:'Within its normal range.'}; }},
-  {q:'💰 Where should budget go?', t:'forward', a:() => ({big:'+6%', lab:'to Search', txt:'Best ROAS, and key terms still have room to grow.'})},
+  {q:'💰 Where should budget go?', t:'os', a:() => ({big:'+6%', lab:'to Search', txt:'Best ROAS, and key terms still have room to grow.'})},
   {q:'🔑 Keywords?', t:'search', s:{search:'google', sLevel:'kw'}, a:() => { const lo = KW.google.filter(x => x[4].is < .45); return {big:String(lo.length), lab:'keywords need budget', txt:lo.map(x => '"' + x[0] + '"').join(' and ') + ' are capped by budget, not bids.'}; }},
   {q:'📺 Is CTV working?', t:'prog', s:{prog:'ttd', pLevel:'aud'}, a:() => ({big:'Yes*', lab:'*on lift, not last click', txt:'It nudges branded search up. A holdout test will prove it.'})}
 ];
