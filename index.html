@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>try{var p=localStorage.getItem('dashMode')||'auto',h=new Date().getHours();if(p==='day'||(p==='auto'&&h>=7&&h<19))document.documentElement.classList.add('lt')}catch(e){}</script>
 <style>
 /* VOICE work, polished: a portfolio that proves the skill by working
    IDEA a night-mode analytics command center, glass panels glowing over deep navy
@@ -61,7 +62,7 @@ button{font:inherit;color:inherit}
 .nav a:hover{color:var(--ink)}
 @media(max-width:600px){.nav{position:static}.nav .wrap{gap:4px 16px}.nav .logo{width:100%}}
 </style>
-<nav class="nav"><div class="wrap"><a class="logo" href="#home" aria-label="Data Nancy, Nancy Nan's portfolio home"><svg class="dn-mark" viewBox="0 0 100 100" aria-hidden="true"><g class="dn-ring"><circle cx="50" cy="50" r="34" fill="none" stroke="#ef8272" stroke-width="15" stroke-dasharray="123.7 213.6" stroke-dashoffset="-1.3" transform="rotate(-90 50 50)"/><circle cx="50" cy="50" r="34" fill="none" stroke="#f5cb6e" stroke-width="15" stroke-dasharray="50.2 213.6" stroke-dashoffset="-127.5" transform="rotate(-90 50 50)"/><circle cx="50" cy="50" r="34" fill="none" stroke="#68c4b2" stroke-width="15" stroke-dasharray="30.8 213.6" stroke-dashoffset="-180.3" transform="rotate(-90 50 50)"/></g><circle cx="50" cy="50" r="26.5" fill="#f3ebe9"/><g class="dn-eyes"><circle cx="42.5" cy="46" r="3.4" fill="#20294a"/><circle cx="57.5" cy="46" r="3.4" fill="#20294a"/></g><circle cx="37" cy="53.5" r="3" fill="#f3b3a6"/><circle cx="63" cy="53.5" r="3" fill="#f3b3a6"/><path d="M43.5 53.5q6.5 5.5 13 0" fill="none" stroke="#20294a" stroke-width="2.6" stroke-linecap="round"/><g class="dn-bow" transform="translate(66.5 19.5) rotate(30)"><path d="M0 0L-9.5-6.5Q-11 0-9.5 6.5ZM0 0L9.5-6.5Q11 0 9.5 6.5Z" fill="#20294a" stroke="#20294a" stroke-width="1.2" stroke-linejoin="round"/><circle r="2.8" fill="#20294a"/></g></svg><b class="dn-word">Data <span>Nancy</span></b></a><a href="#home">Home</a><a href="#dashboard">Dashboard</a><a href="#pipeline">Pipeline</a><a href="#projects">Projects</a><a href="#about">About</a></div></nav>
+<nav class="nav"><div class="wrap"><a class="logo" href="#home" aria-label="Data Nancy, Nancy Nan's portfolio home"><svg class="dn-mark" viewBox="0 0 100 100" aria-hidden="true"><g class="dn-ring"><circle cx="50" cy="50" r="34" fill="none" stroke="#ef8272" stroke-width="15" stroke-dasharray="123.7 213.6" stroke-dashoffset="-1.3" transform="rotate(-90 50 50)"/><circle cx="50" cy="50" r="34" fill="none" stroke="#f5cb6e" stroke-width="15" stroke-dasharray="50.2 213.6" stroke-dashoffset="-127.5" transform="rotate(-90 50 50)"/><circle cx="50" cy="50" r="34" fill="none" stroke="#68c4b2" stroke-width="15" stroke-dasharray="30.8 213.6" stroke-dashoffset="-180.3" transform="rotate(-90 50 50)"/></g><circle cx="50" cy="50" r="26.5" fill="#f3ebe9"/><g class="dn-eyes"><circle cx="42.5" cy="46" r="3.4" fill="#20294a"/><circle cx="57.5" cy="46" r="3.4" fill="#20294a"/></g><circle cx="37" cy="53.5" r="3" fill="#f3b3a6"/><circle cx="63" cy="53.5" r="3" fill="#f3b3a6"/><path d="M43.5 53.5q6.5 5.5 13 0" fill="none" stroke="#20294a" stroke-width="2.6" stroke-linecap="round"/><g class="dn-bow" transform="translate(66.5 19.5) rotate(30)"><path d="M0 0L-9.5-6.5Q-11 0-9.5 6.5ZM0 0L9.5-6.5Q11 0 9.5 6.5Z" fill="#20294a" stroke="#20294a" stroke-width="1.2" stroke-linejoin="round"/><circle r="2.8" fill="#20294a"/></g></svg><b class="dn-word">Data <span>Nancy</span></b></a><a href="#home">Home</a><a href="#dashboard">Dashboard</a><a href="#pipeline">Pipeline</a><a href="#projects">Projects</a><a href="#about">About</a><div class="mode" id="mode" role="group" aria-label="Colour theme"><button type="button" data-m="auto" title="Follows your local time: Day 7 AM–7 PM"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Auto <small id="mauto"></small></button><button type="button" data-m="day"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Day</button><button type="button" data-m="night"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="currentColor"/></svg>Night</button></div></div></nav>
 
 <main>
 <div class="page" data-page="home">
@@ -608,7 +609,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:rgba(255,255,255,.04)}
 </div>
   <div class="app">
     <div class="bar"><span class="brand">Northpeak Outdoor<small>DTC outdoor gear · demo client</small></span>
-      <div class="rng"><div class="mode" id="mode" role="group" aria-label="Dashboard theme"><button type="button" data-m="auto" title="Follows your local time: Day 7 AM–7 PM"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Auto <small id="mauto"></small></button><button type="button" data-m="day"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Day</button><button type="button" data-m="night"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="currentColor"/></svg>Night</button></div><div class="seg" id="range" role="group" aria-label="Date range"><button data-r="7">7 days</button><button data-r="30" aria-pressed="true">30 days</button><button data-r="90">90 days</button></div><button class="dbtn" id="dbtn" type="button" aria-expanded="false"><span aria-hidden="true">📅</span><span id="dlab"></span></button><div class="dpop" id="dpop" hidden><b>Custom range</b><div class="drow"><label>Start<input type="date" id="dstart"></label><label>End<input type="date" id="dend"></label></div><div class="dq" id="dq"><button type="button" data-q="mtd">Month to date</button><button type="button" data-q="lm">Last month</button><button type="button" data-q="14">Last 14 days</button></div><p class="derr" id="derr"></p><p class="dcmp">Compared with the same number of days just before.</p><div class="dact"><button type="button" class="dcancel" id="dcancel">Cancel</button><button type="button" class="btn pri" id="dapply">Apply</button></div></div></div></div>
+      <div class="rng"><div class="seg" id="range" role="group" aria-label="Date range"><button data-r="7">7 days</button><button data-r="30" aria-pressed="true">30 days</button><button data-r="90">90 days</button></div><button class="dbtn" id="dbtn" type="button" aria-expanded="false"><span aria-hidden="true">📅</span><span id="dlab"></span></button><div class="dpop" id="dpop" hidden><b>Custom range</b><div class="drow"><label>Start<input type="date" id="dstart"></label><label>End<input type="date" id="dend"></label></div><div class="dq" id="dq"><button type="button" data-q="mtd">Month to date</button><button type="button" data-q="lm">Last month</button><button type="button" data-q="14">Last 14 days</button></div><p class="derr" id="derr"></p><p class="dcmp">Compared with the same number of days just before.</p><div class="dact"><button type="button" class="dcancel" id="dcancel">Cancel</button><button type="button" class="btn pri" id="dapply">Apply</button></div></div></div></div>
     <div class="tabs" role="tablist" id="tabs"></div>
     <div class="view" id="view"></div>
   </div>
@@ -2166,6 +2167,7 @@ const STG = [
 const stEl = document.getElementById('stages'), sd = document.getElementById('stageDetail');
 stEl.innerHTML = STG.map((x, i) => `<button class="stg spot" type="button" data-i="${i}"><span class="dot">${i + 1}</span><span><b>${esc(x[0])}</b><span>${esc(x[1])}</span></span></button>`).join('');
 
+const LTm = () => document.documentElement.classList.contains('lt');
 function stage(i) {
   for (const b of stEl.children) b.setAttribute('aria-pressed', +b.dataset.i === i);
   const x = STG[i];
@@ -2251,9 +2253,9 @@ const frame = () => {
   cx.clearRect(0, 0, CW, CH);
   const M = window.__ptr || {x:-999, y:-999};
   for (const p of pts) { const dx = p.x - M.x, dy = p.y - M.y, dd = Math.hypot(dx, dy); if (dd < 120 && dd > 0) { p.x += dx / dd * .9; p.y += dy / dd * .9; } p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > CW) p.vx *= -1; if (p.y < 0 || p.y > CH) p.vy *= -1; }
-  for (const p of pts) { const d = Math.hypot(p.x - M.x, p.y - M.y); if (d < 190) { cx.strokeStyle = `rgba(193,141,180,${(1 - d / 190) * .45})`; cx.beginPath(); cx.moveTo(p.x, p.y); cx.lineTo(M.x, M.y); cx.stroke(); } }
-  for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) { const a = pts[i], b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y); if (d < 130) { cx.strokeStyle = `rgba(135,167,208,${(1 - d / 130) * .18})`; cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y); cx.stroke(); } }
-  for (const p of pts) { cx.fillStyle = 'rgba(226,202,216,.55)'; cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 7); cx.fill(); }
+  for (const p of pts) { const d = Math.hypot(p.x - M.x, p.y - M.y); if (d < 190) { cx.strokeStyle = LTm() ? `rgba(150,70,130,${(1 - d / 190) * .35})` : `rgba(193,141,180,${(1 - d / 190) * .45})`; cx.beginPath(); cx.moveTo(p.x, p.y); cx.lineTo(M.x, M.y); cx.stroke(); } }
+  for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) { const a = pts[i], b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y); if (d < 130) { cx.strokeStyle = LTm() ? `rgba(70,95,160,${(1 - d / 130) * .18})` : `rgba(135,167,208,${(1 - d / 130) * .18})`; cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y); cx.stroke(); } }
+  for (const p of pts) { cx.fillStyle = LTm() ? 'rgba(70,95,160,.35)' : 'rgba(226,202,216,.55)'; cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 7); cx.fill(); }
   if (!RM) requestAnimationFrame(frame);
 };
 addEventListener('resize', size); size(); frame();
@@ -2459,59 +2461,103 @@ main,.foot{position:relative;z-index:1}
 .mode button svg{width:14px;height:14px}
 .mode button[aria-pressed=true]{background:linear-gradient(90deg,#87a7d0,#c18db4);color:#0e1b48;font-weight:600}
 .mode small{font-size:11px;opacity:.75}
-.app,.app *{transition-property:background-color,border-color,color;transition-duration:.35s}
-.app.lt{color-scheme:light;--ink:#1b2340;--ink2:#4b5573;--ink3:#6c7692;--line:rgba(40,60,110,.14);--grid:rgba(40,60,110,.09);--blueTint:rgba(70,110,180,.1);--good:#1f8a62;--red:#c8445f;--glass:linear-gradient(180deg,#ffffff,#f4f6fb);
-  color:var(--ink);background:linear-gradient(180deg,#f8f9fd,#eef1f8);border-color:rgba(60,90,150,.22);box-shadow:0 30px 70px -40px rgba(60,80,140,.45)}
-.app.lt .tabs{background:rgba(255,255,255,.7)}
-.app.lt .seg,.app.lt .mode,.app.lt .dbtn,.app.lt .chips button,.app.lt .dq button,.app.lt .pvx button{background:#fff}
-.app.lt .card,.app.lt .rec,.app.lt .fd,.app.lt .an,.app.lt .cr,.app.lt .sc{background:#fff;box-shadow:0 1px 2px rgba(20,40,90,.05),0 8px 24px -18px rgba(20,40,90,.25)}
-.app.lt .kpi{background:linear-gradient(180deg,#fff,#f6f8fc)}
-.app.lt .dpop{background:#fff;border-color:rgba(60,90,150,.25)}
-.app.lt .drow input,.app.lt .by select{background-color:#fff;color:var(--ink);border-color:rgba(60,90,150,.3);color-scheme:light}
-.app.lt svg text{stroke:#fff}
-.app.lt .track,.app.lt .ofx{background:rgba(40,60,110,.08)}
-.app.lt tr.click:hover td{background:rgba(40,60,110,.04)}
-.app.lt .pill{background:rgba(70,110,180,.12);color:#2f4f86}
-.app.lt .pill.scale{background:rgba(160,80,140,.14);color:#8a3f74}
-.app.lt .pvtab tr.lv1 td.dim{color:#2b3556}
-.app.lt .tip{background:#1b2340;color:#fff}
-.app.lt .cav,.app.lt .fk.fix{color:#b26a00}
-.app.lt .scroll.ovf tr>:first-child:not(.pk),.app.lt .scroll.ovf tr>.pk+*{background:#f3f5fa}
+html.lt{color-scheme:light;--ink:#1b2340;--ink2:#4b5573;--ink3:#6c7692;--line:rgba(40,60,110,.14);--grid:rgba(40,60,110,.09);--blueTint:rgba(70,110,180,.1);--good:#1f8a62;--red:#c8445f;--glass:linear-gradient(180deg,#ffffff,#f4f6fb);}
+html.lt .app{background:linear-gradient(180deg,#f8f9fd,#eef1f8);border-color:rgba(60,90,150,.22);box-shadow:0 30px 70px -40px rgba(60,80,140,.45)}
+html.lt .tabs{background:rgba(255,255,255,.7)}
+html.lt .seg,html.lt .mode,html.lt .dbtn,html.lt .chips button,html.lt .dq button,html.lt .pvx button{background:#fff}
+html.lt .card,html.lt .rec,html.lt .fd,html.lt .an,html.lt .cr,html.lt .sc{background:#fff;box-shadow:0 1px 2px rgba(20,40,90,.05),0 8px 24px -18px rgba(20,40,90,.25)}
+html.lt .kpi{background:linear-gradient(180deg,#fff,#f6f8fc)}
+html.lt .dpop{background:#fff;border-color:rgba(60,90,150,.25)}
+html.lt .drow input,html.lt .by select{background-color:#fff;color:var(--ink);border-color:rgba(60,90,150,.3);color-scheme:light}
+html.lt svg text{stroke:#fff}
+html.lt .track,html.lt .ofx{background:rgba(40,60,110,.08)}
+html.lt tr.click:hover td{background:rgba(40,60,110,.04)}
+html.lt .pill{background:rgba(70,110,180,.12);color:#2f4f86}
+html.lt .pill.scale{background:rgba(160,80,140,.14);color:#8a3f74}
+html.lt .pvtab tr.lv1 td.dim{color:#2b3556}
+html.lt .tip{background:#1b2340;color:#fff}
+html.lt .cav,html.lt .fk.fix{color:#b26a00}
+html.lt .scroll.ovf tr>:first-child:not(.pk),html.lt .scroll.ovf tr>.pk+*{background:#f3f5fa}
 /* light pinks / blues used as text on dark → deeper tones on light */
-.app.lt .cmb b,.app.lt .fd .ac>b,.app.lt .story .hook b,.app.lt .sc figcaption em,.app.lt .qk,.app.lt .pq-q span,.app.lt .osai span,.app.lt .stl2 em,.app.lt .sig2 .so,.app.lt .osdv.o,.app.lt .hb.win b::after{color:#9a4583}
-.app.lt .whyp h5,.app.lt .osh,.app.lt .osdv,.app.lt .ostl,.app.lt .ostrip b{color:#355a94}
-.app.lt .qk::before,.app.lt .osx.o .oskick{color:#b0558f}
-.app.lt .oskick{color:#3f6aa8}
-.app.lt .pq-c.pain span{color:#c0392b}.app.lt .pq-c.fix span,.app.lt .lrn2 span,.app.lt .ofw div:first-child b{color:#1f8a62}
+html.lt .cmb b,html.lt .fd .ac>b,html.lt .story .hook b,html.lt .sc figcaption em,html.lt .qk,html.lt .pq-q span,html.lt .osai span,html.lt .stl2 em,html.lt .sig2 .so,html.lt .osdv.o,html.lt .hb.win b::after{color:#9a4583}
+html.lt .whyp h5,html.lt .osh,html.lt .osdv,html.lt .ostl,html.lt .ostrip b{color:#355a94}
+html.lt .qk::before,html.lt .osx.o .oskick{color:#b0558f}
+html.lt .oskick{color:#3f6aa8}
+html.lt .pq-c.pain span{color:#c0392b}html.lt .pq-c.fix span,html.lt .lrn2 span,html.lt .ofw div:first-child b{color:#1f8a62}
 /* charts + controls in day mode: deepen the palest series colour */
-.app.lt .lc-ctl select{background-color:#fff;color:var(--ink);border-color:rgba(60,90,150,.3);color-scheme:light}
-.app.lt .fc-k{color:#9a4583;background:rgba(176,85,143,.14)}
-.app.lt .fc-lab{fill:#9a4583}
-.app.lt .fc-sum{background:linear-gradient(90deg,#eef3fb,#faf0f6)}
-.app.lt svg [stroke="#e2cad8"]{stroke:#b07aa2}.app.lt svg [fill="#e2cad8"]{fill:#b07aa2}
-.app.lt [style*="background:#e2cad8"]{background:#b07aa2!important}
-.app.lt svg [stroke="#87a7d0"]{stroke:#5b82bd}.app.lt svg [fill="#87a7d0"]{fill:#5b82bd}
-.app.lt .th .pill{background:rgba(14,31,47,.78);color:#f4edf2}.app.lt .th .pill.best{background:rgba(26,110,60,.92);color:#e6fff0}.app.lt .th .pill.low{background:rgba(150,35,35,.92);color:#ffe8e8}.app.lt .th .pill.scale{background:rgba(120,50,110,.92);color:#fbeaf5}
+html.lt .lc-ctl select{background-color:#fff;color:var(--ink);border-color:rgba(60,90,150,.3);color-scheme:light}
+html.lt .fc-k{color:#9a4583;background:rgba(176,85,143,.14)}
+html.lt .fc-lab{fill:#9a4583}
+html.lt .fc-sum{background:linear-gradient(90deg,#eef3fb,#faf0f6)}
+html.lt svg [stroke="#e2cad8"]{stroke:#b07aa2}html.lt svg [fill="#e2cad8"]{fill:#b07aa2}
+html.lt [style*="background:#e2cad8"]{background:#b07aa2!important}
+html.lt svg [stroke="#87a7d0"]{stroke:#5b82bd}html.lt svg [fill="#87a7d0"]{fill:#5b82bd}
+html.lt .th .pill{background:rgba(14,31,47,.78);color:#f4edf2}html.lt .th .pill.best{background:rgba(26,110,60,.92);color:#e6fff0}html.lt .th .pill.low{background:rgba(150,35,35,.92);color:#ffe8e8}html.lt .th .pill.scale{background:rgba(120,50,110,.92);color:#fbeaf5}
 /* the flow diagram stays a deep-space panel in both modes */
-.app.lt .osf{--ink:#f4edf2;--ink2:#b4bdd3;--ink3:#8a95b0;--line:rgba(180,189,211,.14);color:var(--ink);color-scheme:dark;box-shadow:0 30px 60px -30px rgba(20,30,80,.55)}
-.app.lt .osf .osh{color:#b7c9e2}
+html.lt .osf{--ink:#f4edf2;--ink2:#b4bdd3;--ink3:#8a95b0;--line:rgba(180,189,211,.14);color:var(--ink);color-scheme:dark;box-shadow:0 30px 60px -30px rgba(20,30,80,.55)}
+html.lt .osf .osh{color:#b7c9e2}
 /* problem banner */
-.app.lt .pq{background:linear-gradient(120deg,#eaf0fb,#f7ebf3);border-color:rgba(176,85,143,.25)}
-.app.lt .pq-c{background:#fff}
+html.lt .pq{background:linear-gradient(120deg,#eaf0fb,#f7ebf3);border-color:rgba(176,85,143,.25)}
+html.lt .pq-c{background:#fff}
 /* operating system: keep the deep-space hero, lighten everything around it */
-.app.lt .osx,.app.lt .osx.o{background:linear-gradient(160deg,#ffffff,#f6f8fd) padding-box,linear-gradient(140deg,rgba(90,130,200,.5),rgba(90,130,200,.08) 40%,rgba(60,160,120,.3)) border-box!important;box-shadow:0 18px 40px -28px rgba(40,60,120,.45)}
-.app.lt .osx.o{background:linear-gradient(160deg,#fff,#fbf5f9) padding-box,linear-gradient(140deg,rgba(176,85,143,.55),rgba(176,85,143,.08) 40%,rgba(200,140,180,.4)) border-box!important}
-.app.lt .osk2>div,.app.lt .sig2>div,.app.lt .rdm2>div{background:linear-gradient(180deg,color-mix(in srgb,var(--c) 14%,#fff),#fff)}
-.app.lt .osk2 b,.app.lt .sig2 header b,.app.lt .rdm2 h5{color:color-mix(in srgb,var(--c) 55%,#1b2340)}
-.app.lt .ofw div,.app.lt .lrn2 li,.app.lt .otl li{background:transparent}
-.app.lt .ofw div,.app.lt .lrn2 li{background:#fff}
-.app.lt .osai{background:linear-gradient(120deg,#f7ebf3,#eaf0fb)}
-.app.lt .ostrip{background:#eef3fb}
-.app.lt .stl2 button{background:linear-gradient(160deg,#fbf1f7,#fff)}
-.app.lt .rdm2 .rnd{box-shadow:0 0 0 4px #fff,0 0 10px var(--c)}
-.app.lt .osp{color:color-mix(in srgb,var(--c) 60%,#1b2340)}
-.app.lt .ofh b{background-image:linear-gradient(120deg,#1f8a62,#9a4583 60%,#b0558f)}
-.app.lt .lrn2 em{background-image:linear-gradient(160deg,#b0558f,#7a3f8f)}
+html.lt .osx,html.lt .osx.o{background:linear-gradient(160deg,#ffffff,#f6f8fd) padding-box,linear-gradient(140deg,rgba(90,130,200,.5),rgba(90,130,200,.08) 40%,rgba(60,160,120,.3)) border-box!important;box-shadow:0 18px 40px -28px rgba(40,60,120,.45)}
+html.lt .osx.o{background:linear-gradient(160deg,#fff,#fbf5f9) padding-box,linear-gradient(140deg,rgba(176,85,143,.55),rgba(176,85,143,.08) 40%,rgba(200,140,180,.4)) border-box!important}
+html.lt .osk2>div,html.lt .sig2>div,html.lt .rdm2>div{background:linear-gradient(180deg,color-mix(in srgb,var(--c) 14%,#fff),#fff)}
+html.lt .osk2 b,html.lt .sig2 header b,html.lt .rdm2 h5{color:color-mix(in srgb,var(--c) 55%,#1b2340)}
+html.lt .ofw div,html.lt .lrn2 li,html.lt .otl li{background:transparent}
+html.lt .ofw div,html.lt .lrn2 li{background:#fff}
+html.lt .osai{background:linear-gradient(120deg,#f7ebf3,#eaf0fb)}
+html.lt .ostrip{background:#eef3fb}
+html.lt .stl2 button{background:linear-gradient(160deg,#fbf1f7,#fff)}
+html.lt .rdm2 .rnd{box-shadow:0 0 0 4px #fff,0 0 10px var(--c)}
+html.lt .osp{color:color-mix(in srgb,var(--c) 60%,#1b2340)}
+html.lt .ofh b{background-image:linear-gradient(120deg,#1f8a62,#9a4583 60%,#b0558f)}
+html.lt .lrn2 em{background-image:linear-gradient(160deg,#b0558f,#7a3f8f)}
+/* ===== site-wide day mode ===== */
+html.lt{--bg:#f5f6fb;--band:#eef1f8;--panel:#ffffff;--sub:#e6ebf5;--blue:#4f78b5;--aqua:#a2558c}
+html.lt body{background:radial-gradient(1000px 640px at 88% -8%,rgba(135,167,208,.28),transparent 62%),radial-gradient(900px 700px at -12% 105%,rgba(193,141,180,.22),transparent 60%),#f5f6fb;color:var(--ink)}
+html.lt body::after{opacity:.02}
+html.lt ::selection{background:rgba(176,85,143,.25);color:#1b2340}
+html.lt .nav{background:rgba(255,255,255,.75);border-bottom-color:rgba(40,60,110,.1)}
+html.lt .cur-ring{mix-blend-mode:normal;border-color:rgba(176,85,143,.55)}
+html.lt .cur-glow{opacity:.5}
+/* gradient + accent text */
+html.lt .grad{background-image:linear-gradient(90deg,#4f78b5,#9a4583 60%,#b0558f)}
+html.lt .stats b{background-image:linear-gradient(90deg,#24305a,#9a4583)}
+html.lt .eyebrow,html.lt .pal .grp,html.lt .ab-wins b,html.lt .ab-job .ch,html.lt .proj .tech span,html.lt .pv .chip,html.lt .go,html.lt .cmb b{color:#9a4583}
+html.lt .hero .role,html.lt .who,html.lt .tt,html.lt .ab-tags span,html.lt .etl-stats b,html.lt .kit .n,html.lt .mx span,html.lt .pal li,html.lt .mq span,html.lt .ptags span{color:#2b3556}
+html.lt .ba2 .raw td,html.lt .mt2 code{color:#c2571a}
+html.lt .warn,html.lt .nd .st.run{color:#b26a00}
+html.lt .mai{color:#5a2a4c;background:rgba(193,141,180,.14)}
+html.lt .mepv span{color:#6b5200;background:rgba(242,200,17,.18)}
+/* surfaces */
+html.lt .door.d1{background:linear-gradient(135deg,rgba(135,167,208,.35),#fff 62%)}
+html.lt .door.d2{background:linear-gradient(135deg,rgba(226,202,216,.55),#fff 62%)}
+html.lt .door.d3{background:linear-gradient(135deg,rgba(193,141,180,.35),#fff 62%)}
+html.lt .door.d4{background:linear-gradient(135deg,rgba(242,200,17,.28),#fff 62%)}
+html.lt .door,html.lt .proj,html.lt .stats div,html.lt .box,html.lt .job{box-shadow:0 1px 2px rgba(20,40,90,.05),0 10px 28px -20px rgba(20,40,90,.3)}
+html.lt .chat,html.lt .detail,html.lt .pal,html.lt .nd{background:linear-gradient(180deg,#ffffff,#f3f6fb);box-shadow:0 20px 50px -30px rgba(40,60,120,.45)}
+html.lt .cc,html.lt .bu.ai,html.lt .gantt,html.lt .ab-wins div,html.lt .badges span,html.lt .log li,html.lt .pv,html.lt .etl-stats div{background:#fff}
+html.lt .fl{background:rgba(255,255,255,.9);color:var(--ink)}
+html.lt .mq span,html.lt .ptags span{background:#fff}
+html.lt .tagline{background:linear-gradient(90deg,rgba(135,167,208,.18),rgba(193,141,180,.14))}
+html.lt .tagline button,html.lt .kbtn,html.lt .qs button,html.lt .tog,html.lt .mode{background:#fff}
+html.lt .kbtn kbd,html.lt .pal kbd{background:#f1f4fa}
+html.lt .flow,html.lt .mx i{background:rgba(40,60,110,.08)}
+html.lt .flipc .fr{background:#fff;box-shadow:0 10px 28px -20px rgba(20,40,90,.35)}
+html.lt .flipc .bk{background:linear-gradient(160deg,#eef3fb,#f8ecf4 70%);color:var(--ink)}
+html.lt .flipc .bk span{color:#9a4583}
+html.lt .ab-job::before{background:#fff}
+html.lt .stg .dot{background:#fff}
+html.lt .lc-ctl option{background:#fff;color:#1b2340}
+html.lt .pal-bk{background:rgba(30,40,70,.25)}
+html.lt .ph img{border-color:#fff}
+html.lt .foot{background:linear-gradient(135deg,#e6edf8,#f5eef4 55%,#efe6f3);border-top-color:rgba(40,60,110,.12)}
+html.lt .hint{background:rgba(255,255,255,.9)}
+html.lt .etl{background:transparent}
+html.lt .ba2 .clean td{color:#17795a}html.lt .az,html.lt .cc a{color:#355a94}html.lt .ab-job.on::before{border-color:#fff}:where(html.lt) a{color:#355a94}html.lt .door .k{color:#3f6aa8}html.lt .door p{color:#4b5573}
+html.lt #gp stop:first-child{stop-color:#ffffff;stop-opacity:.96}html.lt #gp stop:last-child{stop-color:#eaf0f9;stop-opacity:.96}
+html.lt .viz svg{filter:drop-shadow(0 24px 40px rgba(40,60,120,.22))}
 /* phone + tablet polish */
 @media(max-width:600px){
   .band{padding-left:10px;padding-right:10px}
@@ -2675,7 +2721,7 @@ let modePref = localStorage.getItem('dashMode') || 'auto';
 const isDay = () => { const h = new Date().getHours(); return h >= 7 && h < 19; };
 const applyMode = () => {
   const day = modePref === 'day' || (modePref === 'auto' && isDay());
-  appEl.classList.toggle('lt', day);
+  document.documentElement.classList.toggle('lt', day);
   $('#mauto').textContent = modePref === 'auto' ? (day ? '· day' : '· night') : '';
   modeEl.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === modePref));
 };
