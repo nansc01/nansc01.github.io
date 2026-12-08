@@ -2224,7 +2224,7 @@ if (FINE && !RMx) {
 // --- skills marquee on the home page
 {
   const doorsSec = $('.doors')?.closest('section');
-  const names = $$('#skills span').map(s => s.textContent.trim()).filter(Boolean);
+  const names = $$('#skills .ab-tags span').map(s => s.textContent.trim()).filter(Boolean);
   const list = names.length ? names : ['SQL','Python','PySpark','Azure','Databricks','Claude','Power BI','Google Ads','Meta','TikTok'];
   if (doorsSec) {
     const mq = document.createElement('div'); mq.className = 'mq'; mq.setAttribute('aria-label', 'Tools I use');
