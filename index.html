@@ -316,15 +316,24 @@ table.tight td,table.tight th{padding-top:7px;padding-bottom:7px}
 .osi b,.oso b{display:block;font-size:14px;line-height:1.25}.osi span small,.oso span small{display:block;font-size:12px;color:var(--ink2);line-height:1.35;margin-top:2px}
 .osi em,.oso em{font-style:normal;text-align:right;line-height:1.1}.osi em b{font-size:18px;color:var(--c);font-variant-numeric:tabular-nums}.osi em small,.oso em small{display:block;font-size:10.5px;color:var(--ink3);text-transform:uppercase;letter-spacing:.05em;margin-top:2px}
 .osc{position:relative;z-index:1;display:grid;justify-items:center;gap:16px;text-align:center}
-.orb{position:relative;width:min(230px,100%);aspect-ratio:1;display:grid;place-items:center}
+.orb{position:relative;width:min(230px,100%);aspect-ratio:1;display:grid;place-items:center;perspective:700px;transform-style:preserve-3d;container-type:inline-size}
+.orb::after{content:"";position:absolute;bottom:-16px;left:24%;right:24%;height:16px;border-radius:50%;background:radial-gradient(rgba(0,0,0,.6),transparent 70%);filter:blur(4px)}
 .orb .org{position:absolute;inset:0;border-radius:50%}
 .orb .r1{background:conic-gradient(from 0deg,#87a7d0,#c18db4,#e2cad8,#8fd1b8,#87a7d0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));animation:osspin 9s linear infinite;filter:drop-shadow(0 0 10px rgba(193,141,180,.6))}
-.orb .r2{inset:14px;border:1.5px dashed rgba(226,202,216,.35);animation:osspin 26s linear infinite reverse}
-.orb .r3{inset:-18px;background:radial-gradient(circle,rgba(193,141,180,.28),transparent 65%);animation:osbreath 4s ease-in-out infinite}
+.orb .r3{inset:-18px;background:radial-gradient(circle,rgba(193,141,180,.3),transparent 65%);animation:osbreath 4s ease-in-out infinite}
 @keyframes osspin{to{transform:rotate(1turn)}}@keyframes osbreath{50%{transform:scale(1.07);opacity:.7}}
-.orbin{position:relative;width:calc(100% - 44px);aspect-ratio:1;border-radius:50%;display:grid;place-content:center;gap:6px;background:radial-gradient(circle at 35% 30%,#2a4a86,#14284e 60%,#0e1b3a);box-shadow:inset 0 0 30px rgba(193,141,180,.35),0 0 40px rgba(135,167,208,.25)}
-.osn{font-size:25px;line-height:1.1;letter-spacing:-.02em;background-image:linear-gradient(120deg,#cfe0f5,#e2cad8 45%,#c18db4);-webkit-background-clip:text;background-clip:text;color:transparent}
-.orbin small{font-size:11.5px;color:var(--ink2)}
+.sph{position:absolute;inset:20px;border-radius:50%;background:radial-gradient(circle at 27% 19%,#fff 0,rgba(226,240,255,.85) 2.5%,#a8c2e8 10%,#7486cc 30%,#4f4290 52%,#221b52 76%,#0b0f2a 100%);box-shadow:inset -18px -26px 44px rgba(5,8,30,.8),inset 8px 10px 26px rgba(255,255,255,.2),0 0 46px rgba(193,141,180,.5)}
+.sph::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 72% 82%,rgba(226,160,205,.6),transparent 42%);mix-blend-mode:screen}
+.glb{position:absolute;inset:20px;transform-style:preserve-3d;animation:osglb 16s linear infinite}
+.glb i{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(226,240,255,.28)}
+@keyframes osglb{from{transform:rotateX(-16deg) rotateY(0)}to{transform:rotateX(-16deg) rotateY(1turn)}}
+.orbit{position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(226,202,216,.35);transform-style:preserve-3d;animation:osorb 8s linear infinite}
+.orbit i{position:absolute;top:-5px;left:calc(50% - 5px);width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 12px 4px #c18db4}
+@keyframes osorb{from{transform:rotateX(74deg) rotate(0)}to{transform:rotateX(74deg) rotate(1turn)}}
+.orbin{position:relative;display:grid;gap:3px;text-align:center;transform:translateZ(110px) scale(.86);text-shadow:0 2px 10px rgba(5,8,30,.9)}
+.orbin .osn{font:700 40px/1 Sora,system-ui,sans-serif;letter-spacing:-.03em;color:#fff}
+.orbin .osn small{font-size:.5em;margin-left:3px;color:#e2cad8}
+.orbin small{font-size:11.5px;color:#dbe6f5}.orbin .ok{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#e2cad8;font-weight:700}
 .oss{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:7px;width:100%;counter-reset:s}
 .oss li{counter-increment:s;position:relative;padding:8px 10px 8px 34px;border-radius:11px;text-align:left;background:rgba(14,27,60,.85);border:1px solid rgba(193,141,180,.22)}
 .oss li::before{content:counter(s);position:absolute;left:8px;top:9px;width:19px;height:19px;border-radius:50%;display:grid;place-items:center;font-size:10.5px;font-weight:800;background:linear-gradient(135deg,#87a7d0,#c18db4);color:#0e1b48}
@@ -337,26 +346,70 @@ table.tight td,table.tight th{padding-top:7px;padding-bottom:7px}
 .oso b{font-size:16.5px}.oso em b{font-size:24px;background-image:linear-gradient(120deg,#e2cad8,#c18db4);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
 .osd{display:none;text-align:center;font-size:22px;color:#c18db4}
 @media(max-width:960px){.osf{grid-template-columns:1fr;gap:12px;padding-top:48px}.osd{display:block}.orb{width:200px}}
-@media(prefers-reduced-motion:reduce){.orb .r1,.orb .r2,.orb .r3,.oslive i{animation:none}}
-.osst{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin-bottom:12px;scroll-margin-top:110px}.osst h4{margin:0}
-.iot{font-size:11px;font-weight:800;letter-spacing:.08em;padding:3px 8px;border-radius:6px}.iot.i{background:rgba(135,167,208,.2);color:#b7c9e2}.iot.o{background:rgba(193,141,180,.25);color:#f1dbe8}
+@media(prefers-reduced-motion:reduce){.orb .r1,.orb .r3,.glb,.orbit,.oslive i{animation:none}}
+.osst{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin-bottom:16px;scroll-margin-top:110px}.osst h4{margin:0}.osst>div{flex:1 1 200px;min-width:0}
+.osbg{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:19px;flex:none}
+.osbg.i{background:linear-gradient(135deg,rgba(135,167,208,.35),rgba(143,209,184,.2));box-shadow:0 0 22px -4px rgba(135,167,208,.6),inset 0 0 0 1px rgba(135,167,208,.45)}
+.osbg.o{background:linear-gradient(135deg,rgba(193,141,180,.4),rgba(226,202,216,.2));box-shadow:0 0 22px -4px rgba(193,141,180,.7),inset 0 0 0 1px rgba(193,141,180,.5)}
+.oskick{display:block;font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#87a7d0}.osx.o .oskick{color:#c18db4}
+.osx{position:relative;overflow:hidden;border:1px solid transparent!important;border-radius:18px!important;padding:20px 22px!important;
+  background:linear-gradient(160deg,rgba(20,38,78,.92),rgba(12,24,52,.92)) padding-box,linear-gradient(140deg,rgba(135,167,208,.55),rgba(135,167,208,.08) 40%,rgba(143,209,184,.3)) border-box!important;box-shadow:0 24px 50px -30px rgba(0,0,0,.7)}
+.osx.o{background:linear-gradient(160deg,rgba(34,34,80,.92),rgba(14,24,54,.92)) padding-box,linear-gradient(140deg,rgba(193,141,180,.7),rgba(193,141,180,.08) 40%,rgba(226,202,216,.4)) border-box!important}
+.osx::before{content:"";position:absolute;top:-80px;right:-80px;width:200px;height:200px;border-radius:50%;background:radial-gradient(rgba(135,167,208,.18),transparent 70%);pointer-events:none}.osx.o::before{background:radial-gradient(rgba(193,141,180,.22),transparent 70%)}
+.osdv{display:flex;align-items:center;gap:14px;margin:30px 0 14px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#b7c9e2}
+.osdv::before,.osdv::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(135,167,208,.6))}.osdv::after{background:linear-gradient(90deg,rgba(135,167,208,.6),transparent)}
+.osdv.o{color:#e2cad8}.osdv.o::before{background:linear-gradient(90deg,transparent,rgba(193,141,180,.7))}.osdv.o::after{background:linear-gradient(90deg,rgba(193,141,180,.7),transparent)}
 .osg2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.osg3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 @media(max-width:1000px){.osg3{grid-template-columns:1fr}}@media(max-width:860px){.osg2{grid-template-columns:1fr}}
-.osk{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:10px}
-.osq{margin:12px 0 0;font-size:14px;line-height:1.55;color:var(--ink2)}.osq b{color:var(--ink)}
-.sig{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.sig>div{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
-.sig p{margin:6px 0 0;font-size:13px;line-height:1.5}.sig .so{color:#e2cad8}
-@media(max-width:560px){.sig{grid-template-columns:1fr}}
-.osout2{border-color:rgba(193,141,180,.3)}
-.stl{display:grid;gap:8px}.stl button{display:grid;grid-template-columns:34px minmax(0,1fr) 16px;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:rgba(14,31,47,.45);color:var(--ink);font:inherit;border-radius:11px;padding:9px 11px;cursor:pointer;transition:border-color .2s,transform .2s var(--ease)}
-.stl button:hover{border-color:#c18db4;transform:translateX(3px)}.stl i{font-style:normal;font-size:18px;width:34px;height:34px;display:grid;place-items:center;border-radius:9px;background:rgba(193,141,180,.16)}
-.stl b{display:block;font-size:14px}.stl small{display:block;font-size:12.5px;color:var(--ink2);line-height:1.4}.stl em{font-style:normal;color:#c18db4}
-.lrn{margin:0;padding:0;list-style:none;display:grid;gap:8px;counter-reset:l}
-.lrn li{counter-increment:l;display:grid;grid-template-columns:22px minmax(0,1fr);gap:4px 10px;font-size:13.5px;line-height:1.45}
-.lrn li::before{content:counter(l);grid-row:span 2;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-size:11px;font-weight:700;background:rgba(143,209,184,.18);color:var(--good)}
-.lrn small{font-size:11.5px;color:var(--ink3)}
-.rdm{border-radius:12px;padding:12px 14px;background:rgba(14,31,47,.4);border-top:3px solid #c18db4}.rdm.r1{border-top-color:#87a7d0}.rdm.r2{border-top-color:#8fd1b8}
-.rdm h5{margin:0 0 6px;font-size:13px}.rdm ul{margin:0;padding-left:18px}.rdm li{font-size:13.5px;margin:5px 0;line-height:1.45}
+.osk2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.osk2>div{border-radius:12px;padding:10px 12px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 16%,transparent),rgba(255,255,255,.02));border-top:2px solid var(--c)}
+.osk2 b{display:block;font:700 24px/1.1 Sora,system-ui,sans-serif;color:var(--c);font-variant-numeric:tabular-nums}.osk2 span{font-size:11.5px;color:var(--ink2)}
+@media(max-width:560px){.osk2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.otl{list-style:none;margin:0;padding:0 0 0 14px;position:relative}
+.otl::before{content:"";position:absolute;left:4px;top:8px;bottom:8px;width:2px;background:linear-gradient(#c18db4,rgba(135,167,208,.25))}
+.otl li{--c:#8fd1b8;position:relative;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0 9px 12px;border-bottom:1px dashed rgba(135,167,208,.15)}
+.otl li:last-child{border-bottom:0}.otl li.due{--c:#f08a8a}.otl li.wip{--c:#f3b46b}
+.otl li::before{content:"";position:absolute;left:-14px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
+.otl time{font-size:12px;color:var(--ink3);font-variant-numeric:tabular-nums}.otl small{display:block;font-size:11px;color:var(--ink3);text-transform:uppercase;letter-spacing:.05em}.otl p{margin:1px 0 0;font-size:13.5px;line-height:1.4}
+.osp{font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;white-space:nowrap;color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent);border:1px solid color-mix(in srgb,var(--c) 40%,transparent)}
+.osp.due{--c:#f08a8a}.osp.wip{--c:#f3b46b}.osp.done{--c:#8fd1b8}
+@media(max-width:560px){.otl li{grid-template-columns:minmax(0,1fr) auto}.otl time{grid-column:1/-1}}
+.osai{margin-top:14px;padding:12px 14px;border-radius:12px;background:linear-gradient(120deg,rgba(193,141,180,.16),rgba(135,167,208,.1));border:1px solid rgba(193,141,180,.3)}
+.osai span{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#e2cad8}.osai p{margin:4px 0 0;font-size:14px;line-height:1.5}
+.osq{margin:12px 0;font-size:14px;line-height:1.55;color:var(--ink2)}.osq b{color:var(--ink)}
+.sig2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sig2>div{border-radius:12px;padding:12px 13px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 10%,transparent),rgba(255,255,255,.015));border:1px solid color-mix(in srgb,var(--c) 28%,transparent);transition:transform .25s var(--ease),box-shadow .25s}
+.sig2>div:hover{transform:translateY(-2px);box-shadow:0 10px 26px -12px var(--c)}
+.sig2 header{display:flex;align-items:center;gap:8px}.sig2 header i{font-style:normal;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-size:14px;background:color-mix(in srgb,var(--c) 22%,transparent)}.sig2 header b{font-size:13px;color:var(--c)}
+.sig2 p{margin:8px 0 0;font-size:13px;line-height:1.5}.sig2 .so{display:flex;gap:6px;color:#e2cad8;font-weight:500}.sig2 .so span{color:var(--c)}
+@media(max-width:560px){.sig2{grid-template-columns:1fr}}
+.ostrip{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;margin-top:12px;padding:12px 14px;border-radius:12px;background:rgba(135,167,208,.1);border:1px solid rgba(135,167,208,.25);scroll-margin-top:110px}
+.ostl{font-size:12.5px;font-weight:700;color:#b7c9e2;margin-right:auto}.ostrip b{font:700 18px/1 Sora,system-ui,sans-serif;color:#cfe0f5}.ostrip small{margin-left:5px;font-size:11.5px;color:var(--ink3)}
+.ofh{display:flex;align-items:center;gap:12px}.ofh b{font:700 40px/1 Sora,system-ui,sans-serif;letter-spacing:-.03em;background-image:linear-gradient(120deg,#8fd1b8,#e2cad8 60%,#c18db4);-webkit-background-clip:text;background-clip:text;color:transparent}.ofh span{font-size:12px;color:var(--ink2);line-height:1.35}
+.ofb{display:grid;grid-template-columns:6.3em minmax(0,1fr) 6.4em;gap:10px;align-items:center;margin:11px 0;font-size:13px}
+.ofx{position:relative;height:18px;border-radius:99px;background:rgba(255,255,255,.05)}
+.ofx i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:color-mix(in srgb,var(--c) 30%,transparent)}
+.ofx i.t{top:5px;bottom:5px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 60%,transparent),var(--c));box-shadow:0 0 12px var(--c)}
+.ofb em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink2)}.ofb em b{color:var(--ink)}
+.ofw{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin-top:12px}.ofw div{border-radius:12px;padding:10px 12px;background:rgba(255,255,255,.04);border:1px solid rgba(193,141,180,.2)}.ofw div:first-child{border-color:rgba(143,209,184,.45);background:rgba(143,209,184,.08)}.ofw span{display:block;font-size:11.5px;color:var(--ink2)}.ofw b{font:700 22px/1.2 Sora,system-ui,sans-serif}.ofw div:first-child b{color:#8fd1b8}.ofw em{font-style:normal;font-size:12px;color:var(--ink3)}
+.stl2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stl2 button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;border-radius:14px;padding:12px;color:var(--ink);font:inherit;cursor:pointer;border:1px solid rgba(193,141,180,.28);background:linear-gradient(160deg,rgba(193,141,180,.14),rgba(255,255,255,.02));transition:transform .25s var(--ease),box-shadow .25s,border-color .25s}
+.stl2 button:hover{transform:translateY(-3px);border-color:#c18db4;box-shadow:0 14px 30px -14px rgba(193,141,180,.8)}
+.stl2 i{font-style:normal;font-size:20px;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(135,167,208,.3),rgba(193,141,180,.35));margin-bottom:2px}
+.stl2 b{font-size:14px}.stl2 small{font-size:12px;color:var(--ink2);line-height:1.4;flex:1}.stl2 em{font-style:normal;font-size:11.5px;font-weight:700;color:#e2cad8;margin-top:4px}
+@media(max-width:400px){.stl2{grid-template-columns:1fr}}
+.lrn2{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lrn2 li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:2px 10px;padding:9px 10px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(193,141,180,.14);transition:border-color .2s,background .2s}
+.lrn2 li:hover{border-color:rgba(193,141,180,.45);background:rgba(193,141,180,.08)}
+.lrn2 em{grid-row:span 2;font:700 20px/1.1 Sora,system-ui,sans-serif;font-style:normal;background-image:linear-gradient(160deg,#e2cad8,#c18db4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lrn2 p{margin:0;font-size:13.5px;line-height:1.45}.lrn2 span{justify-self:start;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#8fd1b8;margin-top:3px}
+.rdm2{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-top:22px}
+.rdm2::before{content:"";position:absolute;top:8px;left:8px;right:8px;height:2px;background:linear-gradient(90deg,#c18db4,#87a7d0,#8fd1b8);box-shadow:0 0 10px rgba(193,141,180,.6)}
+.rdm2>div{position:relative;border-radius:14px;padding:14px 16px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 14%,transparent),rgba(255,255,255,.02));border:1px solid color-mix(in srgb,var(--c) 30%,transparent)}
+.rdm2 .rnd{position:absolute;top:-21px;left:16px;width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px rgba(14,27,60,.9),0 0 14px var(--c)}
+.rdm2 h5{margin:0 0 8px;font:700 16px Sora,system-ui,sans-serif;color:var(--c)}.rdm2 h5 small{display:block;font:500 12px Inter,system-ui,sans-serif;color:var(--ink3);margin-top:2px}
+.rdm2 ul{margin:0;padding-left:18px}.rdm2 li{font-size:13.5px;margin:6px 0;line-height:1.45}.rdm2 li::marker{color:var(--c)}
+@media(max-width:860px){.rdm2{grid-template-columns:1fr;padding:0 0 0 22px}.rdm2::before{top:8px;bottom:8px;left:6px;right:auto;width:2px;height:auto;background:linear-gradient(#c18db4,#87a7d0,#8fd1b8)}.rdm2 .rnd{top:16px;left:-22px}}
 .xg{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px}@media(max-width:960px){.xg{grid-template-columns:1fr}}
 .xc{width:100%;height:auto;display:block;overflow:visible}.xc .ax{font-size:11px;fill:var(--ink2)}.xc .an2{font-size:11.5px;fill:#e2cad8;font-weight:600}
 .xlg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--ink2);margin-top:8px}.xlg i{display:inline-block;width:16px;height:3px;border-radius:2px;margin-right:6px;vertical-align:3px}
@@ -1425,11 +1478,11 @@ function osys() {
     <div class="osin"><span class="osh">① In · everything the team sees</span>${IN.map(([ic, t, d, n, u, go, c]) => `<button type="button" class="osi" data-go="${go}" style="--c:${c}"><i aria-hidden="true">${ic}</i><span><b>${t}</b><small>${d}</small></span><em><b>${typeof n === 'number' ? I(n) : n}</b><small>${u}</small></em></button>`).join('')}</div>
     <div class="osd" aria-hidden="true">↓</div>
     <div class="osc"><span class="osh">② The engine</span>
-      <div class="orb"><span class="org r1"></span><span class="org r2"></span><span class="org r3"></span><div class="orbin"><b class="osn">Data Nancy<br>OS</b><small>${I(nChk)} checks / run</small></div></div>
+      <div class="orb"><span class="org r3"></span><span class="org r1"></span><span class="sph"></span><span class="glb" aria-hidden="true">${[0, 30, 60, 90, 120, 150].map(a => `<i style="transform:rotateY(${a}deg)"></i>`).join('')}${[[-.5, .866], [0, 1], [.5, .866]].map(([h, k]) => `<i style="transform:rotateX(90deg) translateZ(calc(${h} * (50cqw - 20px))) scale(${k})"></i>`).join('')}</span><span class="orbit" aria-hidden="true"><i></i></span><div class="orbin"><small class="ok">Processed per run</small><b class="osn">${(R * .1935).toFixed(1)}<small>GB</small></b><small>${(R * .07).toFixed(1)}M rows · ${I(nChk)} checks</small></div></div>
       <ol class="oss"><li><b>Ingest &amp; QA</b><small>${nAn} anomal${nAn === 1 ? 'y' : 'ies'} caught</small></li><li><b>Connect</b><small>spend × outcomes × talk</small></li><li><b>AI analysis</b><small>Claude drafts options</small></li><li><b>Human review</b><small>analyst signs off</small></li></ol></div>
     <div class="osd" aria-hidden="true">↓</div>
     <div class="osout"><span class="osh">③ Out · what the client gets</span>${OUT.map(([ic, t, d, n, u, go]) => `<button type="button" class="oso" data-go="${go}"><i aria-hidden="true">${ic}</i><span><b>${t}</b><small>${d}</small></span><em><b>${n}</b><small>${u}</small></em></button>`).join('')}</div></div>`;
-  const tag = (t, h, id) => `<div class="osst" id="${id}"><span class="iot ${t === 'IN' ? 'i' : 'o'}">${t}</span><h4>${h}</h4></div>`;
+  const tag = (t, h, id, ic) => `<div class="osst" id="${id}"><span class="osbg ${t === 'IN' ? 'i' : 'o'}" aria-hidden="true">${ic}</span><div><span class="oskick">${t === 'IN' ? 'Input' : 'Output'}</span><h4>${h}</h4></div></div>`;
   const research = [
     ['Market', 'Searches for “rain jacket” and “waterproof boots” peak Oct–Dec; core-term demand is ~14% above last year.', 'Raise Search caps before the late-November peak.'],
     ['Competitors', 'Two competitors launched 60+ new Meta ads this month, mostly UGC; one is testing CTV in the Northeast.', 'Match UGC volume; expand CTV now that our geo test shows 2.6x iROAS.'],
@@ -1443,35 +1496,37 @@ function osys() {
     'Next · 60–90 days':['Scale CTV from 12 to 24 markets, outdoor-affinity first', 'Monthly creative pipeline: 6 UGC videos + 4 statics', 'Cap retargeting at 10% of social budget'],
     'Later · 2 quarters':['Marketing mix model calibrated with the lift studies', 'Pacing forecasts with confidence ranges for finance', 'AI drafts the weekly client email for analyst review']
   };
+  const SL = {due:'Past due', done:'Done', wip:'In progress'};
+  const acts = [[N - 2, 'Weekly performance', 'Pause TikTok ad group with CPA spike; confirm pixel', 'due'], [N - 3, 'Finance check-in', 'Send Q4 pacing forecast with the revised plan', 'done'], [N - 6, 'Creative review', 'Brief two 15s cuts of the mud-test video', 'wip'], [N - 8, 'Quarterly review', 'Present the CTV geo-lift readout', 'done']];
+  const SI = ['📈', '🥊', '💬', '🛠️'], SC = ['#8fd1b8', '#f3b46b', '#e2cad8', '#a9b9ff'], RC = ['#c18db4', '#87a7d0', '#8fd1b8'];
   return `<div class="vh"><h3>Marketing operating system: everything in, strategy out</h3><span class="note" style="margin:0">Click any box to jump to it</span></div>
   ${flow}
-  <div class="osg2 mt">
-    <section class="card">${tag('IN', 'Operations pulse: what clients are saying', 'os-ops')}
-      <div class="kpis osk"><div class="kpi"><span>Call transcripts</span><b>${I(calls)}</b></div><div class="kpi"><span>Client emails</span><b>${I(emails)}</b></div><div class="kpi"><span>Action items found</span><b>${I(items)}</b></div><div class="kpi"><span>Past due</span><b class="flag">3</b></div></div>
-      ${table(['Call', 'Action item', 'Status'], [
-        [md(dates[N - 2]) + ' · Weekly performance', 'Pause TikTok ad group with CPA spike; confirm pixel', '<span class="pill low">Past due</span>'],
-        [md(dates[N - 3]) + ' · Finance check-in', 'Send Q4 pacing forecast with the revised plan', '<span class="pill best">Done</span>'],
-        [md(dates[N - 6]) + ' · Creative review', 'Brief two 15s cuts of the mud-test video', '<span class="pill">In progress</span>'],
-        [md(dates[N - 8]) + ' · Quarterly review', 'Present the CTV geo-lift readout', '<span class="pill best">Done</span>']
-      ].map(r => `<tr><td>${r[0]}</td><td class="l">${r[1]}</td><td class="l">${r[2]}</td></tr>`), 'ops')}
-      <p class="osq"><b>What the AI heard:</b> budget efficiency came up in 7 of the last 10 calls, and the client asked twice whether CTV works. Both now have answers below.</p></section>
-    <section class="card">${tag('IN', 'Market, customer &amp; industry signals', 'os-mkt')}
-      <div class="sig">${research.map(([h, t, a]) => `<div><span class="pill">${h}</span><p>${t}</p><p class="so">→ ${a}</p></div>`).join('')}</div>
-      <p class="osq" id="os-perf"><b>Plus performance data:</b> ${K.length} platforms, ${$(sp)} spend and ${I(tot(K, 'conv', R))} orders in the last ${R} days feed every number on this dashboard.</p></section>
+  <div class="osdv"><span>① Inputs in detail</span></div>
+  <div class="osg2">
+    <section class="osx card">${tag('IN', 'Operations pulse: what clients are saying', 'os-ops', '🎙️')}
+      <div class="osk2">${[[calls, 'Call transcripts', '#c18db4'], [emails, 'Client emails', '#e2cad8'], [items, 'Action items found', '#87a7d0'], [3, 'Past due', '#f08a8a']].map(([n, l, c]) => `<div style="--c:${c}"><b>${I(n)}</b><span>${l}</span></div>`).join('')}</div>
+      <ol class="otl">${acts.map(([d, m, a, s]) => `<li class="${s}"><time>${md(dates[d])}</time><div><small>${m}</small><p>${a}</p></div><span class="osp ${s}">${SL[s]}</span></li>`).join('')}</ol>
+      <div class="osai"><span>✨ What the AI heard</span><p>Budget efficiency came up in <b>7 of the last 10 calls</b>, and the client asked twice whether CTV works. Both now have answers below.</p></div></section>
+    <section class="osx card">${tag('IN', 'Market, customer &amp; industry signals', 'os-mkt', '🌐')}
+      <div class="sig2">${research.map(([h, t, a], i) => `<div style="--c:${SC[i]}"><header><i aria-hidden="true">${SI[i]}</i><b>${h}</b></header><p>${t}</p><p class="so"><span aria-hidden="true">→</span>${a}</p></div>`).join('')}</div>
+      <div class="ostrip" id="os-perf"><span class="ostl">📊 Performance data</span><div><b>${K.length}</b><small>platforms</small></div><div><b>${ksh(sp, '$')}</b><small>spend / ${R}d</small></div><div><b>${I(tot(K, 'conv', R))}</b><small>orders</small></div></div></section>
   </div>
-  <div class="osg3 mt">
-    <section class="card osout2">${tag('OUT', 'Forward strategy', 'os-fwd')}
-      <p class="osq" style="margin-top:0"><b>Shift 6% of spend into Search before the peak.</b></p>
-      ${cur.map(([g, v]) => `<div class="row" style="grid-template-columns:6.5em minmax(0,1fr) 6.5em;margin:10px 0"><span>${g}</span><div class="track" style="height:20px"><div class="fill" style="width:${v * 100}%;background:color-mix(in srgb,var(${GC[g]}) 35%,transparent)"></div><div class="fill" style="width:${tgt[g] * 100}%;height:8px;top:6px;background:var(${GC[g]})"></div></div><span class="num">${pc(v, 0)} → <b>${pc(tgt[g], 0)}</b></span></div>`).join('')}
-      <p class="note">Pale bar: current share. Thin bar: proposed. Same total budget, about <b class="up">+${$(lift)}</b> revenue per ${R} days at current ROAS.</p></section>
-    <section class="card osout2">${tag('OUT', 'Studies', 'os-std')}
-      <div class="stl">${studies.map(([k, ic, t, r]) => `<button type="button" data-lab="${k}"><i aria-hidden="true">${ic}</i><span><b>${t}</b><small>${r}</small></span><em aria-hidden="true">→</em></button>`).join('')}</div></section>
-    <section class="card osout2">${tag('OUT', 'Learnings · the playbook', 'os-lrn')}
-      <ol class="lrn">${learn.map(([t, s]) => `<li><span>${t}</span><small>${s}</small></li>`).join('')}</ol></section>
+  <div class="osdv o"><span>③ Outputs in detail</span></div>
+  <div class="osg3">
+    <section class="osx o card">${tag('OUT', 'Forward strategy', 'os-fwd', '🧭')}
+      <div class="ofh"><b>+${ksh(lift, '$')}</b><span>revenue per ${R} days<br>same total budget</span></div>
+      <p class="osq"><b>Shift 6% of spend into Search before the peak.</b></p>
+      ${cur.map(([g, v]) => `<div class="ofb"><span>${g}</span><div class="ofx"><i style="width:${v * 100}%;--c:var(${GC[g]})"></i><i class="t" style="width:${tgt[g] * 100}%;--c:var(${GC[g]})"></i></div><em>${pc(v, 0)} → <b>${pc(tgt[g], 0)}</b></em></div>`).join('')}
+      <p class="note">Pale bar: today. Bright bar: proposed.</p><div class="ofw"><div><span>Search ROAS</span><b>${x2(sR)}</b></div><em aria-hidden="true">vs</em><div><span>Social + Programmatic</span><b>${x2(oR)}</b></div></div><p class="osq" style="margin-bottom:0">Every dollar moved earns about <b>$${(sR - oR).toFixed(2)}</b> more revenue, and Search impression share is still capped by budget during the peak.</p></section>
+    <section class="osx o card">${tag('OUT', 'Studies', 'os-std', '📚')}
+      <div class="stl2">${studies.map(([k, ic, t, r]) => `<button type="button" data-lab="${k}"><i aria-hidden="true">${ic}</i><b>${t}</b><small>${r}</small><em>Open read-out →</em></button>`).join('')}</div></section>
+    <section class="osx o card">${tag('OUT', 'Learnings · the playbook', 'os-lrn', '💡')}
+      <ol class="lrn2">${learn.map(([t, s], i) => `<li><em>${String(i + 1).padStart(2, '0')}</em><p>${t}</p><span>${s}</span></li>`).join('')}</ol></section>
   </div>
-  <div class="card mt"><div class="osst"><span class="iot o">OUT</span><h4>Roadmap</h4><span class="note" style="margin:0 0 0 auto">Pillars: win peak-season Search · scale proven creative · prove upper funnel ✓ · protect efficiency</span></div>
-    <div class="cols3">${Object.entries(road).map(([h, xs], i) => `<div class="rdm r${i}"><h5>${h}</h5><ul>${xs.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('')}</div></div>`;
+  <section class="osx o card mt"><div class="osst"><span class="osbg o" aria-hidden="true">🗺️</span><div><span class="oskick">Output</span><h4>Roadmap</h4></div><span class="note" style="margin:0 0 0 auto">Pillars: win peak-season Search · scale proven creative · prove upper funnel ✓ · protect efficiency</span></div>
+    <div class="rdm2">${Object.entries(road).map(([h, xs], i) => { const [a, b] = h.split(' · '); return `<div style="--c:${RC[i]}"><span class="rnd" aria-hidden="true"></span><h5>${a}<small>${b}</small></h5><ul>${xs.map(x => `<li>${x}</li>`).join('')}</ul></div>`; }).join('')}</div></section>`;
 }
+
 function osAfter() {
   const box = document.getElementById('osf'); if (!box) return;
   const svg = box.querySelector('.osl');
