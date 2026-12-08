@@ -1117,7 +1117,7 @@ const IKIND = {risk:['⚠️', 'Risk'], win:['🚀', 'Opportunity'], fix:['🔧'
 const findings = (list, sub) => `<div class="card ai mt"><div class="fh"><h4>AI findings → actions</h4><span class="note">${sub || `From the last ${R} days · ranked by expected impact`}</span></div><div class="fgrid">${list.filter(Boolean).map(x => `<article class="fd"><header><span class="fk ${x.k}">${IKIND[x.k][0]} ${IKIND[x.k][1]}</span>${x.pri ? `<span class="pill ${x.pri === 'High' ? 'low' : x.pri === 'Medium' ? 'scale' : ''}">${x.pri} priority</span>` : ''}</header><h5>${x.t}</h5><p class="ev"><b>Finding:</b> ${x.ev}</p><div class="ac"><b>→ Suggested actions</b><ol>${x.a.map(s => `<li>${s}</li>`).join('')}</ol></div><footer>${x.imp ? `<span>Impact <b>${x.imp}</b></span>` : ''}${x.conf ? `<span>Confidence <b>${x.conf}</b></span>` : ''}${x.eff ? `<span>Effort <b>${x.eff}</b></span>` : ''}</footer></article>`).join('')}</div></div>`;
 
 // ---------- views ----------
-let R = 30, tab = 'exec', st = {search:'google', sLevel:'kw', ag:0, crSort:'roas', crFmt:'all', anF:'all', anOpen:'tiktokcpa', soc:'meta', socLevel:'camp', prog:'ttd', pLevel:'aud', ad:0, cmp:false, xp:'bid', pick:new Set(), pickKey:''};
+let R = 30, tab = 'exec', st = {search:'google', sLevel:'kw', ag:0, crSort:'roas', crFmt:'all', anF:'all', anOpen:'', soc:'meta', socLevel:'camp', prog:'ttd', pLevel:'aud', ad:0, cmp:false, xp:'bid', pick:new Set(), pickKey:''};
 const TABS = [['exec','Executive'],['anom','Anomaly QA 🚨'],['search','Google & Bing'],['social','Social'],['prog','Programmatic'],['lab','Experiments 🧪'],['creative','Creatives'],['ops','Operations'],['research','Research & strategy'],['forward','Forward strategy']];
 
 function anomalies(r) {
