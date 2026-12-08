@@ -843,14 +843,15 @@ tr.click{cursor:pointer}tr.click:hover td{background:rgba(255,255,255,.04)}
 .ab-wins span{font-size:12px;color:var(--ink2)}
 /* Principles: flip cards */
 .ab-pr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;perspective:1200px}
-.flipc{position:relative;min-height:220px;border:0;padding:0;background:none;text-align:left;cursor:pointer;transform-style:preserve-3d;transition:transform .6s var(--ease)}
-.flipc:hover,.flipc:focus-visible,.flipc.flip{transform:rotateY(180deg)}
-.flipc>div{position:absolute;inset:0;border-radius:16px;padding:24px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;border:1px solid var(--line)}
+.flipc{position:relative;display:block;min-height:220px;border:0;padding:0;background:none;text-align:left;cursor:pointer;perspective:1100px;color:inherit;font:inherit}
+.flipc .fin{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .65s var(--ease);will-change:transform}
+.flipc:hover .fin,.flipc:focus-visible .fin,.flipc.flip .fin{transform:rotateY(180deg)}
+.flipc .fin>div{position:absolute;inset:0;border-radius:16px;padding:24px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;border:1px solid var(--line)}
 .flipc .fr{background:var(--glass)}
 .flipc .fr i{font-style:normal;font-size:28px;width:52px;height:52px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,rgba(135,167,208,.25),rgba(193,141,180,.25));border:1px solid rgba(226,202,216,.25)}
 .flipc .fr h3{font-size:20px;margin-top:auto}
 .flipc .fr small{margin-top:8px;font-size:12px;color:var(--ink3)}
-.flipc .bk{transform:rotateY(180deg);background:linear-gradient(160deg,#27425d,#0e1b48 70%);border-color:rgba(193,141,180,.45);justify-content:center}
+.flipc .bk{transform:rotateY(180deg) translateZ(1px);background:linear-gradient(160deg,#27425d,#0e1b48 70%);border-color:rgba(193,141,180,.45);justify-content:center}
 .flipc .bk p{margin:0;font-size:16px;line-height:1.6;color:var(--ink)}
 .flipc .bk span{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#c18db4;margin-bottom:8px}
 /* Toolkit */
@@ -947,10 +948,10 @@ tr.click{cursor:pointer}tr.click:hover td{background:rgba(255,255,255,.04)}
 <section class="band" style="padding-top:0"><div class="wrap">
   <div class="ab-h"><div><p class="eyebrow">How I work</p><h2>Four habits behind every dashboard</h2></div><p>Hover or tap a card to flip it.</p></div>
   <div class="ab-pr">
-    <button class="flipc rvx" type="button" aria-label="Numbers before narrative: every figure is tested in the pipeline before the AI writes a word about it."><div class="fr"><i>🧪</i><h3>Numbers before narrative</h3><small>Flip →</small></div><div class="bk"><span>In practice</span><p>Every figure is tested in the pipeline before the AI writes a single word about it.</p></div></button>
-    <button class="flipc rvx" type="button" aria-label="Explain the why: a dashboard should say what moved, why, and what to do next."><div class="fr"><i>💡</i><h3>Explain the why</h3><small>Flip →</small></div><div class="bk"><span>In practice</span><p>A dashboard should say what moved, why it moved, and what to do next. Not just show a chart.</p></div></button>
-    <button class="flipc rvx" type="button" aria-label="Reconcile everything: the CPA exam taught me every number has to tie out."><div class="fr"><i>🧮</i><h3>Reconcile everything</h3><small>Flip →</small></div><div class="bk"><span>In practice</span><p>An accountant's instinct: if two platforms disagree about spend, I find out why before anyone reports it.</p></div></button>
-    <button class="flipc rvx" type="button" aria-label="Build for people: tools only matter if people open them every week."><div class="fr"><i>🤝</i><h3>Build for people</h3><small>Flip →</small></div><div class="bk"><span>In practice</span><p>From client teams to my church group, a tool only matters if people actually open it every week.</p></div></button>
+    <button class="flipc rvx" type="button" aria-label="Numbers before narrative: every figure is tested in the pipeline before the AI writes a word about it."><div class="fin"><div class="fr"><i>🧪</i><h3>Numbers before narrative</h3><small>Flip →</small></div><div class="bk"><span>In practice</span><p>Every figure is tested in the pipeline before the AI writes a single word about it.</p></div></div></button>
+    <button class="flipc rvx" type="button" aria-label="Explain the why: a dashboard should say what moved, why, and what to do next."><div class="fin"><div class="fr"><i>💡</i><h3>Explain the why</h3><small>Flip →</small></div><div class="bk"><span>In practice</span><p>A dashboard should say what moved, why it moved, and what to do next. Not just show a chart.</p></div></div></button>
+    <button class="flipc rvx" type="button" aria-label="Reconcile everything: the CPA exam taught me every number has to tie out."><div class="fin"><div class="fr"><i>🧮</i><h3>Reconcile everything</h3><small>Flip →</small></div><div class="bk"><span>In practice</span><p>An accountant's instinct: if two platforms disagree about spend, I find out why before anyone reports it.</p></div></div></button>
+    <button class="flipc rvx" type="button" aria-label="Build for people: tools only matter if people open them every week."><div class="fin"><div class="fr"><i>🤝</i><h3>Build for people</h3><small>Flip →</small></div><div class="bk"><span>In practice</span><p>From client teams to my church group, a tool only matters if people actually open it every week.</p></div></div></button>
   </div>
 </div></section>
 
