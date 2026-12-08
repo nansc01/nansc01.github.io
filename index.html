@@ -290,6 +290,14 @@ table.tight td,table.tight th{padding-top:7px;padding-bottom:7px}
 .fd ol{margin:5px 0 0;padding-left:18px}.ai .fd li{font-size:13px;line-height:1.5;margin:3px 0}
 .fd footer{margin-top:auto;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--ink2);border-top:1px solid var(--line);padding-top:9px}.fd footer b{color:var(--ink);font-weight:600}
 /* experiments lab */
+.story{margin:0 0 16px;background:linear-gradient(135deg,rgba(193,141,180,.12),rgba(135,167,208,.06));border-color:rgba(193,141,180,.3)}
+.story .hook{margin:0 0 14px;font-size:16px;line-height:1.55}.story .hook b{color:#e2cad8}
+.stps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;position:relative}
+.stps::before{content:"";position:absolute;left:14px;right:14px;top:14px;height:2px;background:linear-gradient(90deg,#87a7d0,#c18db4,#8fd1b8);opacity:.45}
+.stp{position:relative}.stp .sn{position:relative;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#14284e;border:2px solid #c18db4;font-size:12px;font-weight:700;margin-bottom:8px}
+.stp:last-child .sn{border-color:#8fd1b8;background:#1d4a45}
+.stp b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2);margin-bottom:4px}.stp p{margin:0;font-size:13.5px;line-height:1.5}
+@media(max-width:900px){.stps{grid-template-columns:1fr;gap:14px}.stps::before{left:13px;right:auto;top:14px;bottom:14px;width:2px;height:auto}.stp{padding-left:40px}.stp .sn{position:absolute;left:0;top:0}}
 .xg{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px}@media(max-width:960px){.xg{grid-template-columns:1fr}}
 .xc{width:100%;height:auto;display:block;overflow:visible}.xc .ax{font-size:11px;fill:var(--ink2)}.xc .an2{font-size:11.5px;fill:#e2cad8;font-weight:600}
 .xlg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--ink2);margin-top:8px}.xlg i{display:inline-block;width:16px;height:3px;border-radius:2px;margin-right:6px;vertical-align:3px}
@@ -1612,6 +1620,7 @@ function xchart(o) {
   const W = 640, H = o.H || 230, L = 54, Rr = 18, T = 18, B = 26, n = o.n, vals = [];
   for (const s of o.series) for (const a of [s.v, s.lo, s.hi]) if (a) for (const v of a) if (v != null) vals.push(v);
   if (o.zero) vals.push(0);
+  if (o.ref) vals.push(o.ref[0]);
   let mn = Math.min(...vals), mx = Math.max(...vals); const pd = (mx - mn) * .08 || 1; mn -= pd; mx += pd;
   const X = i => L + i / (n - 1) * (W - L - Rr), Y = v => T + (1 - (v - mn) / (mx - mn)) * (H - T - B);
   const pts = a => a.map((v, i) => v == null ? '' : `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).filter(Boolean);
@@ -1619,6 +1628,7 @@ function xchart(o) {
   if (o.shade) g += `<rect x="${X(o.shade[0])}" y="${T}" width="${X(o.shade[1]) - X(o.shade[0])}" height="${H - T - B}" fill="rgba(193,141,180,.1)"/><text x="${X(o.shade[0]) + 6}" y="${T + 12}" class="an2">${o.shadeLab || ''}</text>`;
   const raw = (mx - mn) / 4, mg = 10 ** Math.floor(Math.log10(raw)), stp = [1, 2, 2.5, 5, 10].map(m => m * mg).find(m => m >= raw), tk = []; for (let v = Math.ceil(mn / stp) * stp; v <= mx + 1e-9; v += stp) tk.push(v);
   for (const v of tk) { const y = Y(v).toFixed(1); g += `<line x1="${L}" x2="${W - Rr}" y1="${y}" y2="${y}" stroke="rgba(135,167,208,.12)"/><text x="${L - 8}" y="${+y + 4}" text-anchor="end" class="ax">${o.fmt(v)}</text>`; }
+  if (o.ref) g += `<line x1="${L}" x2="${W - Rr}" y1="${Y(o.ref[0])}" y2="${Y(o.ref[0])}" stroke="#8fd1b8" stroke-width="1.5" stroke-dasharray="6 4"/><text x="${W - Rr - 4}" y="${Y(o.ref[0]) - 6}" text-anchor="end" class="an2" style="fill:#8fd1b8">${o.ref[1]}</text>`;
   if (o.zero) g += `<line x1="${L}" x2="${W - Rr}" y1="${Y(0)}" y2="${Y(0)}" stroke="rgba(244,237,242,.5)" stroke-dasharray="4 4"/>`;
   for (const [i, t] of o.lab || []) g += `<text x="${X(i)}" y="${H - 6}" text-anchor="middle" class="ax">${t}</text>`;
   if (o.fill) { const [a, b, f] = o.fill, up = pts(a.v.map((v, i) => i >= f ? v : null)), dn = pts(b.v.map((v, i) => i >= f ? v : null)).reverse(); g += `<path d="M${up.join('L')}L${dn.join('L')}Z" fill="rgba(143,209,184,.25)"/>`; }
@@ -1631,36 +1641,43 @@ function xchart(o) {
 }
 const kpx = (n, v, sub = '') => `<div class="kpi"><span>${n}</span><b>${v}</b>${sub}</div>`;
 
-const BID = [{n:'Manual CPC (control)', sn:'Manual CPC', s:18400, c:372, v:61900, is:.71}, {n:'Maximize conversions', sn:'Max conv.', s:18900, c:468, v:66300, is:.78}, {n:'Target CPA $40', sn:'tCPA $40', s:17600, c:451, v:67800, is:.69}, {n:'Target ROAS 400%', sn:'tROAS 400%', s:14200, c:338, v:64100, is:.52}, {n:'Max conv. value', sn:'Max value', s:18700, c:430, v:79500, is:.74}];
+const story = (hook, steps) => `<section class="story card"><p class="hook">${hook}</p><div class="stps">${steps.map(([k, t], i) => `<div class="stp"><span class="sn">${i + 1}</span><b>${k}</b><p>${t}</p></div>`).join('')}</div></section>`;
+const BID = [{n:'Manual CPC (control)', sn:'Manual CPC', s:18400, c:372, v:61900, is:.71}, {n:'Maximize conversions (no target)', sn:'Max conv.', s:18900, c:438, v:65300, is:.78}, {n:'Target CPA $45', sn:'tCPA $45', s:18600, c:423, v:63000, is:.74}, {n:'Target CPA $40', sn:'tCPA $40', s:17900, c:462, v:69300, is:.72}, {n:'Target CPA $35', sn:'tCPA $35', s:11200, c:318, v:47400, is:.48}];
 function labBid() {
-  const M = .45, A = BID.map((a, i) => ({...a, i, roas:a.v / a.s, cpa:a.s / a.c, pr:a.v * M - a.s})), pb = [0, .01, .04, .14, .81];
-  const win = A.reduce((m, a) => a.pr > m.pr ? a : m), ctl = A[0], hiR = A.reduce((m, a) => a.roas > m.roas ? a : m), n = 42;
-  const series = A.map((a, i) => ({n:a.sn, c:XC[i], w:a === win ? 3.2 : 1.8, dash:i === 0, v:Array.from({length:n}, (_, t) => { const d = t + 1, learn = i ? 1 - .45 * Math.exp(-d / 9) : 1; return a.roas * learn * (1 + .14 * Math.sin(d * .9 + i * 1.7) * Math.exp(-d / 10)); })}));
-  let cross = n - 1; while (cross > 0 && series[win.i].v[cross - 1] > series[0].v[cross - 1]) cross--;
-  const gap0 = 1 - series[win.i].v[0] / series[0].v[0];
-  const W = 360, H = 250, L = 46, B = 38, T = 14, Rr = 16, x0 = 300, x1 = 500, y0 = 3, y1 = 4.8;
+  const G = 42, BUD = 18500, A = BID.map((a, i) => ({...a, i, cpa:a.s / a.c, roas:a.v / a.s, ok:a.s / a.c <= G, bu:a.s / BUD})), pb = [0, .04, .07, .86, .03];
+  const win = A.filter(a => a.ok).reduce((m, a) => a.c > m.c ? a : m), ctl = A[0], tight = A[4], n = 42;
+  const series = A.map((a, i) => ({n:a.sn, c:XC[i], w:a === win ? 3.2 : 1.8, dash:i === 0, v:Array.from({length:n}, (_, t) => { const d = t + 1, learn = i ? 1 + .38 * Math.exp(-d / 8) : 1; return a.cpa * learn * (1 + .07 * Math.sin(d * .9 + i * 1.7) * Math.exp(-d / 12)); })}));
+  let hit = n - 1; while (hit > 0 && series[win.i].v[hit - 1] <= G) hit--;
+  const W = 360, H = 250, L = 46, B = 38, T = 14, Rr = 16, x0 = 300, x1 = 500, y0 = 32, y1 = 52;
   const X = c => L + (c - x0) / (x1 - x0) * (W - L - Rr), Y = r => T + (1 - (r - y0) / (y1 - y0)) * (H - T - B);
-  let sc = '';
+  const gl = '$' + G;
+  let sc = `<rect x="${L}" y="${Y(G)}" width="${W - Rr - L}" height="${Y(y0) - Y(G)}" fill="rgba(143,209,184,.08)"/><line x1="${L}" x2="${W - Rr}" y1="${Y(G)}" y2="${Y(G)}" stroke="#8fd1b8" stroke-dasharray="5 4"/><text x="${W - Rr - 4}" y="${Y(G) + 14}" text-anchor="end" class="ax" style="fill:#8fd1b8">Goal zone ≤ ${gl}</text>`;
   for (const c of [300, 350, 400, 450, 500]) sc += `<line x1="${X(c)}" x2="${X(c)}" y1="${T}" y2="${H - B}" stroke="rgba(135,167,208,.1)"/><text x="${X(c)}" y="${H - B + 14}" text-anchor="middle" class="ax">${c}</text>`;
-  for (const r of [3, 3.5, 4, 4.5]) sc += `<line x1="${L}" x2="${W - Rr}" y1="${Y(r)}" y2="${Y(r)}" stroke="rgba(135,167,208,.1)"/><text x="${L - 6}" y="${Y(r) + 4}" text-anchor="end" class="ax">${r.toFixed(1)}x</text>`;
-  sc += `<text x="${(L + W - Rr) / 2}" y="${H - 4}" text-anchor="middle" class="ax">Conversions (volume) →</text><text x="12" y="${(T + H - B) / 2}" transform="rotate(-90 12 ${(T + H - B) / 2})" text-anchor="middle" class="ax">ROAS (efficiency) →</text>`;
-  sc += A.map(a => { const end = a.c > 440; return `<circle cx="${X(a.c)}" cy="${Y(a.roas)}" r="${(Math.sqrt(a.s) / 11).toFixed(1)}" fill="${XC[a.i]}" fill-opacity="${a === win ? .9 : .55}" stroke="${a === win ? '#f4edf2' : 'none'}" stroke-width="2"/><text x="${X(a.c) + (end ? -16 : 16)}" y="${Y(a.roas) + 4}" text-anchor="${end ? 'end' : 'start'}" class="an2" style="fill:${XC[a.i]}">${a.sn}</text>`; }).join('');
+  for (const r of [35, 40, 45, 50]) sc += `<line x1="${L}" x2="${W - Rr}" y1="${Y(r)}" y2="${Y(r)}" stroke="rgba(135,167,208,.1)"/><text x="${L - 6}" y="${Y(r) + 4}" text-anchor="end" class="ax">${'$' + r}</text>`;
+  sc += `<text x="${(L + W - Rr) / 2}" y="${H - 4}" text-anchor="middle" class="ax">Conversions (volume) →</text><text x="12" y="${(T + H - B) / 2}" transform="rotate(-90 12 ${(T + H - B) / 2})" text-anchor="middle" class="ax">CPA (lower is better)</text>`;
+  sc += A.map(a => { const end = a.c > 440, lx = a.i === 1 ? X(a.c) : X(a.c) + (end ? -16 : 16), ly = a.i === 1 ? Y(a.cpa) - 16 : Y(a.cpa) + 4, an = a.i === 1 ? 'middle' : end ? 'end' : 'start'; return `<circle cx="${X(a.c)}" cy="${Y(a.cpa)}" r="${(Math.sqrt(a.s) / 11).toFixed(1)}" fill="${XC[a.i]}" fill-opacity="${a === win ? .9 : .55}" stroke="${a === win ? '#f4edf2' : 'none'}" stroke-width="2"/><text x="${lx}" y="${ly}" text-anchor="${an}" class="an2" style="fill:${XC[a.i]}">${a.sn}</text>`; }).join('');
+  const qtr = (win.c - ctl.c) / 42 * 91;
   const F = [
-    {k:'win', pri:'High', t:'Max conversion value wins on profit, not on ROAS', ev:`${x2(win.roas)} ROAS and ${$(win.pr)} gross profit at a 45% margin: ${pc(win.pr / ctl.pr - 1, 0)} more than manual CPC. 81% probability it’s the true best arm.`,
-      a:['Roll Max conv. value out to all non-brand campaigns', 'Send real margins through conversion value rules so the bidder optimizes profit, not revenue', 'Add a 350% tROAS floor after 30 days of stable data'], imp:`+${$(win.pr - ctl.pr)} profit / 6 wks`, conf:'High', eff:'Low'},
-    {k:'risk', pri:'Medium', t:'Target ROAS 400% looks best on paper but shrinks the business', ev:`Highest ROAS (${x2(hiR.roas)}), but ${pc(1 - hiR.c / win.c, 0)} fewer conversions than the winner and impression share fell to ${pc(hiR.is, 0)}. Competitors take the auctions it skips.`,
-      a:['Never pick a bid strategy on ROAS alone; compare contribution profit', 'Use tROAS only where budget is capped and efficiency is the goal'], imp:'Avoids −21% volume', conf:'High', eff:'Low'},
-    {k:'fix', pri:'Medium', t:'Smart bidding needs a 1–2 week learning period', ev:`Automated arms started up to ${pc(gap0, 0)} below manual CPC while they learned. The winner only pulled ahead for good on day ${cross + 1}.`,
-      a:['Don’t judge an automated strategy before day 14', 'Avoid budget or target changes above 20% during learning', 'Exclude the learning period from the final read'], imp:'Fewer false negatives', conf:'High', eff:'Low'}
+    {k:'win', pri:'High', t:`${win.sn} hits the ${gl} goal with the most volume`, ev:`${$2(win.cpa)} CPA and ${I(win.c)} conversions: ${pc(win.c / ctl.c - 1, 0)} more than manual CPC at ${pc(1 - win.cpa / ctl.cpa, 0)} lower CPA. 86% probability it’s the best arm.`,
+      a:['Roll tCPA $40 out to all non-brand campaigns', `Keep the target ~5% below the ${gl} goal as a buffer for volatile weeks`, 'Review the target monthly; lower it in $2 steps only if impression share stays above 70%'], imp:`+${I(qtr)} conv. / quarter at goal`, conf:'High', eff:'Low'},
+    {k:'risk', pri:'Medium', t:'A target that’s too tight starves the campaign', ev:`tCPA $35 hit ${$2(tight.cpa)}, but spent only ${pc(tight.bu, 0)} of its budget and delivered ${pc(1 - tight.c / win.c, 0)} fewer conversions than tCPA $40. Impression share fell to ${pc(tight.is, 0)}.`,
+      a:['Never set a target more than ~15% below the current CPA', 'Step targets down 5–10% at a time, two weeks apart', 'Watch “budget used”: under 85% means the target is choking delivery'], imp:`Avoids −${pc(1 - tight.c / win.c, 0)} volume`, conf:'High', eff:'Low'},
+    {k:'fix', pri:'Medium', t:'Smart bidding runs hot before it settles', ev:`Every tCPA arm started up to 38% above its final CPA while it learned. The winner only stayed under ${gl} for good from day ${hit + 1}.`,
+      a:['Don’t judge or change a tCPA campaign in its first 2 weeks', 'Avoid budget or target changes above 20% during learning', 'Exclude the learning period from the final read'], imp:'Fewer false negatives', conf:'High', eff:'Low'}
   ];
-  return `<div class="kpis">${kpx('Test design', '5 arms · 42 days')}${kpx('Traffic split', '20% each')}${kpx('Winner', esc(win.sn), '<i class="up">by profit</i>')}${kpx('Profit vs. control', '+' + pc(win.pr / ctl.pr - 1, 0), `<i class="up">+${$(win.pr - ctl.pr)}</i>`)}${kpx('ROAS vs. control', x2(win.roas), `<i class="up">▲ ${pc(win.roas / ctl.roas - 1)}</i>`)}</div>
-  <div class="xg"><div class="card"><h4>Cumulative ROAS by bid strategy</h4>${xchart({n, series, fmt:v => v.toFixed(1) + 'x', lab:[[0, 'Day 1'], [6, 'Day 7'], [13, 'Day 14'], [27, 'Day 28'], [41, 'Day 42']], shade:[0, 9], shadeLab:'Learning period', marks:[[cross, series[win.i].v[cross], 'Overtakes control']], H:250, aria:'Cumulative ROAS by bid strategy over 42 days'})}</div>
-  <div class="card"><h4>Volume vs. efficiency <span class="note" style="font-weight:400">· bubble = spend</span></h4><svg viewBox="0 0 ${W} ${H}" class="xc" role="img" aria-label="Conversions versus ROAS for each bid strategy">${sc}</svg></div></div>
-  <div class="card mt"><h4>Results · Google Ads campaign experiment, Non-brand · Footwear</h4>${table(['Strategy', 'Spend', 'Conv.', 'CPA', 'Conv. value', 'ROAS', 'Impr. share', 'Gross profit', 'P(best)'], A.map(a => `<tr${a === win ? ' class="sel"' : ''}><td><span class="tn"><i class="sw" style="background:${XC[a.i]}"></i>${a.n}</span></td><td>${$(a.s)}</td><td>${I(a.c)}</td><td>${$2(a.cpa)}</td><td>${$(a.v)}</td><td>${x2(a.roas)}</td><td>${pc(a.is, 0)}</td><td class="${a === win ? 'up' : ''}">${$(a.pr)}</td><td><span class="pbar"><i style="width:${pb[a.i] * 100}%"></i></span>${pc(pb[a.i], 0)}</td></tr>`))}
-  <h4 class="mt">Gross profit by strategy <span class="note" style="font-weight:400">· conv. value × 45% margin − spend</span></h4>${bars(A.map(a => [a.sn, a.pr]), v => $(v), '--good')}</div>
+  return story(`<b>Finance set a ${gl} CPA goal for Q4.</b> Non-brand footwear was stuck at ${$2(ctl.cpa)} on manual bids. Could smart bidding hit the goal without shrinking the business?`, [
+    ['The problem', `Manual CPC was running ${pc(ctl.cpa / G - 1, 0)} over the ${gl} goal, and every bid tweak traded volume for efficiency.`],
+    ['Hypothesis', 'Target-CPA bidding can hit the goal and keep volume, but only if the target is set at the right level.'],
+    ['The test', `Google Ads experiment: 5 arms, 20% of traffic each, same keywords, ads and $18.5K budget, for 42 days. Win = most conversions at ≤ ${gl} CPA.`],
+    ['What happened', `tCPA $40 landed at ${$2(win.cpa)} with the most conversions. $35 hit the goal but couldn’t spend its budget; $45 and Max conv. drifted over.`],
+    ['Decision', `Rolled tCPA $40 out to all non-brand: about +${I(qtr)} conversions a quarter, inside the goal.`]
+  ]) + `<div class="kpis">${kpx('CPA goal', gl)}${kpx('Winner', esc(win.sn), '<i class="up">most conv. under goal</i>')}${kpx('Winner CPA', $2(win.cpa), `<i class="up">▼ ${pc(1 - win.cpa / ctl.cpa, 0)} vs. manual</i>`)}${kpx('Conversions vs. manual', '+' + pc(win.c / ctl.c - 1, 0), `<i class="up">+${I(win.c - ctl.c)}</i>`)}${kpx('Arms that hit goal', `${A.filter(a => a.ok).length} of ${A.length}`)}</div>
+  <div class="xg"><div class="card"><h4>Cumulative CPA by bid strategy vs. the ${gl} goal</h4>${xchart({n, series, fmt:v => '$' + v.toFixed(0), ref:[G, 'Goal ' + gl], lab:[[0, 'Day 1'], [6, 'Day 7'], [13, 'Day 14'], [27, 'Day 28'], [41, 'Day 42']], shade:[0, 13], shadeLab:'Learning period', marks:[[hit, series[win.i].v[hit], 'Under goal for good']], H:250, aria:'Cumulative CPA by bid strategy over 42 days against the goal'})}</div>
+  <div class="card"><h4>Volume vs. CPA <span class="note" style="font-weight:400">· bubble = spend</span></h4><svg viewBox="0 0 ${W} ${H}" class="xc" role="img" aria-label="Conversions versus CPA for each bid strategy">${sc}</svg></div></div>
+  <div class="card mt"><h4>Results · Google Ads campaign experiment, Non-brand · Footwear</h4>${table(['Strategy', 'Spend', 'Budget used', 'Conv.', 'CPA', 'vs. goal', 'Impr. share', 'ROAS', 'P(best)'], A.map(a => `<tr${a === win ? ' class="sel"' : ''}><td><span class="tn"><i class="sw" style="background:${XC[a.i]}"></i>${a.n}</span></td><td>${$(a.s)}</td><td class="${a.bu < .85 ? 'dn' : ''}">${pc(a.bu, 0)}</td><td>${I(a.c)}</td><td>${$2(a.cpa)}</td><td class="${a.ok ? 'up' : 'dn'}">${a.ok ? '✓ ' + $2(G - a.cpa) + ' under' : '✗ ' + $2(a.cpa - G) + ' over'}</td><td>${pc(a.is, 0)}</td><td>${x2(a.roas)}</td><td><span class="pbar"><i style="width:${pb[a.i] * 100}%"></i></span>${pc(pb[a.i], 0)}</td></tr>`))}
+  <h4 class="mt">Conversions by strategy <span class="note" style="font-weight:400">· green = hit the ${gl} goal</span></h4><div class="rows">${A.map(a => `<div class="row"><span>${a.sn}</span><div class="track"><div class="fill" style="width:${(a.c / win.c * 100).toFixed(1)}%;background:${a.ok ? 'var(--good)' : 'rgba(240,139,160,.55)'}"></div></div><span class="num">${I(a.c)}</span></div>`).join('')}</div></div>
   ${findings(F, 'Read-out of a 42-day split test · fixed window, not tied to the date range')}`;
 }
-
 const AB = {a:{n:'Studio product video', u:48200, c:1108, sc:'boot', f:'Video'}, b:{n:'UGC: rainy trail', u:47900, c:1293, sc:'ugc', f:'Video'}};
 function labAB() {
   const {a, b} = AB, pa = a.c / a.u, pb = b.c / b.u, lift = pb / pa - 1, pp = (a.c + b.c) / (a.u + b.u);
@@ -1683,7 +1700,13 @@ function labAB() {
     {k:'ok', t:'Sample-ratio check passed', ev:`Split was ${pc(a.u / (a.u + b.u), 1)} / ${pc(b.u / (a.u + b.u), 1)} (χ² p = ${srm.toFixed(2)}), so randomization worked and the result can be trusted.`,
       a:['Keep the SRM check as an automatic gate on every test', 'Flag any test with p &lt; 0.01 on SRM before reading results'], conf:'High'}
   ];
-  return `<div class="kpis">${kpx('Lift (conv. rate)', '+' + pc(lift, 1), '<i class="up">UGC wins</i>')}${kpx('95% CI', `${pc(lo, 0)} – ${pc(hi, 0)}`)}${kpx('p-value', pfmt(pv).replace('= ', ''))}${kpx('P(UGC beats studio)', prob > .999 ? '&gt;99.9%' : pc(prob, 1))}${kpx('Sample-ratio check', '<span class="up">Pass</span>', `<i>p = ${srm.toFixed(2)}</i>`)}</div>
+  return story(`<b>The creative team was sure polished studio video “looks premium”.</b> Comments on our ads said people trusted real hikers more. We stopped arguing and ran a test.`, [
+    ['The question', 'Does user-generated video (a real hiker on a rainy trail) sell better than our studio product video?'],
+    ['Hypothesis', 'UGC lifts purchase conversion rate by at least 10%, because it shows the boots working in real conditions.'],
+    ['The test', `Meta A/B test: 50/50 split, same audience, budget and copy, 21 days. Sample size and end date fixed up front: ~45K visitors per arm.`],
+    ['What happened', `Studio led for the first ${neg + 1} days, and the team almost called it. From day ${sig + 1} UGC was significantly ahead, finishing at +${pc(lift, 0)}.`],
+    ['Decision', `Moved 70% of prospecting creative to UGC and briefed 3 new creator videos: about +${I((pb - pa) * mo)} orders a month.`]
+  ]) + `<div class="kpis">${kpx('Lift (conv. rate)', '+' + pc(lift, 1), '<i class="up">UGC wins</i>')}${kpx('95% CI', `${pc(lo, 0)} – ${pc(hi, 0)}`)}${kpx('p-value', pfmt(pv).replace('= ', ''))}${kpx('P(UGC beats studio)', prob > .999 ? '&gt;99.9%' : pc(prob, 1))}${kpx('Sample-ratio check', '<span class="up">Pass</span>', `<i>p = ${srm.toFixed(2)}</i>`)}</div>
   <div class="xg"><div class="card"><h4>Observed lift over time, with 95% confidence band</h4>${xchart({n:nD, series:[{n:'Lift, UGC vs. studio', c:'#c18db4', v:est, lo:lot, hi:hit, w:2.6}], zero:true, fmt:v => (v * 100).toFixed(0) + '%', lab:[[0, 'Day 1'], [6, 'Day 7'], [13, 'Day 14'], [20, 'Day 21']], marks:[[sig, est[sig], `Significant from day ${sig + 1}`]], H:250, aria:'Cumulative conversion-rate lift with confidence band over 21 days'})}
     <p class="note">The band is wide early: on day 1 the test “said” studio was winning by ${pc(-est[0], 0)}.</p></div>
   <div class="card"><h4>The two variants</h4><div class="vs">${[a, b].map((x, i) => `<figure class="sc"><div class="th"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${SCN[x.sc]}</svg><span class="play">▶</span><span class="fmt">${i ? 'B' : 'A'} · ${x.f}</span>${i ? '<span class="pill st best">Winner</span>' : ''}</div><figcaption><b>${esc(x.n)}</b><span>${I(x.u)} visitors · ${I(x.c)} orders</span></figcaption></figure>`).join('')}</div>
@@ -1707,7 +1730,13 @@ function labInc() {
     {k:'test', pri:'Medium', t:'Meta prospecting is ~70% incremental: calibrate, don’t cut', ev:`Lift study: ${I(inc)} incremental conversions vs. ${I(claim)} Meta claimed (${pc(inc / claim, 0)}), p ${pfmt(pv)}. iROAS ${x2(inc * aov / spend)}.`,
       a:['Use 0.70 as Meta’s calibration factor in the MMM', 'Re-run the lift study each quarter or after big creative changes'], imp:'Better MMM priors', conf:'High', eff:'Low'}
   ];
-  return `<div class="kpis">${kpx('Channels tested', INC.length)}${kpx('Over-credited', INC.filter(x => x[2] < x[1]).length, '<i class="dn">reported &gt; real</i>')}${kpx('Under-credited', INC.filter(x => x[2] > x[1]).length, '<i class="up">CTV</i>')}${kpx('Meta lift study', '+' + pc(tR / cR - 1, 0), `<i>p ${pfmt(pv)}</i>`)}${kpx('Reallocation upside', '+' + $(gain), '<i class="up">per month</i>')}</div>
+  return story(`<b>Add up what every ad platform claimed, and it came to more sales than the business actually made.</b> Someone was taking credit twice. We used holdouts to find out who.`, [
+    ['The question', 'Which channels actually cause sales, and which ones collect credit for sales that would have happened anyway?'],
+    ['Hypothesis', 'Retargeting and brand search are over-credited, because they reach people who were already about to buy.'],
+    ['The test', `Holdouts on every major channel: ${I(cU)} Meta users kept from seeing ads for 4 weeks, a brand bid-down in 2 markets, and a CTV geo test.`],
+    ['What happened', `Brand search fell from 9.8x to 1.6x and retargeting from 6.2x to 1.4x. CTV, the “worst” channel at 0.9x, was really ${x2(ir('CTV · The Trade Desk'))}.`],
+    ['Decision', `Moved ${$(moves.reduce((a, x) => a + x[2], 0))} a month to channels that really drive sales: +${$(gain)} incremental revenue a month at the same spend.`]
+  ]) + `<div class="kpis">${kpx('Channels tested', INC.length)}${kpx('Over-credited', INC.filter(x => x[2] < x[1]).length, '<i class="dn">reported &gt; real</i>')}${kpx('Under-credited', INC.filter(x => x[2] > x[1]).length, '<i class="up">CTV</i>')}${kpx('Meta lift study', '+' + pc(tR / cR - 1, 0), `<i>p ${pfmt(pv)}</i>`)}${kpx('Reallocation upside', '+' + $(gain), '<i class="up">per month</i>')}</div>
   <div class="xg"><div class="card"><h4>Platform-reported vs. incremental ROAS</h4><div class="xlg" style="margin:0 0 12px"><span><i class="dk r"></i>Platform-reported</span><span><i class="dk i"></i>Incremental (holdout)</span><span>×  = share that’s real</span></div><div class="dmb">${db}</div>
     <div class="dax"><span>0x</span><span>2.5x</span><span>5x</span><span>7.5x</span><span>10x</span></div><p class="note">Incremental ROAS from holdout and geo tests. Green = the channel does more than it gets credit for.</p></div>
   <div class="card"><h4>Inside the Meta lift study</h4><p class="note" style="margin:0 0 12px">${I(tU)} people saw ads; ${I(cU)} were randomly held out.</p>
@@ -1738,14 +1767,20 @@ function labGeo() {
     {k:'fix', pri:'Medium', t:'Lift takes about a week to build', ev:`Daily lift reached 80% of its plateau by day ${d80}. A 2-week test would have understated CTV by about a third.`,
       a:['Run geo tests for at least 4 weeks plus a 1-week cooldown', 'Read results on cumulative lift, not daily swings'], imp:'More accurate reads', conf:'High', eff:'Low'}
   ];
-  return `<div class="kpis">${kpx('Revenue lift', '+' + pc(lift), `<i class="up">${pc(li[0])} – ${pc(li[1])}</i>`)}${kpx('Incremental revenue', $(incD))}${kpx('CTV spend', $(spend))}${kpx('iROAS', x2(iroas), '<i class="up">vs. 0.9x last click</i>')}${kpx('Pre-period fit (MAPE)', pc(mape))}</div>
+  return story(`<b>CTV had a 0.9x last-click ROAS, and it was on the list to be cut in Q1.</b> But last click can’t see someone who watches an ad on TV, then searches for the brand on their phone.`, [
+    ['The question', 'Does CTV actually drive sales, or is it just expensive brand awareness?'],
+    ['Hypothesis', 'CTV creates demand that shows up later as branded search and direct visits, which last click credits to other channels.'],
+    ['The test', `CTV on in 12 markets and off in 11 similar ones, which form a “synthetic control”. 4 weeks before launch to check the fit (${pc(mape)} error), then 4 weeks live.`],
+    ['What happened', `Test markets pulled ahead from week 1: +${pc(lift)} revenue, ${$(incD)} incremental on ${$(spend)} spend = ${x2(iroas)} iROAS. Mountain and Pacific NW markets led.`],
+    ['Decision', 'CTV was saved, not cut. It’s doubling to 24 markets, starting with outdoor-loving regions, with 6 markets kept dark to keep measuring.']
+  ]) + `<div class="kpis">${kpx('Revenue lift', '+' + pc(lift), `<i class="up">${pc(li[0])} – ${pc(li[1])}</i>`)}${kpx('Incremental revenue', $(incD))}${kpx('CTV spend', $(spend))}${kpx('iROAS', x2(iroas), '<i class="up">vs. 0.9x last click</i>')}${kpx('Pre-period fit (MAPE)', pc(mape))}</div>
   <div class="xg"><div class="card"><h4>Test markets vs. synthetic control · daily revenue</h4>${xchart({n:nD, series:[{n:'Test markets (actual)', c:'#c18db4', v:act, w:2.4}, {n:'Synthetic control (expected)', c:'#87a7d0', v:ctrl, dash:1, w:2}], fill:[{v:act}, {v:ctrl}, t0], fmt:v => '$' + v.toFixed(0) + 'K', lab:wk, shade:[t0, nD - 1], shadeLab:'CTV on', H:250, aria:'Daily revenue in test markets versus synthetic control'})}</div>
   <div class="card"><h4>Cumulative incremental revenue</h4>${xchart({n:nD - t0, series:[{n:'Cumulative lift, 95% CI', c:'#8fd1b8', v:cs.slice(t0), lo:lo.slice(t0), hi:hi.slice(t0), w:2.6}], zero:true, fmt:v => '$' + v.toFixed(0) + 'K', lab:[[0, 'Launch'], [7, 'Day 8'], [14, 'Day 15'], [21, 'Day 22'], [27, 'Day 28']], marks:[[nD - t0 - 1, cs[nD - 1], ksh(incD, '$')]], H:250, aria:'Cumulative incremental revenue after CTV launch'})}</div></div>
   <div class="card mt"><div class="fh"><h4>Market map · 12 test markets vs. control pool</h4><span class="note">Pink = CTV on (deeper = more lift) · grey = synthetic-control donor pool</span></div><div class="tmap">${tm}</div></div>
   ${findings(F, 'Read-out of an 8-week geo test (4 pre, 4 live) · fixed window, not tied to the date range')}`;
 }
 function xlab() {
-  const x = st.xp, T = {bid:['🎯 Bidding strategy', 'Which bid strategy makes the most profit?'], ab:['🧪 A/B test', 'Does UGC beat studio video?'], inc:['📏 Incrementality', 'Which channels really cause sales?'], geo:['🗺️ Geo lift', 'Does CTV work? A market-level test']};
+  const x = st.xp, T = {bid:['🎯 Bidding strategy', 'Which bid strategy hits our CPA goal?'], ab:['🧪 A/B test', 'Does UGC beat studio video?'], inc:['📏 Incrementality', 'Which channels really cause sales?'], geo:['🗺️ Geo lift', 'Does CTV work? A market-level test']};
   return `<div class="vh"><h3>Experiments lab: ${T[x][1]}</h3><div class="chips" id="xl">${Object.entries(T).map(([k, [n]]) => `<button data-v="${k}" aria-pressed="${x === k}">${n}</button>`).join('')}</div></div>` + {bid:labBid, ab:labAB, inc:labInc, geo:labGeo}[x]();
 }
 
