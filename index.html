@@ -674,9 +674,9 @@ tr.click{cursor:pointer}tr.click:hover td{background:rgba(255,255,255,.04)}
 .cred .k{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#c18db4}
 .cred h3{font-size:20px}
 .cred p{margin:0;font-size:14px;color:var(--ink2)}
-.cpa{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:auto}
-.cpa i{height:10px;border-radius:99px;background:linear-gradient(90deg,#87a7d0,#c18db4);transform-origin:left;animation:fillx .8s var(--ease) both}
-.cpa i:nth-child(2){animation-delay:.15s}.cpa i:nth-child(3){animation-delay:.3s}.cpa i:nth-child(4){animation-delay:.45s}
+.cpa-bars{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:auto}
+.cpa-bars i{height:10px;border-radius:99px;background:linear-gradient(90deg,#87a7d0,#c18db4);transform-origin:left;animation:fillx .8s var(--ease) both}
+.cpa-bars i:nth-child(2){animation-delay:.15s}.cpa-bars i:nth-child(3){animation-delay:.3s}.cpa-bars i:nth-child(4){animation-delay:.45s}
 @keyframes fillx{from{transform:scaleX(0)}}
 .badges{display:grid;gap:8px;margin-top:auto}
 .badges span{display:flex;align-items:center;gap:10px;font-size:14px;padding:8px 12px;border-radius:12px;background:rgba(14,31,47,.55);border:1px solid var(--line)}
@@ -767,7 +767,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:rgba(255,255,255,.04)}
 <section class="band" style="padding-top:0"><div class="wrap">
   <div class="ab-h"><div><p class="eyebrow">Credentials</p><h2>Certified, examined, graduated</h2></div></div>
   <div class="ab-cred">
-    <div class="cred rvx"><span class="k">Accounting</span><h3>CPA exam</h3><p>All four sections passed.</p><div class="cpa" aria-label="4 of 4 sections passed"><i></i><i></i><i></i><i></i></div></div>
+    <div class="cred rvx"><span class="k">Accounting</span><h3>CPA exam</h3><p>All four sections passed.</p><div class="cpa-bars" aria-label="4 of 4 sections passed"><i></i><i></i><i></i><i></i></div></div>
     <div class="cred rvx"><span class="k">Anthropic</span><h3>AI certifications</h3><div class="badges"><span>Building with the Claude API</span><span>Claude Code in Action</span><span>Introduction to MCP</span></div></div>
     <div class="cred rvx"><span class="k">Education</span><div class="deg"><div class="ring" aria-label="GPA 3.9 out of 4.0"><svg viewBox="0 0 72 72"><defs><linearGradient id="gpaG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#87a7d0"/><stop offset="1" stop-color="#c18db4"/></linearGradient></defs><circle cx="36" cy="36" r="30" fill="none" stroke="rgba(135,167,208,.16)" stroke-width="7"/><circle cx="36" cy="36" r="30" fill="none" stroke="url(#gpaG)" stroke-width="7" stroke-linecap="round" stroke-dasharray="183.8 188.5"/></svg><b>3.9</b></div><h3>Baruch College <small style="display:block;font:500 14px Inter,sans-serif;color:var(--ink2)">Zicklin School of Business</small></h3></div>
       <div class="deg-list"><div><b>MS, Business Analytics</b>GPA 3.9</div><div><b>MS, Accountancy</b>Zicklin School of Business</div></div></div>
