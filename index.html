@@ -244,6 +244,16 @@ button{font:inherit;color:inherit}
 .h2hh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:10px}.h2hh h4{margin:0}
 .lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--ink2)}.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .clr{margin-left:auto;border:1px solid var(--line);background:none;color:var(--ink2);border-radius:99px;padding:4px 12px;cursor:pointer;font:inherit;font-size:13px}.clr:hover{color:var(--ink)}
+.vd{margin:0 0 14px;font-size:15px;line-height:1.55}
+.h3g{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px 22px}
+.h3g h5{margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2);font-weight:600}
+.drv{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.4em;gap:8px;align-items:center;font-size:13px;margin:5px 0}.drv b{text-align:right}
+.dbar{height:6px;border-radius:99px;background:rgba(135,167,208,.1)}.dbar i{display:block;height:100%;border-radius:99px;min-width:3px}
+.h3g small{display:block;font-size:12px;color:var(--ink2);margin:6px 0 4px}
+.spl{display:flex;height:20px;border-radius:6px;overflow:hidden;gap:2px}.spl i{display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;color:#0e1b48}
+.hn{margin:8px 0 0;font-size:13px;line-height:1.5;color:var(--ink2)}
+.mom{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13px;margin:6px 0}.mom i{width:10px;height:10px;border-radius:3px}.mom span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rec{margin-top:14px;padding:10px 12px;border-radius:10px;background:rgba(14,31,47,.5);font-size:14px;line-height:1.55}.cav{display:block;margin-top:6px;font-size:13px;color:#fbbf24}
 .hms{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px 18px}
 .hm>span{display:block;font-size:12px;color:var(--ink2);margin-bottom:4px}
 .hb{display:grid;grid-template-columns:minmax(0,1fr) 5.2em;align-items:center;gap:8px;font-size:13px;margin:4px 0}
@@ -1058,9 +1068,10 @@ function split(k, r, items) {           // items: [name, spendShare, effMult, ex
   const sh0 = items.map(x => x[1] * (.9 + .2 * (hs(x[0] + 's') % 100) / 100)), shT = sh0.reduce((a, b) => a + b, 0);
   const w0 = items.reduce((a, x, i) => a + sh0[i] / shT * x[2] * drift(x[0]), 0);
   return items.map(([n, sh, ef, ex], i) => {
-    const s = sp * sh, c = cv * sh * ef / w, v = rv * sh * ef / w, im = s / Pk.cpm * 1000 * (ex?.cpmM || 1), cl = im * Pk.ctr * (ex?.ctrM || 1);
-    const q = sh0[i] / shT, e0 = ef * drift(n), s0 = sp0 * q, im0 = s0 / Pk.cpm * 1000 * (ex?.cpmM || 1);
-    return {n, s, c, v, im, cl, ex: ex || {}, p:{s:s0, c:cv0 * q * e0 / w0, v:rv0 * q * e0 / w0, im:im0, cl:im0 * Pk.ctr * (ex?.ctrM || 1) * (.92 + .16 * (hs(n + 'c') % 100) / 100)}};
+    const cpmM = ex?.cpmM || (.86 + .3 * (hs(n + 'm') % 100) / 100), ctrM = ex?.ctrM || (.8 + .45 * (hs(n + 't') % 100) / 100);
+    const s = sp * sh, c = cv * sh * ef / w, v = rv * sh * ef / w, im = s / Pk.cpm * 1000 / cpmM, cl = im * Pk.ctr * ctrM;
+    const q = sh0[i] / shT, e0 = ef * drift(n), s0 = sp0 * q, im0 = s0 / Pk.cpm * 1000 / cpmM;
+    return {n, s, c, v, im, cl, ex: ex || {}, p:{s:s0, c:cv0 * q * e0 / w0, v:rv0 * q * e0 / w0, im:im0, cl:im0 * Pk.ctr * ctrM * (.92 + .16 * (hs(n + 'c') % 100) / 100)}};
   });
 }
 // ---------- platform-tab comparison: prior-period deltas + pick rows for a head-to-head ----------
@@ -1079,11 +1090,27 @@ const cmpBar = () => `<div class="cbar"><div class="chips" id="cmpc"><button dat
 const HC = ['#87a7d0', '#c18db4', '#e2cad8', '#8fd1b8'];
 function h2h(rows) {
   const sel = rows.filter(x => pick().has(x.n)); if (sel.length < 2) return '';
-  const blocks = ['roas', 'cpa', 'ctr', 'cvr', 'spend'].map(k => { const [n, g, f, inv] = MC[k], vals = sel.map(g), mx = Math.max(...vals), best = inv ? Math.min(...vals) : mx;
-    return `<div class="hm"><span>${n}${inv ? ' · lower is better' : ''}</span>${sel.map((x, i) => `<div class="hb${vals[i] === best && k !== 'spend' ? ' win' : ''}"><i style="width:${(vals[i] / mx * 100).toFixed(1)}%;background:${HC[i]}"></i><b>${f(vals[i])}</b></div>`).join('')}</div>`; }).join('');
-  const srt = [...sel].sort((p, q) => q.v / q.s - p.v / p.s), a = srt[0], b = srt.at(-1);
-  return `<div class="h2h"><div class="h2hh"><h4>Head-to-head</h4><div class="lg">${sel.map((x, i) => `<span><i style="background:${HC[i]}"></i>${esc(short(x.n))}</span>`).join('')}</div><button class="clr" type="button" data-clr="1">Clear</button></div><div class="hms">${blocks}</div>
-  <p class="note"><b>${esc(short(a.n))}</b> returns ${pc(a.v / a.s / (b.v / b.s) - 1, 0)} more revenue per dollar than <b>${esc(short(b.n))}</b> at ${$2(a.s / a.c)} vs ${$2(b.s / b.c)} CPA. Moving 10% of the weaker budget (${$(b.s * .1)}) would add about ${$(b.s * .1 * (a.v / a.s - b.v / b.s) * .7)} in revenue, allowing for diminishing returns.</p></div>`;
+  const ro = x => x.v / x.s, srt = [...sel].sort((p, q) => ro(q) - ro(p)), a = srt[0], b = srt.at(-1), col = x => HC[sel.indexOf(x)];
+  const nm = x => `<b style="color:${col(x)}">${esc(short(x.n))}</b>`;
+  const f = x => ({cpm:x.s / x.im, ctr:x.cl / x.im, cvr:x.c / x.cl, aov:x.v / x.c}), fa = f(a), fb = f(b);
+  const D = [['Conversion rate', fa.cvr / fb.cvr, 'converts better', 'converts worse'], ['Order value', fa.aov / fb.aov, 'bigger orders', 'smaller orders'], ['Click-through rate', fa.ctr / fb.ctr, 'more clicks', 'fewer clicks'], ['Impression cost', fb.cpm / fa.cpm, 'cheaper reach', 'pricier reach']];
+  const lg = d => Math.abs(Math.log(d[1])), mxl = Math.max(...D.map(lg)) || 1, main = D.reduce((m, d) => lg(d) > lg(m) ? d : m);
+  const drv = [...D].sort((p, q) => lg(q) - lg(p)).filter(d => Math.abs(d[1] - 1) >= .02).map(d => { const up = d[1] >= 1, flat = Math.abs(d[1] - 1) < .02; return `<div class="drv"><span>${d[0]}</span><div class="dbar"><i style="width:${(lg(d) / mxl * 100).toFixed(0)}%;background:${flat ? 'var(--ink3)' : up ? 'var(--good)' : 'var(--red)'}"></i></div><b class="${flat ? '' : up ? 'up' : 'dn'}">${flat ? 'same' : (up ? '+' : '−') + pc(Math.abs(d[1] - 1), 0)}</b></div>`; }).join('');
+  const S = sel.reduce((t, x) => t + x.s, 0), V = sel.reduce((t, x) => t + x.v, 0);
+  const seg = (k, T) => `<div class="spl">${sel.map(x => `<i style="width:${(x[k] / T * 100).toFixed(1)}%;background:${col(x)}" title="${esc(x.n)}: ${pc(x[k] / T, 0)}">${x[k] / T > .12 ? pc(x[k] / T, 0) : ''}</i>`).join('')}</div>`;
+  const gapB = b.v / V - b.s / S;
+  const mom = sel.map(x => { const c = ro(x) / (x.p.v / x.p.s) - 1; return `<div class="mom"><i style="background:${col(x)}"></i><span>${esc(short(x.n))}</span><b class="${c >= 0 ? 'up' : 'dn'}">${c >= 0 ? '▲' : '▼'} ${pc(Math.abs(c), 0)}</b></div>`; }).join('');
+  const shift = b.s * .1, gain = shift * (ro(a) - ro(b)) * .7;
+  const cav = /retarget|catalog|visitors|viewers/i.test(a.n) ? 'Retargeting ROAS is inflated: holdout tests show only ~23% of it is incremental (Experiments → Incrementality), and prospecting is what fills this audience. Move small amounts and watch frequency.'
+    : /^northpeak|brand/i.test(a.n) ? 'Brand terms look efficient because most of these buyers would come anyway (~16% incremental). Protect them, but don’t pour budget in.'
+    : /ctv/i.test(b.n) || b.ex.ctv ? 'CTV is under-credited by last click; the geo-lift test measured 2.6x incremental ROAS. Judge it on that before cutting.'
+    : sel.length > 2 ? `Ranked middle: ${srt.slice(1, -1).map(x => esc(short(x.n))).join(', ')}.` : '';
+  return `<div class="h2h"><div class="h2hh"><h4>Head-to-head insight</h4><button class="clr" type="button" data-clr="1">Clear</button></div>
+  <p class="vd">🏆 ${nm(a)} earns <b>${pc(ro(a) / ro(b) - 1, 0)} more revenue per $1</b> than ${nm(b)} (${x2(ro(a))} vs. ${x2(ro(b))} ROAS). The main reason: ${main[1] >= 1 ? main[2] : main[3]} (${main[0].toLowerCase()} ${main[1] >= 1 ? '+' : '−'}${pc(Math.abs(main[1] - 1), 0)}).</p>
+  <div class="h3g"><div><h5>What drives the gap</h5>${drv}</div>
+    <div><h5>Budget vs. results</h5><small>Share of spend</small>${seg('s', S)}<small>Share of revenue</small>${seg('v', V)}<p class="hn">${nm(b)} takes ${pc(b.s / S, 0)} of this budget but returns ${pc(b.v / V, 0)} of the revenue${gapB < -.02 ? ': it’s over-funded.' : '.'}</p></div>
+    <div><h5>ROAS trend vs. prior ${R} days</h5>${mom}</div></div>
+  <div class="rec"><b>→ Suggested move:</b> shift ${$(shift)} (10%) from ${nm(b)} to ${nm(a)}: about <b class="up">+${$(gain)}</b> revenue per ${R} days, allowing for diminishing returns.${cav ? `<span class="cav">⚠️ ${cav}</span>` : ''}</div></div>`;
 }
 // ---------- AI findings → actions ----------
 const IKIND = {risk:['⚠️', 'Risk'], win:['🚀', 'Opportunity'], fix:['🔧', 'Fix'], test:['🧪', 'Test next'], ok:['✅', 'Check passed']};
